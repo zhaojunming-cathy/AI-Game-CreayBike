@@ -1,0 +1,686 @@
+{
+  "duration": 17,
+  "comparisons": [
+    {
+      "hz": 24,
+      "before": {
+        "samples": 144,
+        "duplicates": 0,
+        "median": 0.109,
+        "p95": 0.1813,
+        "max": 0.2169
+      },
+      "after": {
+        "samples": 144,
+        "duplicates": 0,
+        "median": 0.109,
+        "p95": 0.1813,
+        "max": 0.2169
+      },
+      "full": {
+        "before": {
+          "samples": 408,
+          "duplicates": 0,
+          "median": 0.0775,
+          "p95": 0.2525,
+          "max": 0.6822
+        },
+        "after": {
+          "samples": 408,
+          "duplicates": 0,
+          "median": 0.0775,
+          "p95": 0.2525,
+          "max": 0.6822
+        },
+        "maxError": 0,
+        "rawError": 0
+      }
+    },
+    {
+      "hz": 30,
+      "before": {
+        "samples": 180,
+        "duplicates": 0,
+        "median": 0.0867,
+        "p95": 0.1459,
+        "max": 0.1749
+      },
+      "after": {
+        "samples": 180,
+        "duplicates": 0,
+        "median": 0.0867,
+        "p95": 0.1459,
+        "max": 0.1749
+      },
+      "full": {
+        "before": {
+          "samples": 510,
+          "duplicates": 0,
+          "median": 0.063,
+          "p95": 0.2006,
+          "max": 0.2789
+        },
+        "after": {
+          "samples": 510,
+          "duplicates": 0,
+          "median": 0.063,
+          "p95": 0.2006,
+          "max": 0.2789
+        },
+        "maxError": 0,
+        "rawError": 0
+      }
+    },
+    {
+      "hz": 50,
+      "before": {
+        "samples": 300,
+        "duplicates": 0,
+        "median": 6.4574,
+        "p95": 8.9219,
+        "max": 8.9706
+      },
+      "after": {
+        "samples": 300,
+        "duplicates": 0,
+        "median": 0.0523,
+        "p95": 0.0888,
+        "max": 0.1077
+      },
+      "full": {
+        "before": {
+          "samples": 850,
+          "duplicates": 0,
+          "median": 7.232,
+          "p95": 8.8736,
+          "max": 8.9706
+        },
+        "after": {
+          "samples": 850,
+          "duplicates": 0,
+          "median": 0.0389,
+          "p95": 0.1211,
+          "max": 0.6758
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.1431439770497036
+      }
+    },
+    {
+      "hz": 59.94,
+      "before": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0435,
+        "p95": 0.0726,
+        "max": 0.0915
+      },
+      "after": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0437,
+        "p95": 0.0732,
+        "max": 0.09
+      },
+      "full": {
+        "before": {
+          "samples": 1019,
+          "duplicates": 0,
+          "median": 0.0324,
+          "p95": 0.1034,
+          "max": 9.2984
+        },
+        "after": {
+          "samples": 1019,
+          "duplicates": 0,
+          "median": 0.0329,
+          "p95": 0.1021,
+          "max": 0.5012
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.15464213687948813
+      }
+    },
+    {
+      "hz": 60,
+      "before": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0435,
+        "p95": 0.0726,
+        "max": 0.0916
+      },
+      "after": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0435,
+        "p95": 0.0726,
+        "max": 0.0916
+      },
+      "full": {
+        "before": {
+          "samples": 1020,
+          "duplicates": 0,
+          "median": 0.0327,
+          "p95": 0.1005,
+          "max": 0.8587
+        },
+        "after": {
+          "samples": 1020,
+          "duplicates": 0,
+          "median": 0.0327,
+          "p95": 0.1005,
+          "max": 0.8587
+        },
+        "maxError": 0,
+        "rawError": 0
+      }
+    },
+    {
+      "hz": 75,
+      "before": {
+        "samples": 450,
+        "duplicates": 0,
+        "median": 9.689,
+        "p95": 13.3732,
+        "max": 13.4272
+      },
+      "after": {
+        "samples": 450,
+        "duplicates": 0,
+        "median": 0.0343,
+        "p95": 0.0582,
+        "max": 0.0758
+      },
+      "full": {
+        "before": {
+          "samples": 1275,
+          "duplicates": 0,
+          "median": 10.8175,
+          "p95": 13.3149,
+          "max": 13.4272
+        },
+        "after": {
+          "samples": 1275,
+          "duplicates": 0,
+          "median": 0.0262,
+          "p95": 0.082,
+          "max": 0.6445
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.14314799519888766
+      }
+    },
+    {
+      "hz": 90,
+      "before": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 10.2359,
+        "p95": 16.0452,
+        "max": 16.1126
+      },
+      "after": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 0.0289,
+        "p95": 0.049,
+        "max": 0.065
+      },
+      "full": {
+        "before": {
+          "samples": 1530,
+          "duplicates": 0,
+          "median": 10.8571,
+          "p95": 15.9594,
+          "max": 16.1126
+        },
+        "after": {
+          "samples": 1530,
+          "duplicates": 0,
+          "median": 0.0217,
+          "p95": 0.068,
+          "max": 0.4154
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.11932258817050467
+      }
+    },
+    {
+      "hz": 100,
+      "before": {
+        "samples": 600,
+        "duplicates": 0,
+        "median": 0.0253,
+        "p95": 17.7873,
+        "max": 17.9039
+      },
+      "after": {
+        "samples": 600,
+        "duplicates": 0,
+        "median": 0.0261,
+        "p95": 0.044,
+        "max": 0.0615
+      },
+      "full": {
+        "before": {
+          "samples": 1700,
+          "duplicates": 0,
+          "median": 0.0269,
+          "p95": 17.5027,
+          "max": 17.9039
+        },
+        "after": {
+          "samples": 1700,
+          "duplicates": 0,
+          "median": 0.0195,
+          "p95": 0.0614,
+          "max": 0.5818
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.1431439770497036
+      }
+    },
+    {
+      "hz": 119.88,
+      "before": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.022,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "after": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.0217,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "full": {
+        "before": {
+          "samples": 2038,
+          "duplicates": 0,
+          "median": 0.0164,
+          "p95": 0.0511,
+          "max": 18.5196
+        },
+        "after": {
+          "samples": 2038,
+          "duplicates": 0,
+          "median": 0.0165,
+          "p95": 0.0507,
+          "max": 0.6542
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.15464213687948813
+      }
+    },
+    {
+      "hz": 120,
+      "before": {
+        "samples": 720,
+        "duplicates": 0,
+        "median": 0.022,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "after": {
+        "samples": 720,
+        "duplicates": 0,
+        "median": 0.022,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "full": {
+        "before": {
+          "samples": 2040,
+          "duplicates": 0,
+          "median": 0.0165,
+          "p95": 0.0507,
+          "max": 0.9177
+        },
+        "after": {
+          "samples": 2040,
+          "duplicates": 0,
+          "median": 0.0165,
+          "p95": 0.0507,
+          "max": 0.9177
+        },
+        "maxError": 0,
+        "rawError": 0
+      }
+    },
+    {
+      "hz": 144,
+      "before": {
+        "samples": 864,
+        "duplicates": 144,
+        "median": 0.0335,
+        "p95": 25.5845,
+        "max": 25.7725
+      },
+      "after": {
+        "samples": 864,
+        "duplicates": 0,
+        "median": 0.0181,
+        "p95": 0.0308,
+        "max": 0.0435
+      },
+      "full": {
+        "before": {
+          "samples": 2448,
+          "duplicates": 408,
+          "median": 0.0317,
+          "p95": 25.149,
+          "max": 25.7725
+        },
+        "after": {
+          "samples": 2448,
+          "duplicates": 0,
+          "median": 0.0135,
+          "p95": 0.0427,
+          "max": 0.9177
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.14910830942679354
+      }
+    },
+    {
+      "hz": 165,
+      "before": {
+        "samples": 990,
+        "duplicates": 270,
+        "median": 14.2881,
+        "p95": 29.3865,
+        "max": 29.5309
+      },
+      "after": {
+        "samples": 990,
+        "duplicates": 0,
+        "median": 0.015,
+        "p95": 0.0283,
+        "max": 0.0435
+      },
+      "full": {
+        "before": {
+          "samples": 2805,
+          "duplicates": 765,
+          "median": 17.6219,
+          "p95": 29.0803,
+          "max": 29.5309
+        },
+        "after": {
+          "samples": 2805,
+          "duplicates": 0,
+          "median": 0.0116,
+          "p95": 0.0374,
+          "max": 0.6883
+        },
+        "maxError": 5.684341886080802e-14,
+        "rawError": 0.16262682169671905
+      }
+    },
+    {
+      "hz": 240,
+      "before": {
+        "samples": 1440,
+        "duplicates": 720,
+        "median": 35.316,
+        "p95": 42.8264,
+        "max": 42.9561
+      },
+      "after": {
+        "samples": 1440,
+        "duplicates": 0,
+        "median": 0,
+        "p95": 0.0333,
+        "max": 0.0466
+      },
+      "full": {
+        "before": {
+          "samples": 4080,
+          "duplicates": 2040,
+          "median": 36.8222,
+          "p95": 42.6573,
+          "max": 42.9561
+        },
+        "after": {
+          "samples": 4080,
+          "duplicates": 0,
+          "median": 0,
+          "p95": 0.0408,
+          "max": 0.9177
+        },
+        "maxError": 0,
+        "rawError": 0.08949194112787495
+      }
+    }
+  ],
+  "runs": [
+    {
+      "hz": 59.94,
+      "render": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0437,
+        "p95": 0.0732,
+        "max": 0.09
+      },
+      "physics": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0435,
+        "p95": 0.0726,
+        "max": 0.0915
+      },
+      "full": {
+        "samples": 1019,
+        "duplicates": 0,
+        "median": 0.0329,
+        "p95": 0.1021,
+        "max": 0.5012
+      },
+      "maxError": 5.684341886080802e-14,
+      "peak": 2.4844,
+      "snaps": [
+        157,
+        536,
+        559,
+        617,
+        642
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 299.1928126417746,
+          "u": -0.2514004324418786,
+          "speed": 17.724369381982903,
+          "air": 0,
+          "elapsed": 16.999999999999677,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 305,
+          "triangles": 2096450
+        },
+        "gl": 0
+      }
+    },
+    {
+      "hz": 90,
+      "render": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 0.0289,
+        "p95": 0.049,
+        "max": 0.065
+      },
+      "physics": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 10.2359,
+        "p95": 16.0452,
+        "max": 16.1126
+      },
+      "full": {
+        "samples": 1530,
+        "duplicates": 0,
+        "median": 0.0217,
+        "p95": 0.068,
+        "max": 0.4154
+      },
+      "maxError": 5.684341886080802e-14,
+      "peak": 2.4844,
+      "snaps": [
+        236,
+        805,
+        840,
+        926,
+        964
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 299.1928126417746,
+          "u": -0.2514004324418786,
+          "speed": 17.724369381982903,
+          "air": 0,
+          "elapsed": 16.999999999999677,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 305,
+          "triangles": 2097502
+        },
+        "gl": 0
+      }
+    },
+    {
+      "hz": 119.88,
+      "render": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.0217,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "physics": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.022,
+        "p95": 0.0367,
+        "max": 0.0466
+      },
+      "full": {
+        "samples": 2038,
+        "duplicates": 0,
+        "median": 0.0165,
+        "p95": 0.0507,
+        "max": 0.6542
+      },
+      "maxError": 5.684341886080802e-14,
+      "peak": 2.4844,
+      "snaps": [
+        315,
+        1073,
+        1119,
+        1234,
+        1284
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 299.1928126417746,
+          "u": -0.2514004324418786,
+          "speed": 17.724369381982903,
+          "air": 0,
+          "elapsed": 16.999999999999677,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 305,
+          "triangles": 2096718
+        },
+        "gl": 0
+      }
+    },
+    {
+      "hz": 144,
+      "render": {
+        "samples": 864,
+        "duplicates": 0,
+        "median": 0.0181,
+        "p95": 0.0308,
+        "max": 0.0435
+      },
+      "physics": {
+        "samples": 864,
+        "duplicates": 144,
+        "median": 0.0335,
+        "p95": 25.5845,
+        "max": 25.7725
+      },
+      "full": {
+        "samples": 2448,
+        "duplicates": 0,
+        "median": 0.0135,
+        "p95": 0.0427,
+        "max": 0.9177
+      },
+      "maxError": 5.684341886080802e-14,
+      "peak": 2.4844,
+      "snaps": [
+        378,
+        1289,
+        1344,
+        1482,
+        1542
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 299.1928126417746,
+          "u": -0.2514004324418786,
+          "speed": 17.724369381982903,
+          "air": 0,
+          "elapsed": 16.999999999999677,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 303,
+          "triangles": 2094581
+        },
+        "gl": 0
+      }
+    }
+  ]
+}

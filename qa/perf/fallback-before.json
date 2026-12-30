@@ -1,0 +1,292 @@
+[
+  {
+    "test": "ldr",
+    "browser": "159.0.8154.113",
+    "steps": [
+      {
+        "hdr": false,
+        "quality": "high",
+        "scale": 1,
+        "mode": "ready",
+        "s": 0,
+        "u": 0,
+        "speed": 0,
+        "air": 0,
+        "elapsed": 0,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 293,
+        "triangles": 2398210,
+        "glError": 1286
+      },
+      {
+        "hdr": false,
+        "quality": "high",
+        "scale": 1,
+        "mode": "paused",
+        "s": 33.192613937353386,
+        "u": 0.204644244723533,
+        "speed": 15.911941468145121,
+        "air": 0,
+        "elapsed": 2.449999999999994,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 279,
+        "triangles": 2475053,
+        "glError": 0
+      }
+    ],
+    "std": [
+      46.73,
+      44.34,
+      54.11
+    ],
+    "errors": []
+  },
+  {
+    "test": "limited",
+    "browser": "159.0.8154.113",
+    "steps": [
+      {
+        "hdr": false,
+        "quality": "medium",
+        "scale": 1,
+        "mode": "ready",
+        "s": 0,
+        "u": 0,
+        "speed": 0,
+        "air": 0,
+        "elapsed": 0,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 266,
+        "triangles": 1439857,
+        "glError": 1286
+      },
+      {
+        "hdr": false,
+        "quality": "medium",
+        "scale": 1,
+        "mode": "paused",
+        "s": 32.19603202863407,
+        "u": 0.23138391195459398,
+        "speed": 15.758168643721934,
+        "air": 0,
+        "elapsed": 2.391666666666661,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 248,
+        "triangles": 1473328,
+        "glError": 0
+      }
+    ],
+    "std": [
+      46.89,
+      44.58,
+      53.46
+    ],
+    "errors": []
+  },
+  {
+    "test": "adapt",
+    "browser": "159.0.8154.113",
+    "steps": [
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 1,
+        "mode": "ready",
+        "s": 0,
+        "u": 0,
+        "speed": 0,
+        "air": 0,
+        "elapsed": 0,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 296,
+        "triangles": 2398213,
+        "glError": 0
+      },
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 0.895,
+        "mode": "ride",
+        "s": 42.28250909008089,
+        "u": -0.824820440878083,
+        "speed": 22.564596826052743,
+        "air": 0,
+        "elapsed": 3.133333333333325,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          931,
+          582
+        ],
+        "penalty": 0,
+        "calls": 274,
+        "triangles": 2487158,
+        "glError": 0
+      },
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 0.97,
+        "mode": "ride",
+        "s": 167.69918915932158,
+        "u": -0.2307717806621887,
+        "speed": 19.59226808637114,
+        "air": 1.7528594763850833,
+        "elapsed": 10.100000000000067,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1009,
+          631
+        ],
+        "penalty": 0,
+        "calls": 263,
+        "triangles": 2201396,
+        "glError": 0
+      },
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 0.97,
+        "mode": "paused",
+        "s": 173.66571655652163,
+        "u": -0.12740279456087142,
+        "speed": 19.19204688958736,
+        "air": 0,
+        "elapsed": 10.533333333333376,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1009,
+          631
+        ],
+        "penalty": 0,
+        "calls": 265,
+        "triangles": 2228211,
+        "glError": 0
+      }
+    ],
+    "std": [
+      48.22,
+      43.84,
+      52.28
+    ],
+    "errors": []
+  },
+  {
+    "test": "retry",
+    "browser": "159.0.8154.113",
+    "steps": [
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 1,
+        "mode": "ready",
+        "s": 0,
+        "u": 0,
+        "speed": 0,
+        "air": 0,
+        "elapsed": 0,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 296,
+        "triangles": 2398213,
+        "glError": 0
+      },
+      {
+        "hdr": true,
+        "quality": "high",
+        "scale": 1,
+        "mode": "paused",
+        "s": 39.5529743565911,
+        "u": -0.0529091747114573,
+        "speed": 17.41683565592247,
+        "air": 0,
+        "elapsed": 2.8499999999999925,
+        "gate": 0,
+        "cleared": 0,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1040,
+          650
+        ],
+        "penalty": 0,
+        "calls": 283,
+        "triangles": 2520469,
+        "glError": 0
+      }
+    ],
+    "message": "场景加载失败。请检查 WebGL 2 硬件加速和本地服务后重试。",
+    "expectedMessages": 2,
+    "std": [
+      47.5,
+      43.5,
+      52.89
+    ],
+    "errors": []
+  }
+]

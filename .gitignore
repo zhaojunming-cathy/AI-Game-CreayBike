@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+work
+originals
+*.mp4
+*.m4s
+analysis/reference
+qa/art/*.png
+qa/art/*.jpg
+qa/art/*.webm
+qa/art/*.wav
+qa/shots/*
+!qa/shots/.gitkeep
+*.log
+deliverables/

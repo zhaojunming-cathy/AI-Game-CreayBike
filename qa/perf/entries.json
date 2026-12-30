@@ -1,0 +1,34 @@
+[
+  {
+    "label": "app",
+    "quality": "medium",
+    "mode": "paused",
+    "url": "http://127.0.0.1:4174/?qa&q=medium#trial",
+    "network": [],
+    "errors": []
+  },
+  {
+    "label": "offline",
+    "quality": "medium",
+    "mode": "paused",
+    "url": "file:///Cloudbreak.html?qa&q=medium#trial",
+    "network": [],
+    "errors": []
+  },
+  {
+    "label": "folder",
+    "quality": "medium",
+    "mode": "paused",
+    "url": "file:///Cloudbreak.html?qa&q=medium#trial",
+    "network": [],
+    "errors": []
+  },
+  {
+    "label": "dev",
+    "quality": "medium",
+    "mode": "paused",
+    "url": "http://127.0.0.1:5173/?qa&q=medium#trial",
+    "network": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,17 @@
+offline {
+  mode: 'paused',
+  s: 35.390668641242286,
+  u: -0.00520030106839352,
+  speed: 16.308775582662445,
+  air: 0,
+  elapsed: 2.56666666666666,
+  gate: 0,
+  cleared: 0,
+  hits: 0,
+  crashes: 0,
+  steer: 0,
+  size: [ 1366, 820 ],
+  penalty: 0,
+  calls: 335,
+  triangles: 2327035
+} http requests 0 browser errors 0

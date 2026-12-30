@@ -1,0 +1,1119 @@
+[
+  {
+    "t": 561163,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "suspended",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "restart": [
+        40,
+        436,
+        322,
+        48
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 7,
+    "distance": 1866,
+    "mode": "finish",
+    "s": 1600,
+    "u": 0.24922025891591773,
+    "speed": 16.51257273356197,
+    "air": 0,
+    "elapsed": 122.97500000004393,
+    "gate": 10,
+    "cleared": 6,
+    "hits": 2,
+    "crashes": 0,
+    "steer": -2.5e-323,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 10,
+    "calls": 98,
+    "triangles": 721319,
+    "timings": null
+  },
+  {
+    "t": 586413,
+    "kind": "press",
+    "type": "touch",
+    "role": "restart",
+    "x": 201,
+    "y": 459
+  },
+  {
+    "t": 586725,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 0,
+    "distance": 0,
+    "mode": "ride",
+    "s": 0,
+    "u": 0,
+    "speed": 10.8,
+    "air": 0,
+    "elapsed": 0,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 0,
+    "calls": 248,
+    "triangles": 1274122,
+    "timings": null
+  },
+  {
+    "t": 589235,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 0,
+    "distance": 39,
+    "mode": "ride",
+    "s": 30.217023684868046,
+    "u": -0.44783156469898666,
+    "speed": 21.001214399815105,
+    "air": 0,
+    "elapsed": 2.399999999999994,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 0,
+    "calls": 251,
+    "triangles": 1328568,
+    "timings": {
+      "frames": 123,
+      "fps": 48.98,
+      "p95": 21,
+      "max": 381
+    }
+  },
+  {
+    "t": 591735,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 0,
+    "distance": 97,
+    "mode": "ride",
+    "s": 79.0871682472049,
+    "u": 0.532029152255267,
+    "speed": 23.392140635782024,
+    "air": 0,
+    "elapsed": 4.900000000000033,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 0,
+    "calls": 253,
+    "triangles": 1257839,
+    "timings": {
+      "frames": 150,
+      "fps": 59.98,
+      "p95": 18,
+      "max": 30
+    }
+  },
+  {
+    "t": 594251,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 0,
+    "distance": 154,
+    "mode": "ride",
+    "s": 131.1591759192633,
+    "u": -0.3807703547149008,
+    "speed": 22.860377522257693,
+    "air": 0,
+    "elapsed": 7.416666666666825,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 0,
+    "calls": 245,
+    "triangles": 1279725,
+    "timings": {
+      "frames": 151,
+      "fps": 60.04,
+      "p95": 17,
+      "max": 30
+    }
+  },
+  {
+    "t": 596767,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 0.9738990610328646,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 190,
+    "mode": "ride",
+    "s": 166.29601872679677,
+    "u": -0.27723283567912294,
+    "speed": 20.212659164392736,
+    "air": 2.1968312684404623,
+    "elapsed": 9.93333333333341,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      568,
+      1008
+    ],
+    "penalty": 0,
+    "calls": 235,
+    "triangles": 1238328,
+    "timings": {
+      "frames": 151,
+      "fps": 59.99,
+      "p95": 17,
+      "max": 25
+    }
+  },
+  {
+    "t": 597867,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 207,
+    "mode": "ride",
+    "s": 182.4383465745817,
+    "u": -0.1755137518321016,
+    "speed": 19.798338299192807,
+    "air": 0,
+    "elapsed": 11.033333333333347,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 228,
+    "triangles": 1205158,
+    "timings": {
+      "frames": 66,
+      "fps": 60,
+      "p95": 18,
+      "max": 27
+    }
+  },
+  {
+    "t": 599126,
+    "kind": "press",
+    "type": "touch",
+    "role": "pedal",
+    "x": 349,
+    "y": 658
+  },
+  {
+    "t": 600369,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        314,
+        627,
+        68,
+        68
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 261,
+    "mode": "ride",
+    "s": 230.79892782147977,
+    "u": 0.7089997494293071,
+    "speed": 24.11303540093046,
+    "air": 0,
+    "elapsed": 13.533333333333205,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 229,
+    "triangles": 1223015,
+    "timings": {
+      "frames": 150,
+      "fps": 59.98,
+      "p95": 18,
+      "max": 27
+    }
+  },
+  {
+    "t": 602877,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 322,
+    "mode": "ride",
+    "s": 289.2633555434708,
+    "u": 0.3076432030726845,
+    "speed": 22.649925154726585,
+    "air": 0,
+    "elapsed": 16.033333333333065,
+    "gate": 0,
+    "cleared": 0,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 224,
+    "triangles": 1207799,
+    "timings": {
+      "frames": 150,
+      "fps": 59.81,
+      "p95": 17,
+      "max": 25
+    }
+  },
+  {
+    "t": 603955,
+    "kind": "press",
+    "type": "touch",
+    "role": "pause",
+    "x": 367,
+    "y": 34
+  },
+  {
+    "t": 604183,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "continue": [
+        40,
+        389,
+        322,
+        48
+      ],
+      "again": [
+        68,
+        455,
+        70,
+        30
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 349,
+    "mode": "paused",
+    "s": 315.8493113378308,
+    "u": -0.4578245216901144,
+    "speed": 19.39493389932869,
+    "air": 0,
+    "elapsed": 17.316666666666325,
+    "gate": 1,
+    "cleared": 1,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 225,
+    "triangles": 1200224,
+    "timings": {
+      "frames": 76,
+      "fps": 60.41,
+      "p95": 17,
+      "max": 26
+    }
+  },
+  {
+    "t": 614727,
+    "kind": "press",
+    "type": "touch",
+    "role": "continue",
+    "x": 200,
+    "y": 414
+  },
+  {
+    "t": 614925,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "suspended",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        312,
+        625,
+        72,
+        72
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 349,
+    "mode": "ride",
+    "s": 315.8493113378308,
+    "u": -0.4578245216901144,
+    "speed": 19.39493389932869,
+    "air": 0,
+    "elapsed": 17.316666666666325,
+    "gate": 1,
+    "cleared": 1,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 225,
+    "triangles": 1200224,
+    "timings": null
+  },
+  {
+    "t": 616437,
+    "kind": "press",
+    "type": "touch",
+    "role": "pedal",
+    "x": 345,
+    "y": 664
+  },
+  {
+    "t": 617435,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        314,
+        627,
+        68,
+        68
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 393,
+    "mode": "ride",
+    "s": 357.4007579894351,
+    "u": -1.7150792197695022,
+    "speed": 18.411904046305636,
+    "air": 0,
+    "elapsed": 19.80833333333285,
+    "gate": 1,
+    "cleared": 1,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 0,
+    "calls": 121,
+    "triangles": 848972,
+    "timings": {
+      "frames": 137,
+      "fps": 54.58,
+      "p95": 19,
+      "max": 197
+    }
+  },
+  {
+    "t": 619951,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "sound": [
+        303,
+        18,
+        37,
+        37
+      ],
+      "pause": [
+        347,
+        18,
+        37,
+        37
+      ],
+      "stick": [
+        18,
+        631,
+        132,
+        66
+      ],
+      "brake": [
+        238,
+        637,
+        60,
+        60
+      ],
+      "jump": [
+        314,
+        519,
+        60,
+        60
+      ],
+      "pedal": [
+        314,
+        627,
+        68,
+        68
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 443,
+    "mode": "ride",
+    "s": 387.3790526964518,
+    "u": -0.5357012182923846,
+    "speed": 20.737831797874637,
+    "air": 0,
+    "elapsed": 22.324999999999374,
+    "gate": 2,
+    "cleared": 1,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 2,
+    "calls": 99,
+    "triangles": 761466,
+    "timings": {
+      "frames": 148,
+      "fps": 58.82,
+      "p95": 18,
+      "max": 71
+    }
+  },
+  {
+    "t": 621906,
+    "kind": "press",
+    "type": "touch",
+    "role": "pause",
+    "x": 366,
+    "y": 36
+  },
+  {
+    "t": 622089,
+    "kind": "state",
+    "audio": {
+      "outputs": 1,
+      "state": "running",
+      "hz": 48000
+    },
+    "view": [
+      402,
+      714,
+      402,
+      714,
+      3
+    ],
+    "controls": {
+      "continue": [
+        40,
+        389,
+        322,
+        48
+      ],
+      "again": [
+        68,
+        455,
+        70,
+        30
+      ]
+    },
+    "quality": "medium",
+    "scale": 1,
+    "gl": 0,
+    "jumps": 1,
+    "distance": 483,
+    "mode": "paused",
+    "s": 408.79179172361563,
+    "u": 0.02685796988963309,
+    "speed": 16.059052978693057,
+    "air": 0,
+    "elapsed": 24.458333333332586,
+    "gate": 2,
+    "cleared": 1,
+    "hits": 0,
+    "crashes": 0,
+    "steer": 0,
+    "size": [
+      583,
+      1035
+    ],
+    "penalty": 2,
+    "calls": 104,
+    "triangles": 791513,
+    "timings": {
+      "frames": 125,
+      "fps": 59.05,
+      "p95": 18,
+      "max": 36
+    }
+  }
+]

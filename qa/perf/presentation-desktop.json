@@ -1,0 +1,157 @@
+[
+  {
+    "requested": {
+      "alpha": true,
+      "antialias": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance"
+    },
+    "before": {
+      "0": 120
+    },
+    "after": {
+      "0": 120
+    },
+    "frames": 120,
+    "done": true,
+    "attributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "firstError": 0,
+    "lastError": 0
+  },
+  {
+    "requested": {
+      "alpha": true,
+      "antialias": false,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance"
+    },
+    "before": {
+      "0": 120
+    },
+    "after": {
+      "0": 120
+    },
+    "frames": 120,
+    "done": true,
+    "attributes": {
+      "alpha": true,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "firstError": 0,
+    "lastError": 0
+  },
+  {
+    "requested": {
+      "alpha": false,
+      "antialias": true,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance"
+    },
+    "before": {
+      "0": 120
+    },
+    "after": {
+      "0": 120
+    },
+    "frames": 120,
+    "done": true,
+    "attributes": {
+      "alpha": false,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "firstError": 0,
+    "lastError": 0
+  },
+  {
+    "requested": {
+      "alpha": true,
+      "antialias": true,
+      "preserveDrawingBuffer": true,
+      "powerPreference": "high-performance"
+    },
+    "before": {
+      "0": 120
+    },
+    "after": {
+      "0": 120
+    },
+    "frames": 120,
+    "done": true,
+    "attributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "firstError": 0,
+    "lastError": 0
+  },
+  {
+    "requested": {
+      "alpha": false,
+      "antialias": false,
+      "preserveDrawingBuffer": false,
+      "powerPreference": "high-performance"
+    },
+    "before": {
+      "0": 120
+    },
+    "after": {
+      "0": 120
+    },
+    "frames": 120,
+    "done": true,
+    "attributes": {
+      "alpha": false,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "firstError": 0,
+    "lastError": 0
+  }
+]

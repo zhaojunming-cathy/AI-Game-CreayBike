@@ -1,0 +1,572 @@
+[
+  {
+    "name": "desktop",
+    "width": 1536,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 25,
+    "time": 1453.4000000059605,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1536,
+        900
+      ],
+      "penalty": 0,
+      "calls": 358,
+      "triangles": 2200851
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1377,
+      "fps": 59.83,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.3,
+      "over25": 4,
+      "over50": 0,
+      "onePercentLow": 46.48,
+      "draws": 288,
+      "triangles": 1944192
+    },
+    "all": {
+      "frames": 1497,
+      "fps": 59.84,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.3,
+      "over25": 4,
+      "over50": 0,
+      "onePercentLow": 47.17,
+      "draws": 293,
+      "triangles": 1966898
+    },
+    "changes": [
+      [
+        0,
+        "1536x900"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 393.66596393623547,
+      "u": -0.028082874647283495,
+      "speed": 11.996812509699295,
+      "air": 0,
+      "elapsed": 25.066666666665885,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1536,
+        900
+      ],
+      "penalty": 3,
+      "calls": 174,
+      "triangles": 1340396
+    },
+    "memory": {
+      "geometries": 406,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "hd",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 25,
+    "time": 1865.1000000089407,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 359,
+      "triangles": 2203843
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1376,
+      "fps": 59.79,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 49.9,
+      "over25": 4,
+      "over50": 0,
+      "onePercentLow": 44.04,
+      "draws": 289,
+      "triangles": 1947314
+    },
+    "all": {
+      "frames": 1496,
+      "fps": 59.8,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 49.9,
+      "over25": 4,
+      "over50": 0,
+      "onePercentLow": 44.82,
+      "draws": 294,
+      "triangles": 1970893
+    },
+    "changes": [
+      [
+        0,
+        "1920x1080"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 394.0895325548411,
+      "u": -0.028090350567513647,
+      "speed": 11.980810057152997,
+      "air": 0,
+      "elapsed": 25.133333333332548,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 3,
+      "calls": 167,
+      "triangles": 1355052
+    },
+    "memory": {
+      "geometries": 405,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "retina",
+    "width": 1512,
+    "height": 902,
+    "deviceScaleFactor": 2,
+    "q": "auto",
+    "mobile": false,
+    "seconds": 25,
+    "time": 1764.699999988079,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        2127,
+        1269
+      ],
+      "penalty": 0,
+      "calls": 358,
+      "triangles": 2198545
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1374,
+      "fps": 59.7,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 66.7,
+      "over25": 5,
+      "over50": 1,
+      "onePercentLow": 39.85,
+      "draws": 287,
+      "triangles": 1937922
+    },
+    "all": {
+      "frames": 1494,
+      "fps": 59.72,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 66.7,
+      "over25": 5,
+      "over50": 1,
+      "onePercentLow": 40.75,
+      "draws": 291,
+      "triangles": 1960783
+    },
+    "changes": [
+      [
+        0,
+        "2127x1269"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 394.036682421723,
+      "u": -0.028096793500978788,
+      "speed": 11.982924045468136,
+      "air": 0,
+      "elapsed": 25.124999999999215,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        2127,
+        1269
+      ],
+      "penalty": 3,
+      "calls": 163,
+      "triangles": 1336863
+    },
+    "memory": {
+      "geometries": 405,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "balanced",
+    "width": 1280,
+    "height": 720,
+    "deviceScaleFactor": 1,
+    "q": "medium",
+    "mobile": false,
+    "seconds": 25,
+    "time": 1604.7999999970198,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "medium",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1280,
+        720
+      ],
+      "penalty": 0,
+      "calls": 335,
+      "triangles": 1405243
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1380,
+      "fps": 59.96,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.3,
+      "over25": 1,
+      "over50": 0,
+      "onePercentLow": 55.62,
+      "draws": 265,
+      "triangles": 1256635
+    },
+    "all": {
+      "frames": 1500,
+      "fps": 59.96,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.3,
+      "over25": 1,
+      "over50": 0,
+      "onePercentLow": 55.87,
+      "draws": 270,
+      "triangles": 1270364
+    },
+    "changes": [
+      [
+        0,
+        "1280x720"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 393.77202152924883,
+      "u": -0.028097413419696054,
+      "speed": 11.992987373790537,
+      "air": 0,
+      "elapsed": 25.08333333333255,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1280,
+        720
+      ],
+      "penalty": 3,
+      "calls": 151,
+      "triangles": 878323
+    },
+    "memory": {
+      "geometries": 401,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "phone",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "q": "auto",
+    "mobile": true,
+    "seconds": 25,
+    "time": 1531.2000000029802,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "medium",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 0,
+      "calls": 252,
+      "triangles": 1192123
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1379,
+      "fps": 59.92,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 2,
+      "over50": 0,
+      "onePercentLow": 52.18,
+      "draws": 185,
+      "triangles": 1055668
+    },
+    "all": {
+      "frames": 1499,
+      "fps": 59.92,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 2,
+      "over50": 0,
+      "onePercentLow": 52.61,
+      "draws": 189,
+      "triangles": 1069105
+    },
+    "changes": [
+      [
+        0,
+        "566x1224"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 394.2479201867559,
+      "u": -0.028058459590376866,
+      "speed": 11.97422780686454,
+      "air": 0,
+      "elapsed": 25.158333333332546,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 3,
+      "calls": 87,
+      "triangles": 697034
+    },
+    "memory": {
+      "geometries": 373,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "economy",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "q": "low",
+    "mobile": true,
+    "seconds": 25,
+    "time": 9298.70000000298,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "low",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 0,
+      "calls": 236,
+      "triangles": 695703
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 1379,
+      "fps": 59.92,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 2,
+      "over50": 0,
+      "onePercentLow": 52.18,
+      "draws": 170,
+      "triangles": 634239
+    },
+    "all": {
+      "frames": 1498,
+      "fps": 59.88,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 3,
+      "over50": 0,
+      "onePercentLow": 49.73,
+      "draws": 174,
+      "triangles": 640833
+    },
+    "changes": [
+      [
+        0,
+        "566x1224"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 394.3533763704697,
+      "u": -0.028026788926486135,
+      "speed": 11.969629152312242,
+      "air": 0,
+      "elapsed": 25.174999999999212,
+      "gate": 2,
+      "cleared": 1,
+      "hits": 1,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 3,
+      "calls": 76,
+      "triangles": 450883
+    },
+    "memory": {
+      "geometries": 361,
+      "textures": 28
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  }
+]

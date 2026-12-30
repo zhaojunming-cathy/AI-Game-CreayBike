@@ -1,0 +1,197 @@
+[
+  {
+    "name": "hd",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 12,
+    "time": 1436.5,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 124,
+      "triangles": 2088951
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 484,
+      "fps": 48.16,
+      "median": 16.7,
+      "p95": 33.4,
+      "p99": 33.4,
+      "max": 50.1,
+      "over25": 118,
+      "over50": 1,
+      "onePercentLow": 27.2,
+      "draws": 111,
+      "triangles": 2143130
+    },
+    "all": {
+      "frames": 575,
+      "fps": 47.79,
+      "median": 16.7,
+      "p95": 33.4,
+      "p99": 33.4,
+      "max": 83.4,
+      "over25": 143,
+      "over50": 2,
+      "onePercentLow": 22.46,
+      "draws": 110,
+      "triangles": 2138748
+    },
+    "changes": [
+      [
+        0,
+        "1920x1080"
+      ]
+    ],
+    "stallEvents": [
+      [
+        1921,
+        69
+      ]
+    ],
+    "final": {
+      "mode": "ride",
+      "s": 200.96977926101385,
+      "u": 0.017537286480615127,
+      "speed": 20.129286433861456,
+      "air": 0,
+      "elapsed": 12.083333333333288,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 112,
+      "triangles": 2100486
+    },
+    "memory": {
+      "geometries": 154,
+      "textures": 28
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  },
+  {
+    "name": "phone",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "q": "auto",
+    "mobile": true,
+    "seconds": 12,
+    "time": 1040.8999999910593,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "medium",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 0,
+      "calls": 120,
+      "triangles": 1477369
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 601,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "over25": 0,
+      "over50": 0,
+      "onePercentLow": 59.52,
+      "draws": 103,
+      "triangles": 1513510
+    },
+    "all": {
+      "frames": 721,
+      "fps": 60,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 16.8,
+      "over25": 0,
+      "over50": 0,
+      "onePercentLow": 59.52,
+      "draws": 103,
+      "triangles": 1509641
+    },
+    "changes": [
+      [
+        0,
+        "566x1224"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "ride",
+      "s": 200.52981333862147,
+      "u": 0.023373056940040854,
+      "speed": 20.094363494562675,
+      "air": 0,
+      "elapsed": 12.05833333333329,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        566,
+        1224
+      ],
+      "penalty": 0,
+      "calls": 106,
+      "triangles": 1498784
+    },
+    "memory": {
+      "geometries": 155,
+      "textures": 28
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  }
+]

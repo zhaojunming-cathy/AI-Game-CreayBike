@@ -1,0 +1,92 @@
+{
+  "name": "live",
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 900,
+      "avg_frame_rate": "60/1",
+      "duration": "85.033333",
+      "nb_frames": "5102"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "85.033000",
+      "nb_frames": "3987"
+    }
+  ],
+  "summary": {
+    "count": 10,
+    "mae": 2.6916,
+    "maxMAE": 3.8705,
+    "minPSNR": 33.1371
+  },
+  "rows": [
+    {
+      "index": 0,
+      "id": 0,
+      "mae": 1.6659,
+      "psnr": 39.4076
+    },
+    {
+      "index": 108,
+      "id": 108,
+      "mae": 2.513,
+      "psnr": 36.9563
+    },
+    {
+      "index": 294,
+      "id": 294,
+      "mae": 2.9648,
+      "psnr": 35.3912
+    },
+    {
+      "index": 534,
+      "id": 534,
+      "mae": 3.071,
+      "psnr": 34.8729
+    },
+    {
+      "index": 960,
+      "id": 960,
+      "mae": 2.1524,
+      "psnr": 37.7325
+    },
+    {
+      "index": 1680,
+      "id": 1680,
+      "mae": 3.4539,
+      "psnr": 33.8968
+    },
+    {
+      "index": 2520,
+      "id": 2520,
+      "mae": 2.6983,
+      "psnr": 36.2723
+    },
+    {
+      "index": 3540,
+      "id": 3540,
+      "mae": 3.8705,
+      "psnr": 33.1371
+    },
+    {
+      "index": 4320,
+      "id": 4320,
+      "mae": 3.7944,
+      "psnr": 33.2178
+    },
+    {
+      "index": 5087,
+      "id": 5087,
+      "mae": 0.7323,
+      "psnr": 46.252
+    }
+  ],
+  "nSamples": 8163328,
+  "mean": -23.7,
+  "peak": -4.4
+}

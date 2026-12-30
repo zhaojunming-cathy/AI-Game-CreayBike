@@ -1,0 +1,46 @@
+{
+  "sampleRate": 24000,
+  "seconds": 120,
+  "laps": [
+    {
+      "rate": 24,
+      "activeDuringPause": 8,
+      "rmsDb": -22.62,
+      "peakDb": -2.34
+    },
+    {
+      "rate": 60,
+      "activeDuringPause": 8,
+      "rmsDb": -22.62,
+      "peakDb": -2.34
+    },
+    {
+      "rate": 120,
+      "activeDuringPause": 8,
+      "rmsDb": -22.59,
+      "peakDb": -2.34
+    },
+    {
+      "rate": 30,
+      "activeDuringPause": 8,
+      "rmsDb": -22.64,
+      "peakDb": -2.34
+    },
+    {
+      "rate": 90,
+      "activeDuringPause": 8,
+      "rmsDb": -22.68,
+      "peakDb": -2.34
+    }
+  ],
+  "voices": {
+    "started": 923,
+    "ended": 915,
+    "active": 8,
+    "maxActive": 40,
+    "contexts": 1,
+    "loops": 8
+  },
+  "startupMs": 55.6000000089407,
+  "renderMs": 1299.300000011921
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>云脊速降 · 实机对照与验收</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="rail">
+  <div class="wordmark"><svg width="35" height="25" viewBox="0 0 56 36" fill="currentColor" aria-hidden="true"><path d="M0 33 24 3h9L9 33zm14 0L38 3l17 30H34l5-6h5l-7-12-14 18z"/></svg>CLOUDBREAK</div>
+  <nav><a href="#match">对照</a><a href="#track">轨迹</a><a href="#ride">实机</a><a href="#perf">帧率</a></nav>
+  <a href="./Cloudbreak.html" class="play">进入游戏 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<section id="match">
+ <div class="line">
+  <div><div class="eyebrow">01　/　风岬线　·　第一人称山地车</div><h1>云脊速降<span class="mid"> / </span><span class="thin">实机对照</span></h1></div>
+  <div class="buttons">
+    <div class="segment" aria-label="比较模式"><button id="pair" aria-pressed="true">并排</button><button id="wipe" aria-pressed="false">滑动对照</button></div>
+    <button aria-pressed="false" id="target">红衣定位</button>
+    <button aria-pressed="false" id="motion">连续对照</button>
+  </div>
+ </div>
+ <div id="viewer" aria-label="视频参考图与游戏实机截图">
+  <figure class="reference"><img id="ref" alt="本地参考片原帧"><video id="movieRef" muted playsinline preload="none" aria-label="视频原片"></video><i class="dot" hidden></i><figcaption>视频　480²</figcaption></figure>
+  <figure class="sim"><img id="real" alt="同一时刻的游戏实机"><video id="movieGame" muted playsinline preload="none" aria-label="实机重放"></video><i class="dot" hidden></i><figcaption>实机　1080²</figcaption></figure>
+  <div id="handle" hidden><span aria-hidden="true">‹ ›</span></div>
+  <input id="slider" type="range" min="0" max="100" value="50" aria-label="拖动分界线" hidden>
+ </div>
+ <div id="movieTools" hidden>
+   <button id="transport">暂停</button><button id="rate" aria-pressed="false">半速</button><span id="sync"></span>
+ </div>
+ <p class="fine" id="mediaHelp" role="status" hidden></p>
+ <div class="controls">
+  <button id="prev" aria-label="上一帧">←</button>
+  <output id="counter" for="step">01 / 16</output>
+  <input id="step" type="range" min="0" max="15" value="0" aria-label="选择对照时刻">
+  <strong id="stamp">0.000 s</strong>
+  <button id="next" aria-label="下一帧">→</button>
+ </div>
+ <div id="moments" aria-label="关键帧时间"></div>
+ <div id="notes" aria-live="polite"><div><h2 id="label"></h2><p id="note"></p></div><dl id="fields"></dl></div>
+ <p class="fine"><a href="./Cloudbreak.html?square">方屏试玩 ↗</a>　按 Enter 出发、H 隐藏信息，松手滑行 15 秒。按 C 随时切换画幅。</p>
+ <p class="fine">左右键切换 16 张静帧。点「连续对照」可静音同步播放或按左右键逐帧查看，需本机项目内的 reference.mp4 和同目录的 15 秒实机视频。<a href="https://www.bilibili.com/video/BV1dSSEzsEe6/?p=1" rel="noopener" target="_blank">B 站原片 ↗</a> 的条目标注为 1440²，实际可逐帧分析的本地视频流为 480²、约 24 fps、361 帧。参考图保留原始构图与标记，仅作本地对照。右侧为高画质、隐藏计时界面的直接渲染，出发后没有踩踏或转向输入。秒数按帧号除以 24 计算。</p>
+</section>
+<section id="track">
+ <div class="line">
+   <div><div class="eyebrow">02　/　连续运动</div><h2>领骑员在画面里的位置</h2></div>
+   <div class="segment"><button id="yaxis" aria-pressed="true">纵向</button><button id="xaxis" aria-pressed="false">横向</button></div>
+ </div>
+ <div class="legend"><span class="cream">●　参考片</span><span class="lime">●　游戏</span><span class="muted" id="axis"></span></div>
+ <div id="chart"></div>
+ <p id="traceNote"></p>
+ <p class="fine">两段视频同样解码到 480²，按红色阈值、连通区域和相邻帧距离追踪衣服及背包。镜头转动、遮挡、曝光和红花会影响结果。数值只描述二维构图偏差，不能代表画质相似度。上方的骑手占高来自游戏骨骼蒙皮后的完整人物和车轮投影。</p>
+ <h3>画面迭代实录</h3>
+ <div id="iterations"></div>
+</section>
+<section id="ride">
+ <div class="line">
+  <div><div class="eyebrow">03　/　赛道和输入</div><h2>从花坡骑到海湾</h2></div>
+  <div class="links"><a href="./Cloudbreak-ride.mp4">15 秒方屏 ↗</a><a href="./Cloudbreak-course.mp4">全程宽屏 ↗</a><a href="./Cloudbreak-live.mp4">实时录屏 ↗</a></div>
+ </div>
+ <p id="race"></p>
+ <div id="gallery"></div>
+ <p class="fine">点击任一实机图可放大。实时录屏来自断网浏览器的实际骑行，画面保留计时和操作提示。另两段影片按固定时间步逐帧生成，方屏在每帧执行 5 个物理步，全程宽屏每帧执行 2 个物理步。录制使用游戏的 Web Audio 混音，未加入参考片中的音频。实时渲染性能见下方。</p>
+</section>
+<section id="perf">
+ <div class="line"><div><div class="eyebrow">04　/　实时采样</div><h2>帧时间和兼容性</h2></div></div>
+ <p id="bench"></p>
+ <div class="table-wrap" tabindex="0" aria-label="实时渲染性能"><table>
+ <thead><tr><th>测试</th><th>实际渲染像素</th><th>画质</th><th>平均 FPS</th><th>P95 毫秒</th><th>最慢 1% FPS</th><th>最长毫秒</th></tr></thead><tbody id="perfRows"></tbody>
+ </table></div>
+ <p id="long"></p>
+ <p class="fine">表中列出首轮短测，每项 25 秒，剔除前 2 秒。第二轮与逐帧数据见源码包 docs/VALIDATION.md。P95 表示 95% 的帧间隔不超过该数值。最慢 1% FPS 用最慢 1% 的平均帧间隔换算。手机两项仅模拟视口、触控和像素比，硬件仍为同一台 Mac。未验证实体手机发热、耗电、浏览器内置 WebView 或低端显卡。</p>
+ <div class="stutters">
+  <div class="line"><h3>全程每 25 米的最长帧间隔</h3><button id="slowest">定位最长间隔</button></div>
+  <div id="strips"></div>
+  <input type="range" id="location" aria-label="查看不同里程的帧间隔" min="0" max="74" value="25">
+  <div class="zoneTools"><output for="location" id="zone"></output><button id="viewRoad" aria-haspopup="dialog">查看对应路段 ↗</button></div>
+  <div id="localPerf"></div>
+  <p class="fine">点击色块或拖动滑杆对比同一路段的三次 1080p 竞速。绿色表示该段没有超过 25 毫秒的间隔，橙色表示有，红色表示超过 50 毫秒。按每帧末端里程归段，最后一段不足 25 米。</p>
+ </div>
+ <div id="tests"></div>
+</section>
+<section id="gaps">
+ <div class="line"><div><div class="eyebrow">05　/　可见差距</div><h2>仍与参考片不同的部分</h2></div></div>
+ <div class="narrative">
+  <div><h3>空间与光线</h3><p>游戏重新设计了山体和路线，石拱更靠近视线中心，瀑布更醒目，右弯出现得更早。天空偏蓝，逆光的光晕和海上白浪较弱。低云使用离线体积采样，谷雾在三维空间实时绘制。</p></div>
+  <div><h3>地表与人物</h3><p>远处林冠在侧视时仍能看出重复形状。草坡更明亮、车辙更清楚，部分近景草叶和辐条会闪烁。骑手的服饰、关节、手指和转身轨迹由程序生成，镜头摆动也比原片克制。画面下部相邻帧的位移中位数为 4.53 像素，原片约 8.10 像素，近景掠过感偏弱。</p></div>
+  <div><h3>物理与玩法</h3><p>第一人称玩家负责过门、控速和起跳。领骑员沿引导线表演转体，双方无实体碰撞。车体采用辅助循迹和弹簧模型。计时、旗门和短片结束后的路段都是本作设计。</p></div>
+ </div>
+</section>
+</main>
+<footer>云脊速降　/　风岬线<span>本地验收记录　·　2026.12.29</span></footer>
+<dialog id="zoom"><button id="close" aria-label="关闭">×</button><img id="enlarged" alt=""><p id="caption"></p></dialog>
+<dialog id="road" aria-labelledby="roadTitle">
+ <div class="zoneTools"><b id="roadTitle"></b><button id="closeRoad" aria-label="关闭路段录像">关闭</button></div>
+ <video id="courseFilm" playsinline muted preload="none" aria-label="风岬线全程录像"></video>
+ <div class="zoneTools" id="roadTransport" hidden>
+  <button id="roadPlay" aria-controls="courseFilm">播放</button>
+  <input type="range" id="roadProgress" min="0" value="0" step="1" aria-label="逐帧查看全程录像" aria-controls="courseFilm">
+  <button id="roadAudio" aria-label="播放游戏音效" aria-pressed="false">音效</button>
+ </div>
+ <p id="roadError" hidden role="status">请将 Cloudbreak-course.mp4 与本页放在同一文件夹，再用支持 H.264 的浏览器打开。</p>
+ <div class="zoneTools"><button id="roadBefore">← 上一段</button><output id="roadNow"></output><button id="roadAfter">下一段 →</button></div>
+ <p class="fine">按里程定位到区间中点。拖动滑杆，或选中后按左右键逐帧查看。画面来自单独录制的<a href="./Cloudbreak-course.mp4" target="_blank" rel="noopener">全程重放 ↗</a>。</p>
+</dialog>
+<script id="payload" type="application/json">__DATA__</script>
+<script>/*MOTION*/
+/*APP*/</script>
+</body></html>

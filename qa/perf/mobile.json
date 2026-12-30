@@ -1,0 +1,759 @@
+[
+  {
+    "label": "ios",
+    "browser": [
+      {
+        "t": 14,
+        "kind": "browser",
+        "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3 Mobile/15E148 Safari/604.1",
+        "cores": 8,
+        "touches": 5,
+        "view": [
+          402,
+          714,
+          402,
+          714,
+          3
+        ]
+      }
+    ],
+    "loaded": [
+      {
+        "t": 9923,
+        "kind": "loaded",
+        "quality": "medium",
+        "version": "WebGL 2.0",
+        "renderer": "WebKit WebGL",
+        "hdr": true,
+        "attrs": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false
+        },
+        "probe": null
+      }
+    ],
+    "errors": [],
+    "events": [
+      "go",
+      "jump",
+      "restart",
+      "game",
+      "stick",
+      "brake"
+    ],
+    "bounds": [
+      {
+        "kind": "portrait",
+        "view": [
+          402,
+          714,
+          402,
+          714,
+          3
+        ],
+        "buttons": {
+          "sound": [
+            303,
+            18,
+            37,
+            37
+          ],
+          "pause": [
+            347,
+            18,
+            37,
+            37
+          ],
+          "stick": [
+            18,
+            631,
+            132,
+            66
+          ],
+          "brake": [
+            238,
+            637,
+            60,
+            60
+          ],
+          "jump": [
+            314,
+            519,
+            60,
+            60
+          ],
+          "pedal": [
+            312,
+            625,
+            72,
+            72
+          ]
+        }
+      },
+      {
+        "kind": "wide",
+        "view": [
+          874,
+          338,
+          874,
+          338,
+          3
+        ],
+        "buttons": {
+          "sound": [
+            731,
+            15,
+            37,
+            37
+          ],
+          "pause": [
+            775,
+            15,
+            37,
+            37
+          ],
+          "stick": [
+            62,
+            240,
+            132,
+            66
+          ],
+          "brake": [
+            679,
+            252,
+            54,
+            54
+          ],
+          "jump": [
+            756,
+            178,
+            53,
+            53
+          ],
+          "pedal": [
+            747,
+            241,
+            65,
+            65
+          ]
+        }
+      }
+    ],
+    "issues": [],
+    "rides": [
+      {
+        "mode": "finish",
+        "result": "02:12.34",
+        "elapsed": 122.342,
+        "wall": 123.455,
+        "withoutPauses": 123.455,
+        "audio": {
+          "samples": 51,
+          "states": [
+            "suspended",
+            "running"
+          ],
+          "outputs": 1,
+          "hz": 48000,
+          "playing": 50
+        },
+        "intervals": 7219,
+        "seconds": 123.239,
+        "fps": 58.58,
+        "max": 786,
+        "quality": "medium",
+        "dimensions": [
+          "583×1035",
+          "1267×490"
+        ],
+        "pauses": 0,
+        "pauseSpans": [],
+        "cleared": 6,
+        "penalty": 10,
+        "hits": 2,
+        "crashes": 0,
+        "jumps": 7,
+        "distance": 1866,
+        "glErrors": 0,
+        "glCodes": [],
+        "periods": [
+          [
+            2.13,
+            626
+          ],
+          [
+            17.71,
+            786
+          ]
+        ]
+      },
+      {
+        "mode": "finish",
+        "result": "02:12.97",
+        "elapsed": 122.975,
+        "wall": 123.324,
+        "withoutPauses": 123.324,
+        "audio": {
+          "samples": 52,
+          "states": [
+            "running"
+          ],
+          "outputs": 1,
+          "hz": 48000,
+          "playing": 52
+        },
+        "intervals": 7284,
+        "seconds": 122.987,
+        "fps": 59.23,
+        "max": 282,
+        "quality": "medium",
+        "dimensions": [
+          "1267×490",
+          "1165×450",
+          "1234×477"
+        ],
+        "pauses": 0,
+        "pauseSpans": [],
+        "cleared": 6,
+        "penalty": 10,
+        "hits": 2,
+        "crashes": 0,
+        "jumps": 7,
+        "distance": 1866,
+        "glErrors": 0,
+        "glCodes": [],
+        "periods": [
+          [
+            2.47,
+            282
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "label": "android",
+    "browser": [
+      {
+        "t": 232,
+        "kind": "browser",
+        "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
+        "cores": 2,
+        "touches": 5,
+        "view": [
+          411,
+          808,
+          411,
+          864,
+          2.625
+        ]
+      }
+    ],
+    "loaded": [
+      {
+        "t": 16287,
+        "kind": "loaded",
+        "quality": "low",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "WebKit WebGL",
+        "hdr": true,
+        "attrs": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "probe": null
+      }
+    ],
+    "errors": [],
+    "events": [
+      "go",
+      "jump",
+      "jump",
+      "pause",
+      "continue",
+      "stick",
+      "pedal",
+      "brake",
+      "restart"
+    ],
+    "bounds": [
+      {
+        "kind": "portrait",
+        "view": [
+          411,
+          808,
+          411,
+          808,
+          2.625
+        ],
+        "buttons": {
+          "sound": [
+            268,
+            18,
+            37,
+            37
+          ],
+          "pause": [
+            356,
+            18,
+            37,
+            37
+          ],
+          "stick": [
+            18,
+            701,
+            132,
+            66
+          ],
+          "brake": [
+            247,
+            707,
+            60,
+            60
+          ],
+          "jump": [
+            323,
+            574,
+            60,
+            60
+          ],
+          "pedal": [
+            321,
+            695,
+            72,
+            72
+          ]
+        }
+      },
+      {
+        "kind": "wide",
+        "view": [
+          864,
+          327,
+          864,
+          327,
+          2.625
+        ],
+        "buttons": {
+          "sound": [
+            724,
+            15,
+            37,
+            37
+          ],
+          "pause": [
+            812,
+            15,
+            37,
+            37
+          ],
+          "stick": [
+            18,
+            225,
+            132,
+            66
+          ],
+          "brake": [
+            713,
+            237,
+            54,
+            54
+          ],
+          "jump": [
+            790,
+            163,
+            53,
+            53
+          ],
+          "pedal": [
+            781,
+            226,
+            65,
+            65
+          ]
+        }
+      }
+    ],
+    "issues": [],
+    "rides": [
+      {
+        "mode": "finish",
+        "result": "02:08.08",
+        "elapsed": 119.083,
+        "wall": 187.292,
+        "withoutPauses": 142.303,
+        "audio": {
+          "samples": 59,
+          "states": [
+            "suspended",
+            "running"
+          ],
+          "outputs": 1,
+          "hz": 48000,
+          "playing": 56
+        },
+        "intervals": 3028,
+        "seconds": 142.04,
+        "fps": 21.32,
+        "max": 1666.7,
+        "quality": "low",
+        "dimensions": [
+          "596×1172",
+          "501×984",
+          "424×833",
+          "405×797",
+          "852×322"
+        ],
+        "pauses": 1,
+        "pauseSpans": [
+          {
+            "start": 71148,
+            "end": 116137,
+            "elapsed": 28.733,
+            "distance": 491,
+            "resumed": 491,
+            "resumedElapsed": 28.733,
+            "ms": 44989
+          }
+        ],
+        "cleared": 6,
+        "penalty": 9,
+        "hits": 1,
+        "crashes": 0,
+        "jumps": 7,
+        "distance": 1866,
+        "glErrors": 0,
+        "glCodes": [],
+        "periods": [
+          [
+            1.58,
+            550.1
+          ],
+          [
+            27.31,
+            1100
+          ],
+          [
+            28.73,
+            733.3
+          ],
+          [
+            31.22,
+            216.7
+          ],
+          [
+            38.66,
+            383.4
+          ],
+          [
+            41.32,
+            366.7
+          ],
+          [
+            42.86,
+            866.6
+          ],
+          [
+            45.41,
+            216.6
+          ],
+          [
+            47.57,
+            1366.7
+          ],
+          [
+            48.05,
+            1450.1
+          ],
+          [
+            49.56,
+            833.3
+          ],
+          [
+            51.02,
+            1416.7
+          ],
+          [
+            53.27,
+            716.7
+          ],
+          [
+            55.75,
+            316.7
+          ],
+          [
+            57.52,
+            616.6
+          ],
+          [
+            60.1,
+            450.1
+          ],
+          [
+            61.27,
+            1116.6
+          ],
+          [
+            63.82,
+            383.4
+          ],
+          [
+            65.04,
+            1316.7
+          ],
+          [
+            66.31,
+            783.3
+          ],
+          [
+            67.47,
+            1183.3
+          ],
+          [
+            68.2,
+            1666.7
+          ],
+          [
+            70.43,
+            550
+          ],
+          [
+            72.17,
+            800
+          ],
+          [
+            74.73,
+            250
+          ],
+          [
+            77.34,
+            250.1
+          ],
+          [
+            82.28,
+            333.4
+          ],
+          [
+            89.8,
+            233.3
+          ],
+          [
+            94.61,
+            449.9
+          ],
+          [
+            97.09,
+            300
+          ],
+          [
+            99.69,
+            383.4
+          ],
+          [
+            102.04,
+            233.3
+          ],
+          [
+            104.78,
+            216.7
+          ],
+          [
+            117.34,
+            216.6
+          ]
+        ]
+      },
+      {
+        "mode": "finish",
+        "result": "02:12.00",
+        "elapsed": 122.008,
+        "wall": 135.55,
+        "withoutPauses": 135.55,
+        "audio": {
+          "samples": 53,
+          "states": [
+            "suspended",
+            "running"
+          ],
+          "outputs": 1,
+          "hz": 48000,
+          "playing": 52
+        },
+        "intervals": 2675,
+        "seconds": 133.965,
+        "fps": 19.97,
+        "max": 1350,
+        "quality": "low",
+        "dimensions": [
+          "852×322"
+        ],
+        "pauses": 0,
+        "pauseSpans": [],
+        "cleared": 6,
+        "penalty": 10,
+        "hits": 2,
+        "crashes": 0,
+        "jumps": 6,
+        "distance": 1866,
+        "glErrors": 0,
+        "glCodes": [],
+        "periods": [
+          [
+            2.41,
+            316.6
+          ],
+          [
+            4.88,
+            216.6
+          ],
+          [
+            9.88,
+            233.4
+          ],
+          [
+            12.22,
+            499.9
+          ],
+          [
+            14.83,
+            233.3
+          ],
+          [
+            16.78,
+            750
+          ],
+          [
+            19.42,
+            350
+          ],
+          [
+            34.49,
+            283.3
+          ],
+          [
+            42.12,
+            216.7
+          ],
+          [
+            49.25,
+            533.4
+          ],
+          [
+            51.95,
+            200
+          ],
+          [
+            56.95,
+            233.2
+          ],
+          [
+            59.13,
+            516.7
+          ],
+          [
+            61.62,
+            266.7
+          ],
+          [
+            63.75,
+            533.3
+          ],
+          [
+            65.97,
+            583.4
+          ],
+          [
+            68.58,
+            250
+          ],
+          [
+            71.02,
+            350
+          ],
+          [
+            75.61,
+            716.8
+          ],
+          [
+            78.12,
+            300
+          ],
+          [
+            79.82,
+            1033.4
+          ],
+          [
+            81.14,
+            1350
+          ],
+          [
+            83.43,
+            533.4
+          ],
+          [
+            85.65,
+            633.5
+          ],
+          [
+            88.2,
+            250
+          ],
+          [
+            93.08,
+            333.4
+          ],
+          [
+            95.08,
+            950
+          ],
+          [
+            99.49,
+            666.7
+          ],
+          [
+            101.9,
+            383.3
+          ],
+          [
+            104.63,
+            200
+          ],
+          [
+            106.81,
+            1116.7
+          ],
+          [
+            113.81,
+            966.6
+          ],
+          [
+            115.84,
+            716.6
+          ],
+          [
+            120.54,
+            516.7
+          ],
+          [
+            122.01,
+            516.7
+          ]
+        ]
+      }
+    ]
+  }
+]

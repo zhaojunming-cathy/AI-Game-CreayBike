@@ -1,0 +1,188 @@
+
+> cloudbreak-downhill@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: A fall after each of the ten gates never pays a boost twice or discards an earlier penalty
+ok 1 - A fall after each of the ten gates never pays a boost twice or discards an earlier penalty
+  ---
+  duration_ms: 177.114625
+  type: 'test'
+  ...
+# Subtest: Identical input held over uneven batches and 120 Hz ticks gives the same course events
+ok 2 - Identical input held over uneven batches and 120 Hz ticks gives the same course events
+  ---
+  duration_ms: 113.638125
+  type: 'test'
+  ...
+# Subtest: A delayed update has bounded catch-up and does not queue deferred steps across a pause
+ok 3 - A delayed update has bounded catch-up and does not queue deferred steps across a pause
+  ---
+  duration_ms: 0.306041
+  type: 'test'
+  ...
+# Subtest: whole ticks use the identical camera input and dt (24, 30, 60 and 120 Hz)
+ok 4 - whole ticks use the identical camera input and dt (24, 30, 60 and 120 Hz)
+  ---
+  duration_ms: 265.67275
+  type: 'test'
+  ...
+# Subtest: fractional camera frames advance even when a full tick has not been committed
+ok 5 - fractional camera frames advance even when a full tick has not been committed
+  ---
+  duration_ms: 135.79775
+  type: 'test'
+  ...
+# Subtest: visual prediction cannot write scores, emit events, or change the result
+ok 6 - visual prediction cannot write scores, emit events, or change the result
+  ---
+  duration_ms: 388.064917
+  type: 'test'
+  ...
+# Subtest: pause and redraw keep fractional motion, reset discards it
+ok 7 - pause and redraw keep fractional motion, reset discards it
+  ---
+  duration_ms: 0.25075
+  type: 'test'
+  ...
+# Subtest: grass shadows cross a tile boundary and survive a full atlas wrap
+ok 8 - grass shadows cross a tile boundary and survive a full atlas wrap
+  ---
+  duration_ms: 7.71075
+  type: 'test'
+  ...
+# Subtest: the optional phone launcher prefers Wi-Fi and omits virtual, public and loopback interfaces
+ok 9 - the optional phone launcher prefers Wi-Fi and omits virtual, public and loopback interfaces
+  ---
+  duration_ms: 2.560875
+  type: 'test'
+  ...
+# Subtest: a phone preview serves only the standalone game and closes after use
+ok 10 - a phone preview serves only the standalone game and closes after use
+  ---
+  duration_ms: 58.602083
+  type: 'test'
+  ...
+# Subtest: Course is continuous, metre progress rises monotonically, gates fit both wheels
+ok 11 - Course is continuous, metre progress rises monotonically, gates fit both wheels
+  ---
+  duration_ms: 21.157459
+  type: 'test'
+  ...
+# Subtest: 120 Hz integration reaches the same finish at 24, 30, 60, 90, 120 and 144 Hz
+ok 12 - 120 Hz integration reaches the same finish at 24, 30, 60, 90, 120 and 144 Hz
+  ---
+  duration_ms: 367.888625
+  type: 'test'
+  ...
+# Subtest: Both analog steering and low-rate digital steering can clear all gates with no penalties
+ok 13 - Both analog steering and low-rate digital steering can clear all gates with no penalties
+  ---
+  duration_ms: 76.559625
+  type: 'test'
+  ...
+# Subtest: A stopped bike remains on the slope under braking, then can pedal away
+ok 14 - A stopped bike remains on the slope under braking, then can pedal away
+  ---
+  duration_ms: 2.901834
+  type: 'test'
+  ...
+# Subtest: An input pulse shorter than one tick is buffered. Landing happens once and the fork damps
+ok 15 - An input pulse shorter than one tick is buffered. Landing happens once and the fork damps
+  ---
+  duration_ms: 1.627708
+  type: 'test'
+  ...
+# Subtest: Approaching the same boulder head-on, outside its width and above it gives distinct results
+ok 16 - Approaching the same boulder head-on, outside its width and above it gives distinct results
+  ---
+  duration_ms: 1.153458
+  type: 'test'
+  ...
+# Subtest: Airborne cliff escapes cannot run away below the island
+ok 17 - Airborne cliff escapes cannot run away below the island
+  ---
+  duration_ms: 126.361459
+  type: 'test'
+  ...
+# Subtest: A cleared gate is never scored twice after a fall. Pausing freezes both the run and the fall
+ok 18 - A cleared gate is never scored twice after a fall. Pausing freezes both the run and the fall
+  ---
+  duration_ms: 0.618166
+  type: 'test'
+  ...
+# Subtest: The lead rider demonstrates every gate, avoids each rock and completes distinct aerial moves over all lips
+ok 19 - The lead rider demonstrates every gate, avoids each rock and completes distinct aerial moves over all lips
+  ---
+  duration_ms: 6.072792
+  type: 'test'
+  ...
+# Subtest: The follow camera stays above the rider and the pacer completes a jump after braking
+ok 20 - The follow camera stays above the rider and the pacer completes a jump after braking
+  ---
+  duration_ms: 8.446417
+  type: 'test'
+  ...
+# Subtest: Timer preserves minutes and hundredths across rounding boundaries
+ok 21 - Timer preserves minutes and hundredths across rounding boundaries
+  ---
+  duration_ms: 0.189875
+  type: 'test'
+  ...
+# Subtest: One long frame, suspension and occasional missed refreshes keep full resolution
+ok 22 - One long frame, suspension and occasional missed refreshes keep full resolution
+  ---
+  duration_ms: 0.633542
+  type: 'test'
+  ...
+# Subtest: Sustained load reduces pixel count, with a floor and delayed recovery
+ok 23 - Sustained load reduces pixel count, with a floor and delayed recovery
+  ---
+  duration_ms: 1.02475
+  type: 'test'
+  ...
+# Subtest: After a resize an old sample window cannot reduce the new viewport
+ok 24 - After a resize an old sample window cannot reduce the new viewport
+  ---
+  duration_ms: 0.108459
+  type: 'test'
+  ...
+# Subtest: Gold requires a penalty-free ride and all gates. Other awards use final time
+ok 25 - Gold requires a penalty-free ride and all gates. Other awards use final time
+  ---
+  duration_ms: 0.884833
+  type: 'test'
+  ...
+# Subtest: Invalid, disabled, partial and slower results cannot replace a valid local record
+ok 26 - Invalid, disabled, partial and slower results cannot replace a valid local record
+  ---
+  duration_ms: 0.385542
+  type: 'test'
+  ...
+# Subtest: A result on the previous ridge cannot obscure a new finish or its split times
+ok 27 - A result on the previous ridge cannot obscure a new finish or its split times
+  ---
+  duration_ms: 0.587042
+  type: 'test'
+  ...
+# Subtest: A partial rock or land tile never enters view, even across a crash, seek or immediate restart
+ok 28 - A partial rock or land tile never enters view, even across a crash, seek or immediate restart
+  ---
+  duration_ms: 1122.60825
+  type: 'test'
+  ...
+# Subtest: Ridge surfaces have stable topology and correctly sized indices at each detail level
+ok 29 - Ridge surfaces have stable topology and correctly sized indices at each detail level
+  ---
+  duration_ms: 201.808375
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1425.566916

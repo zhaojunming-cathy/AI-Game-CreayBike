@@ -1,0 +1,194 @@
+[
+  {
+    "kind": "wide",
+    "width": 864,
+    "height": 303,
+    "before": {
+      "size": [
+        1253,
+        439
+      ],
+      "quality": "low",
+      "aa": true,
+      "samples": 4,
+      "worldSamples": 0
+    },
+    "after": {
+      "size": [
+        1253,
+        439
+      ],
+      "quality": "low",
+      "aa": false,
+      "samples": 0,
+      "worldSamples": 0
+    },
+    "mae": 0.148877,
+    "upper": 0,
+    "over16": 0.0031,
+    "results": [
+      {
+        "frame": 0,
+        "mae": 0.1109,
+        "upper": 0,
+        "over16": 0.002211
+      },
+      {
+        "frame": 24,
+        "mae": 0.11413,
+        "upper": 0,
+        "over16": 0.002585
+      },
+      {
+        "frame": 63,
+        "mae": 0.13328,
+        "upper": 0,
+        "over16": 0.002975
+      },
+      {
+        "frame": 103,
+        "mae": 0.1227,
+        "upper": 0,
+        "over16": 0.002589
+      },
+      {
+        "frame": 144,
+        "mae": 0.15317,
+        "upper": 0,
+        "over16": 0.003366
+      },
+      {
+        "frame": 197,
+        "mae": 0.19003,
+        "upper": 0,
+        "over16": 0.003741
+      },
+      {
+        "frame": 224,
+        "mae": 0.15605,
+        "upper": 0,
+        "over16": 0.003283
+      },
+      {
+        "frame": 240,
+        "mae": 0.15193,
+        "upper": 0,
+        "over16": 0.003229
+      },
+      {
+        "frame": 267,
+        "mae": 0.18126,
+        "upper": 0,
+        "over16": 0.003543
+      },
+      {
+        "frame": 332,
+        "mae": 0.13533,
+        "upper": 0,
+        "over16": 0.002901
+      },
+      {
+        "frame": 360,
+        "mae": 0.18887,
+        "upper": 0,
+        "over16": 0.003673
+      }
+    ]
+  },
+  {
+    "kind": "portrait",
+    "width": 411,
+    "height": 784,
+    "before": {
+      "size": [
+        596,
+        1137
+      ],
+      "quality": "low",
+      "aa": true,
+      "samples": 4,
+      "worldSamples": 0
+    },
+    "after": {
+      "size": [
+        596,
+        1137
+      ],
+      "quality": "low",
+      "aa": false,
+      "samples": 0,
+      "worldSamples": 0
+    },
+    "mae": 0.169759,
+    "upper": 0,
+    "over16": 0.003468,
+    "results": [
+      {
+        "frame": 0,
+        "mae": 0.12585,
+        "upper": 0,
+        "over16": 0.002381
+      },
+      {
+        "frame": 24,
+        "mae": 0.13942,
+        "upper": 0,
+        "over16": 0.003024
+      },
+      {
+        "frame": 63,
+        "mae": 0.16422,
+        "upper": 0,
+        "over16": 0.00351
+      },
+      {
+        "frame": 103,
+        "mae": 0.13202,
+        "upper": 0,
+        "over16": 0.002783
+      },
+      {
+        "frame": 144,
+        "mae": 0.16214,
+        "upper": 0,
+        "over16": 0.003624
+      },
+      {
+        "frame": 197,
+        "mae": 0.20568,
+        "upper": 0,
+        "over16": 0.004002
+      },
+      {
+        "frame": 224,
+        "mae": 0.17194,
+        "upper": 0,
+        "over16": 0.003611
+      },
+      {
+        "frame": 240,
+        "mae": 0.18475,
+        "upper": 0,
+        "over16": 0.003796
+      },
+      {
+        "frame": 267,
+        "mae": 0.21069,
+        "upper": 0,
+        "over16": 0.004027
+      },
+      {
+        "frame": 332,
+        "mae": 0.16079,
+        "upper": 0,
+        "over16": 0.003368
+      },
+      {
+        "frame": 360,
+        "mae": 0.20985,
+        "upper": 0,
+        "over16": 0.004022
+      }
+    ]
+  }
+]

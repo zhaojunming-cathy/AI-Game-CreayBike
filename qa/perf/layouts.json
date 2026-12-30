@@ -1,0 +1,2617 @@
+{
+  "cases": [
+    {
+      "id": "320x480",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 153.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 186,
+          "right": 305,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 320,
+          "top": 365.8125,
+          "bottom": 462
+        }
+      ]
+    },
+    {
+      "id": "320x480",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 186,
+          "right": 305,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 84.96875,
+          "top": 14,
+          "bottom": 49.265625
+        },
+        {
+          "label": "course",
+          "left": 15,
+          "right": 305,
+          "top": 56,
+          "bottom": 82.796875
+        },
+        {
+          "label": "stick",
+          "left": 9,
+          "right": 141,
+          "top": 397,
+          "bottom": 463
+        },
+        {
+          "label": "brake",
+          "left": 165,
+          "right": 225,
+          "top": 403,
+          "bottom": 463
+        },
+        {
+          "label": "jump",
+          "left": 241,
+          "right": 301,
+          "top": 318,
+          "bottom": 378
+        },
+        {
+          "label": "pedal",
+          "left": 239,
+          "right": 311,
+          "top": 391,
+          "bottom": 463
+        }
+      ]
+    },
+    {
+      "id": "320x480",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 186,
+          "right": 223,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 227,
+          "right": 264,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 268,
+          "right": 305,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 9,
+          "right": 141,
+          "top": 397,
+          "bottom": 463
+        },
+        {
+          "label": "brake",
+          "left": 165,
+          "right": 225,
+          "top": 403,
+          "bottom": 463
+        },
+        {
+          "label": "jump",
+          "left": 241,
+          "right": 301,
+          "top": 318,
+          "bottom": 378
+        },
+        {
+          "label": "pedal",
+          "left": 239,
+          "right": 311,
+          "top": 391,
+          "bottom": 463
+        }
+      ]
+    },
+    {
+      "id": "320x480",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 36,
+          "right": 65.546875,
+          "top": 56,
+          "bottom": 72.796875
+        },
+        {
+          "label": "timer",
+          "left": 126.75,
+          "right": 193.25,
+          "top": 53.203125,
+          "bottom": 75.59375
+        },
+        {
+          "label": "meters",
+          "left": 286.1875,
+          "right": 305,
+          "top": 56,
+          "bottom": 72.796875
+        }
+      ]
+    },
+    {
+      "id": "320x480",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 8,
+          "right": 312,
+          "top": 114.09375,
+          "bottom": 365.90625
+        }
+      ]
+    },
+    {
+      "id": "320x480",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 8,
+          "right": 312,
+          "top": 12,
+          "bottom": 468
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 162.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 288,
+          "right": 413,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 428,
+          "top": 205.8125,
+          "bottom": 302
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 288,
+          "right": 413,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 84.96875,
+          "top": 14,
+          "bottom": 49.265625
+        },
+        {
+          "label": "course",
+          "left": 110.875,
+          "right": 282.875,
+          "top": 15,
+          "bottom": 41.796875
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 277,
+          "right": 331,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 354,
+          "right": 407,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 345,
+          "right": 410,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 288,
+          "right": 325,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 332,
+          "right": 369,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 376,
+          "right": 413,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 277,
+          "right": 331,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 354,
+          "right": 407,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 345,
+          "right": 410,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 131.875,
+          "right": 161.421875,
+          "top": 15,
+          "bottom": 31.796875
+        },
+        {
+          "label": "timer",
+          "left": 216.375,
+          "right": 282.875,
+          "top": 12.203125,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 10.703125,
+          "right": 417.296875,
+          "top": 36.09375,
+          "bottom": 283.90625
+        }
+      ]
+    },
+    {
+      "id": "428x320",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 10.703125,
+          "right": 417.296875,
+          "top": 8,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 18,
+          "right": 165.53125,
+          "top": 18,
+          "bottom": 51.3125
+        },
+        {
+          "label": "actions",
+          "left": 217,
+          "right": 342,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 360,
+          "top": 474.015625,
+          "bottom": 592
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 217,
+          "right": 342,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "velocity",
+          "left": 18,
+          "right": 98.859375,
+          "top": 17,
+          "bottom": 58.15625
+        },
+        {
+          "label": "course",
+          "left": 18,
+          "right": 342,
+          "top": 73,
+          "bottom": 107.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 557,
+          "bottom": 623
+        },
+        {
+          "label": "brake",
+          "left": 196,
+          "right": 256,
+          "top": 563,
+          "bottom": 623
+        },
+        {
+          "label": "jump",
+          "left": 272,
+          "right": 332,
+          "top": 457.40625,
+          "bottom": 517.40625
+        },
+        {
+          "label": "pedal",
+          "left": 270,
+          "right": 342,
+          "top": 551,
+          "bottom": 623
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 217,
+          "right": 254,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "expand",
+          "left": 261,
+          "right": 298,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "pause",
+          "left": 305,
+          "right": 342,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 557,
+          "bottom": 623
+        },
+        {
+          "label": "brake",
+          "left": 196,
+          "right": 256,
+          "top": 563,
+          "bottom": 623
+        },
+        {
+          "label": "jump",
+          "left": 272,
+          "right": 332,
+          "top": 457.40625,
+          "bottom": 517.40625
+        },
+        {
+          "label": "pedal",
+          "left": 270,
+          "right": 342,
+          "top": 551,
+          "bottom": 623
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 39,
+          "right": 73.46875,
+          "top": 73,
+          "bottom": 92.59375
+        },
+        {
+          "label": "timer",
+          "left": 142.890625,
+          "right": 217.109375,
+          "top": 70.203125,
+          "bottom": 95.390625
+        },
+        {
+          "label": "meters",
+          "left": 320.046875,
+          "right": 342,
+          "top": 73,
+          "bottom": 92.59375
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 9,
+          "right": 351,
+          "top": 164.640625,
+          "bottom": 475.359375
+        }
+      ]
+    },
+    {
+      "id": "360x640",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 9,
+          "right": 351,
+          "top": 76.0625,
+          "bottom": 563.9375
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 18,
+          "right": 165.53125,
+          "top": 18,
+          "bottom": 51.3125
+        },
+        {
+          "label": "actions",
+          "left": 247,
+          "right": 372,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 390,
+          "top": 678.015625,
+          "bottom": 796
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 247,
+          "right": 372,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "velocity",
+          "left": 18,
+          "right": 98.859375,
+          "top": 17,
+          "bottom": 58.15625
+        },
+        {
+          "label": "course",
+          "left": 18,
+          "right": 372,
+          "top": 73,
+          "bottom": 107.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 761,
+          "bottom": 827
+        },
+        {
+          "label": "brake",
+          "left": 226,
+          "right": 286,
+          "top": 767,
+          "bottom": 827
+        },
+        {
+          "label": "jump",
+          "left": 302,
+          "right": 362,
+          "top": 627.75,
+          "bottom": 687.75
+        },
+        {
+          "label": "pedal",
+          "left": 300,
+          "right": 372,
+          "top": 755,
+          "bottom": 827
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 247,
+          "right": 284,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "expand",
+          "left": 291,
+          "right": 328,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "pause",
+          "left": 335,
+          "right": 372,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 761,
+          "bottom": 827
+        },
+        {
+          "label": "brake",
+          "left": 226,
+          "right": 286,
+          "top": 767,
+          "bottom": 827
+        },
+        {
+          "label": "jump",
+          "left": 302,
+          "right": 362,
+          "top": 627.75,
+          "bottom": 687.75
+        },
+        {
+          "label": "pedal",
+          "left": 300,
+          "right": 372,
+          "top": 755,
+          "bottom": 827
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 39,
+          "right": 73.46875,
+          "top": 73,
+          "bottom": 92.59375
+        },
+        {
+          "label": "timer",
+          "left": 157.890625,
+          "right": 232.109375,
+          "top": 70.203125,
+          "bottom": 95.390625
+        },
+        {
+          "label": "meters",
+          "left": 350.046875,
+          "right": 372,
+          "top": 73,
+          "bottom": 92.59375
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 9.75,
+          "right": 380.25,
+          "top": 266.640625,
+          "bottom": 577.359375
+        }
+      ]
+    },
+    {
+      "id": "390x844",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 9.75,
+          "right": 380.25,
+          "top": 178.0625,
+          "bottom": 665.9375
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 18,
+          "right": 165.53125,
+          "top": 18,
+          "bottom": 51.3125
+        },
+        {
+          "label": "actions",
+          "left": 269,
+          "right": 394,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 412,
+          "top": 749.015625,
+          "bottom": 867
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 269,
+          "right": 394,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "velocity",
+          "left": 18,
+          "right": 98.859375,
+          "top": 17,
+          "bottom": 58.15625
+        },
+        {
+          "label": "course",
+          "left": 18,
+          "right": 394,
+          "top": 73,
+          "bottom": 107.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 832,
+          "bottom": 898
+        },
+        {
+          "label": "brake",
+          "left": 248,
+          "right": 308,
+          "top": 838,
+          "bottom": 898
+        },
+        {
+          "label": "jump",
+          "left": 324,
+          "right": 384,
+          "top": 693,
+          "bottom": 753
+        },
+        {
+          "label": "pedal",
+          "left": 322,
+          "right": 394,
+          "top": 826,
+          "bottom": 898
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 269,
+          "right": 306,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "expand",
+          "left": 313,
+          "right": 350,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "pause",
+          "left": 357,
+          "right": 394,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 832,
+          "bottom": 898
+        },
+        {
+          "label": "brake",
+          "left": 248,
+          "right": 308,
+          "top": 838,
+          "bottom": 898
+        },
+        {
+          "label": "jump",
+          "left": 324,
+          "right": 384,
+          "top": 693,
+          "bottom": 753
+        },
+        {
+          "label": "pedal",
+          "left": 322,
+          "right": 394,
+          "top": 826,
+          "bottom": 898
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 39,
+          "right": 73.46875,
+          "top": 73,
+          "bottom": 92.59375
+        },
+        {
+          "label": "timer",
+          "left": 168.890625,
+          "right": 243.109375,
+          "top": 70.203125,
+          "bottom": 95.390625
+        },
+        {
+          "label": "meters",
+          "left": 372.046875,
+          "right": 394,
+          "top": 73,
+          "bottom": 92.59375
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 10.296875,
+          "right": 401.6875,
+          "top": 302.140625,
+          "bottom": 612.859375
+        }
+      ]
+    },
+    {
+      "id": "412x915",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 10.296875,
+          "right": 401.6875,
+          "top": 225.25,
+          "bottom": 689.734375
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 162.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 340,
+          "right": 465,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 480,
+          "top": 205.8125,
+          "bottom": 302
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 340,
+          "right": 465,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 84.96875,
+          "top": 14,
+          "bottom": 49.265625
+        },
+        {
+          "label": "course",
+          "left": 134.796875,
+          "right": 306.796875,
+          "top": 15,
+          "bottom": 41.796875
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 329,
+          "right": 383,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 406,
+          "right": 459,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 397,
+          "right": 462,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 340,
+          "right": 377,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 384,
+          "right": 421,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 428,
+          "right": 465,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 329,
+          "right": 383,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 406,
+          "right": 459,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 397,
+          "right": 462,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 155.796875,
+          "right": 185.34375,
+          "top": 15,
+          "bottom": 31.796875
+        },
+        {
+          "label": "timer",
+          "left": 240.296875,
+          "right": 306.796875,
+          "top": 12.203125,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 22,
+          "right": 458,
+          "top": 36.09375,
+          "bottom": 283.90625
+        }
+      ]
+    },
+    {
+      "id": "480x320",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 12,
+          "right": 468,
+          "top": 8,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 162.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 428,
+          "right": 553,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 568,
+          "top": 205.8125,
+          "bottom": 302
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 428,
+          "right": 553,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 95.859375,
+          "top": 14,
+          "bottom": 55.15625
+        },
+        {
+          "label": "course",
+          "left": 172,
+          "right": 396,
+          "top": 15,
+          "bottom": 49.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 417,
+          "right": 471,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 494,
+          "right": 547,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 485,
+          "right": 550,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 428,
+          "right": 465,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 472,
+          "right": 509,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 516,
+          "right": 553,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 242,
+          "bottom": 308
+        },
+        {
+          "label": "brake",
+          "left": 417,
+          "right": 471,
+          "top": 254,
+          "bottom": 308
+        },
+        {
+          "label": "jump",
+          "left": 494,
+          "right": 547,
+          "top": 180,
+          "bottom": 233
+        },
+        {
+          "label": "pedal",
+          "left": 485,
+          "right": 550,
+          "top": 243,
+          "bottom": 308
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 193,
+          "right": 227.46875,
+          "top": 15,
+          "bottom": 34.59375
+        },
+        {
+          "label": "timer",
+          "left": 246.890625,
+          "right": 321.109375,
+          "top": 12.203125,
+          "bottom": 37.390625
+        },
+        {
+          "label": "meters",
+          "left": 374.046875,
+          "right": 396,
+          "top": 15,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 66,
+          "right": 502,
+          "top": 36.09375,
+          "bottom": 283.90625
+        }
+      ]
+    },
+    {
+      "id": "568x320",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 54,
+          "right": 514,
+          "top": 8,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 162.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 513,
+          "right": 638,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 653,
+          "top": 165.8125,
+          "bottom": 262
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 513,
+          "right": 638,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 95.859375,
+          "top": 14,
+          "bottom": 55.15625
+        },
+        {
+          "label": "course",
+          "left": 214.5,
+          "right": 438.5,
+          "top": 15,
+          "bottom": 49.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 202,
+          "bottom": 268
+        },
+        {
+          "label": "brake",
+          "left": 502,
+          "right": 556,
+          "top": 214,
+          "bottom": 268
+        },
+        {
+          "label": "jump",
+          "left": 579,
+          "right": 632,
+          "top": 140,
+          "bottom": 193
+        },
+        {
+          "label": "pedal",
+          "left": 570,
+          "right": 635,
+          "top": 203,
+          "bottom": 268
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 513,
+          "right": 550,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 557,
+          "right": 594,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 601,
+          "right": 638,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 202,
+          "bottom": 268
+        },
+        {
+          "label": "brake",
+          "left": 502,
+          "right": 556,
+          "top": 214,
+          "bottom": 268
+        },
+        {
+          "label": "jump",
+          "left": 579,
+          "right": 632,
+          "top": 140,
+          "bottom": 193
+        },
+        {
+          "label": "pedal",
+          "left": 570,
+          "right": 635,
+          "top": 203,
+          "bottom": 268
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 235.5,
+          "right": 269.96875,
+          "top": 15,
+          "bottom": 34.59375
+        },
+        {
+          "label": "timer",
+          "left": 289.390625,
+          "right": 363.609375,
+          "top": 12.203125,
+          "bottom": 37.390625
+        },
+        {
+          "label": "meters",
+          "left": 416.546875,
+          "right": 438.5,
+          "top": 15,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 108.5,
+          "right": 544.5,
+          "top": 16.09375,
+          "bottom": 263.90625
+        }
+      ]
+    },
+    {
+      "id": "653x280",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 96.5,
+          "right": 556.5,
+          "top": 7,
+          "bottom": 273
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 162.53125,
+          "top": 15,
+          "bottom": 48.3125
+        },
+        {
+          "label": "actions",
+          "left": 704,
+          "right": 829,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 844,
+          "top": 275.8125,
+          "bottom": 372
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 704,
+          "right": 829,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 95.859375,
+          "top": 14,
+          "bottom": 55.15625
+        },
+        {
+          "label": "course",
+          "left": 310,
+          "right": 534,
+          "top": 15,
+          "bottom": 49.59375
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 307,
+          "bottom": 373
+        },
+        {
+          "label": "brake",
+          "left": 680,
+          "right": 740,
+          "top": 313,
+          "bottom": 373
+        },
+        {
+          "label": "jump",
+          "left": 756,
+          "right": 816,
+          "top": 228,
+          "bottom": 288
+        },
+        {
+          "label": "pedal",
+          "left": 754,
+          "right": 826,
+          "top": 301,
+          "bottom": 373
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 704,
+          "right": 741,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "expand",
+          "left": 748,
+          "right": 785,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "pause",
+          "left": 792,
+          "right": 829,
+          "top": 15,
+          "bottom": 52
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 307,
+          "bottom": 373
+        },
+        {
+          "label": "brake",
+          "left": 680,
+          "right": 740,
+          "top": 313,
+          "bottom": 373
+        },
+        {
+          "label": "jump",
+          "left": 756,
+          "right": 816,
+          "top": 228,
+          "bottom": 288
+        },
+        {
+          "label": "pedal",
+          "left": 754,
+          "right": 826,
+          "top": 301,
+          "bottom": 373
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 331,
+          "right": 365.46875,
+          "top": 15,
+          "bottom": 34.59375
+        },
+        {
+          "label": "timer",
+          "left": 384.890625,
+          "right": 459.109375,
+          "top": 12.203125,
+          "bottom": 37.390625
+        },
+        {
+          "label": "meters",
+          "left": 512.046875,
+          "right": 534,
+          "top": 15,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 204,
+          "right": 640,
+          "top": 69.09375,
+          "bottom": 320.90625
+        }
+      ]
+    },
+    {
+      "id": "844x390",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 192,
+          "right": 652,
+          "top": 9.75,
+          "bottom": 380.25
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 24.5625,
+          "right": 172.09375,
+          "top": 24.5625,
+          "bottom": 57.875
+        },
+        {
+          "label": "actions",
+          "left": 874.4375,
+          "right": 999.4375,
+          "top": 24.5625,
+          "bottom": 61.5625
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 1024,
+          "top": 595.453125,
+          "bottom": 713.4375
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 874.4375,
+          "right": 999.4375,
+          "top": 24.5625,
+          "bottom": 61.5625
+        },
+        {
+          "label": "velocity",
+          "left": 24.5625,
+          "right": 105.421875,
+          "top": 23.5625,
+          "bottom": 64.71875
+        },
+        {
+          "label": "course",
+          "left": 24.578125,
+          "right": 999.421875,
+          "top": 79.5625,
+          "bottom": 114.15625
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 685,
+          "bottom": 751
+        },
+        {
+          "label": "brake",
+          "left": 860,
+          "right": 920,
+          "top": 691,
+          "bottom": 751
+        },
+        {
+          "label": "jump",
+          "left": 936,
+          "right": 996,
+          "top": 606,
+          "bottom": 666
+        },
+        {
+          "label": "pedal",
+          "left": 934,
+          "right": 1006,
+          "top": 679,
+          "bottom": 751
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 874.4375,
+          "right": 911.4375,
+          "top": 24.5625,
+          "bottom": 61.5625
+        },
+        {
+          "label": "expand",
+          "left": 918.4375,
+          "right": 955.4375,
+          "top": 24.5625,
+          "bottom": 61.5625
+        },
+        {
+          "label": "pause",
+          "left": 962.4375,
+          "right": 999.4375,
+          "top": 24.5625,
+          "bottom": 61.5625
+        },
+        {
+          "label": "stick",
+          "left": 18,
+          "right": 150,
+          "top": 685,
+          "bottom": 751
+        },
+        {
+          "label": "brake",
+          "left": 860,
+          "right": 920,
+          "top": 691,
+          "bottom": 751
+        },
+        {
+          "label": "jump",
+          "left": 936,
+          "right": 996,
+          "top": 606,
+          "bottom": 666
+        },
+        {
+          "label": "pedal",
+          "left": 934,
+          "right": 1006,
+          "top": 679,
+          "bottom": 751
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 45.578125,
+          "right": 80.046875,
+          "top": 79.5625,
+          "bottom": 99.15625
+        },
+        {
+          "label": "timer",
+          "left": 474.890625,
+          "right": 549.109375,
+          "top": 76.765625,
+          "bottom": 101.953125
+        },
+        {
+          "label": "meters",
+          "left": 977.46875,
+          "right": 999.421875,
+          "top": 79.5625,
+          "bottom": 99.15625
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 294,
+          "right": 730,
+          "top": 228.640625,
+          "bottom": 539.359375
+        }
+      ]
+    },
+    {
+      "id": "1024x768",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 282,
+          "right": 742,
+          "top": 163.453125,
+          "bottom": 604.546875
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 18,
+          "right": 118.53125,
+          "top": 18,
+          "bottom": 51.3125
+        },
+        {
+          "label": "actions",
+          "left": 143,
+          "right": 262,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 280,
+          "top": 488.421875,
+          "bottom": 605
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 143,
+          "right": 262,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "velocity",
+          "left": 18,
+          "right": 87.96875,
+          "top": 17,
+          "bottom": 52.265625
+        },
+        {
+          "label": "course",
+          "left": 18,
+          "right": 262,
+          "top": 73,
+          "bottom": 107.59375
+        },
+        {
+          "label": "stick",
+          "left": 9,
+          "right": 115,
+          "top": 578,
+          "bottom": 636
+        },
+        {
+          "label": "brake",
+          "left": 147,
+          "right": 201,
+          "top": 582,
+          "bottom": 636
+        },
+        {
+          "label": "jump",
+          "left": 207,
+          "right": 261,
+          "top": 474.265625,
+          "bottom": 528.265625
+        },
+        {
+          "label": "pedal",
+          "left": 209,
+          "right": 271,
+          "top": 574,
+          "bottom": 636
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 143,
+          "right": 180,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "expand",
+          "left": 184,
+          "right": 221,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "pause",
+          "left": 225,
+          "right": 262,
+          "top": 18,
+          "bottom": 55
+        },
+        {
+          "label": "stick",
+          "left": 9,
+          "right": 115,
+          "top": 578,
+          "bottom": 636
+        },
+        {
+          "label": "brake",
+          "left": 147,
+          "right": 201,
+          "top": 582,
+          "bottom": 636
+        },
+        {
+          "label": "jump",
+          "left": 207,
+          "right": 261,
+          "top": 474.265625,
+          "bottom": 528.265625
+        },
+        {
+          "label": "pedal",
+          "left": 209,
+          "right": 271,
+          "top": 574,
+          "bottom": 636
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 39,
+          "right": 73.46875,
+          "top": 73,
+          "bottom": 92.59375
+        },
+        {
+          "label": "timer",
+          "left": 102.890625,
+          "right": 177.109375,
+          "top": 70.203125,
+          "bottom": 95.390625
+        },
+        {
+          "label": "meters",
+          "left": 240.046875,
+          "right": 262,
+          "top": 73,
+          "bottom": 92.59375
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 7,
+          "right": 273,
+          "top": 172.328125,
+          "bottom": 480.65625
+        }
+      ]
+    },
+    {
+      "id": "280x653",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 7,
+          "right": 273,
+          "top": 59.171875,
+          "bottom": 593.828125
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 15,
+          "right": 195.625,
+          "top": 15,
+          "bottom": 55.90625
+        },
+        {
+          "label": "actions",
+          "left": 516,
+          "right": 657,
+          "top": 15,
+          "bottom": 56
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 672,
+          "top": 380.203125,
+          "bottom": 482
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 516,
+          "right": 657,
+          "top": 15,
+          "bottom": 56
+        },
+        {
+          "label": "velocity",
+          "left": 15,
+          "right": 107.984375,
+          "top": 10,
+          "bottom": 62.90625
+        },
+        {
+          "label": "course",
+          "left": 224,
+          "right": 448,
+          "top": 15,
+          "bottom": 49.59375
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 516,
+          "right": 557,
+          "top": 15,
+          "bottom": 56
+        },
+        {
+          "label": "expand",
+          "left": 566,
+          "right": 607,
+          "top": 15,
+          "bottom": 56
+        },
+        {
+          "label": "pause",
+          "left": 616,
+          "right": 657,
+          "top": 15,
+          "bottom": 56
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 245,
+          "right": 279.46875,
+          "top": 15,
+          "bottom": 34.59375
+        },
+        {
+          "label": "timer",
+          "left": 298.890625,
+          "right": 373.109375,
+          "top": 12.203125,
+          "bottom": 37.390625
+        },
+        {
+          "label": "meters",
+          "left": 426.046875,
+          "right": 448,
+          "top": 15,
+          "bottom": 34.59375
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 118,
+          "right": 554,
+          "top": 124.09375,
+          "bottom": 375.90625
+        }
+      ]
+    },
+    {
+      "id": "672x500",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 106,
+          "right": 566,
+          "top": 12.5,
+          "bottom": 487.5
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 19.1875,
+          "right": 199.8125,
+          "top": 19.1875,
+          "bottom": 60.09375
+        },
+        {
+          "label": "actions",
+          "left": 639.8125,
+          "right": 780.8125,
+          "top": 19.1875,
+          "bottom": 60.1875
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 800,
+          "top": 446.625,
+          "bottom": 573.8125
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 639.8125,
+          "right": 780.8125,
+          "top": 19.1875,
+          "bottom": 60.1875
+        },
+        {
+          "label": "velocity",
+          "left": 19.1875,
+          "right": 112.171875,
+          "top": 14.1875,
+          "bottom": 67.09375
+        },
+        {
+          "label": "course",
+          "left": 304,
+          "right": 496,
+          "top": 19.1875,
+          "bottom": 53.78125
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 639.8125,
+          "right": 680.8125,
+          "top": 19.1875,
+          "bottom": 60.1875
+        },
+        {
+          "label": "expand",
+          "left": 689.8125,
+          "right": 730.8125,
+          "top": 19.1875,
+          "bottom": 60.1875
+        },
+        {
+          "label": "pause",
+          "left": 739.8125,
+          "right": 780.8125,
+          "top": 19.1875,
+          "bottom": 60.1875
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 325,
+          "right": 359.46875,
+          "top": 19.1875,
+          "bottom": 38.78125
+        },
+        {
+          "label": "timer",
+          "left": 362.890625,
+          "right": 437.109375,
+          "top": 16.390625,
+          "bottom": 41.578125
+        },
+        {
+          "label": "meters",
+          "left": 474.046875,
+          "right": 496,
+          "top": 19.1875,
+          "bottom": 38.78125
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 182,
+          "right": 618,
+          "top": 144.640625,
+          "bottom": 455.359375
+        }
+      ]
+    },
+    {
+      "id": "800x600",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 170,
+          "right": 630,
+          "top": 39.15625,
+          "bottom": 560.84375
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 30.71875,
+          "right": 211.34375,
+          "top": 30.71875,
+          "bottom": 71.625
+        },
+        {
+          "label": "actions",
+          "left": 1108.28125,
+          "right": 1249.28125,
+          "top": 30.71875,
+          "bottom": 71.71875
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 1280,
+          "top": 555.09375,
+          "bottom": 682.28125
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 1108.28125,
+          "right": 1249.28125,
+          "top": 30.71875,
+          "bottom": 71.71875
+        },
+        {
+          "label": "velocity",
+          "left": 30.71875,
+          "right": 123.703125,
+          "top": 25.71875,
+          "bottom": 78.625
+        },
+        {
+          "label": "course",
+          "left": 486.40625,
+          "right": 793.59375,
+          "top": 30.71875,
+          "bottom": 65.3125
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 1108.28125,
+          "right": 1149.28125,
+          "top": 30.71875,
+          "bottom": 71.71875
+        },
+        {
+          "label": "expand",
+          "left": 1158.28125,
+          "right": 1199.28125,
+          "top": 30.71875,
+          "bottom": 71.71875
+        },
+        {
+          "label": "pause",
+          "left": 1208.28125,
+          "right": 1249.28125,
+          "top": 30.71875,
+          "bottom": 71.71875
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 507.40625,
+          "right": 541.875,
+          "top": 30.71875,
+          "bottom": 50.3125
+        },
+        {
+          "label": "timer",
+          "left": 602.890625,
+          "right": 677.109375,
+          "top": 27.921875,
+          "bottom": 53.109375
+        },
+        {
+          "label": "meters",
+          "left": 771.640625,
+          "right": 793.59375,
+          "top": 30.71875,
+          "bottom": 50.3125
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 422,
+          "right": 858,
+          "top": 204.640625,
+          "bottom": 515.359375
+        }
+      ]
+    },
+    {
+      "id": "1280x720",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 410,
+          "right": 870,
+          "top": 99.15625,
+          "bottom": 620.84375
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "ready",
+      "view": [
+        {
+          "label": "identity",
+          "left": 41.46875,
+          "right": 222.09375,
+          "top": 41.46875,
+          "bottom": 82.375
+        },
+        {
+          "label": "actions",
+          "left": 1545.53125,
+          "right": 1686.53125,
+          "top": 41.46875,
+          "bottom": 82.46875
+        },
+        {
+          "label": "start",
+          "left": 0,
+          "right": 1728,
+          "top": 724.34375,
+          "bottom": 851.53125
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "ride",
+      "view": [
+        {
+          "label": "actions",
+          "left": 1545.53125,
+          "right": 1686.53125,
+          "top": 41.46875,
+          "bottom": 82.46875
+        },
+        {
+          "label": "velocity",
+          "left": 41.46875,
+          "right": 134.453125,
+          "top": 36.46875,
+          "bottom": 89.375
+        },
+        {
+          "label": "course",
+          "left": 694,
+          "right": 1034,
+          "top": 41.46875,
+          "bottom": 76.0625
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "buttons",
+      "view": [
+        {
+          "label": "sound",
+          "left": 1545.53125,
+          "right": 1586.53125,
+          "top": 41.46875,
+          "bottom": 82.46875
+        },
+        {
+          "label": "expand",
+          "left": 1595.53125,
+          "right": 1636.53125,
+          "top": 41.46875,
+          "bottom": 82.46875
+        },
+        {
+          "label": "pause",
+          "left": 1645.53125,
+          "right": 1686.53125,
+          "top": 41.46875,
+          "bottom": 82.46875
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "digits",
+      "view": [
+        {
+          "label": "checked",
+          "left": 715,
+          "right": 749.46875,
+          "top": 41.46875,
+          "bottom": 61.0625
+        },
+        {
+          "label": "timer",
+          "left": 826.890625,
+          "right": 901.109375,
+          "top": 38.671875,
+          "bottom": 63.859375
+        },
+        {
+          "label": "meters",
+          "left": 1012.046875,
+          "right": 1034,
+          "top": 41.46875,
+          "bottom": 61.0625
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "pause",
+      "view": [
+        {
+          "label": "pausePanel",
+          "left": 646,
+          "right": 1082,
+          "top": 294.640625,
+          "bottom": 605.359375
+        }
+      ]
+    },
+    {
+      "id": "1728x900",
+      "mode": "help",
+      "view": [
+        {
+          "label": "helpPanel",
+          "left": 634,
+          "right": 1094,
+          "top": 189.15625,
+          "bottom": 710.84375
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

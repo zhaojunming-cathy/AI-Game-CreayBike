@@ -1,0 +1,98 @@
+[
+  {
+    "name": "race",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 110,
+    "time": 1364,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 361,
+      "triangles": 2280654
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 4781,
+      "fps": 59.99,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 1,
+      "over50": 0,
+      "onePercentLow": 58.32,
+      "draws": 237,
+      "triangles": 1822772
+    },
+    "all": {
+      "frames": 4900,
+      "fps": 59.98,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 2,
+      "over50": 0,
+      "onePercentLow": 57.22,
+      "draws": 239,
+      "triangles": 1834704
+    },
+    "changes": [
+      [
+        0,
+        "1920x1080"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "finish",
+      "s": 1600,
+      "u": -0.18761641677592153,
+      "speed": 22.966444333065773,
+      "air": 0,
+      "elapsed": 81.9333333333446,
+      "gate": 10,
+      "cleared": 10,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0.03274624720317373,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 152,
+      "triangles": 1522019
+    },
+    "memory": {
+      "geometries": 432,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "turnChanges": 270,
+    "errors": []
+  }
+]

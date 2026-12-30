@@ -1,0 +1,98 @@
+[
+  {
+    "name": "race",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 110,
+    "time": 2108.8999999910593,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 359,
+      "triangles": 2203843
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 4751,
+      "fps": 59.9,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 33.4,
+      "over25": 8,
+      "over50": 0,
+      "onePercentLow": 51.14,
+      "draws": 236,
+      "triangles": 1808873
+    },
+    "all": {
+      "frames": 4869,
+      "fps": 59.88,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 50,
+      "over25": 9,
+      "over50": 0,
+      "onePercentLow": 49.57,
+      "draws": 239,
+      "triangles": 1819502
+    },
+    "changes": [
+      [
+        0,
+        "1920x1080"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "finish",
+      "s": 1600,
+      "u": -0.1848864928734031,
+      "speed": 22.94142536231115,
+      "air": 0,
+      "elapsed": 81.57500000001099,
+      "gate": 10,
+      "cleared": 10,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0.0665345517601211,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 153,
+      "triangles": 1526854
+    },
+    "memory": {
+      "geometries": 431,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "turnChanges": 320,
+    "errors": []
+  }
+]

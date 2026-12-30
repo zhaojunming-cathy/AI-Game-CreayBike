@@ -1,0 +1,97 @@
+[
+  {
+    "name": "long",
+    "width": 1536,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "q": "auto",
+    "mobile": false,
+    "seconds": 140,
+    "time": 1912.2999999970198,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1536,
+        900
+      ],
+      "penalty": 0,
+      "calls": 299,
+      "triangles": 2404275
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 7370,
+      "fps": 59.95,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 50.1,
+      "over25": 5,
+      "over50": 1,
+      "onePercentLow": 55.11,
+      "draws": 193,
+      "triangles": 2082756
+    },
+    "all": {
+      "frames": 7489,
+      "fps": 59.95,
+      "median": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "max": 50.1,
+      "over25": 6,
+      "over50": 1,
+      "onePercentLow": 54.5,
+      "draws": 195,
+      "triangles": 2088577
+    },
+    "changes": [
+      [
+        0,
+        "1536x900"
+      ]
+    ],
+    "stallEvents": [],
+    "final": {
+      "mode": "finish",
+      "s": 1600,
+      "u": 0.24982737888076817,
+      "speed": 16.513312153340962,
+      "air": 0,
+      "elapsed": 124.9916666667122,
+      "gate": 10,
+      "cleared": 6,
+      "hits": 3,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1536,
+        900
+      ],
+      "penalty": 11,
+      "calls": 132,
+      "triangles": 1947398
+    },
+    "memory": {
+      "geometries": 358,
+      "textures": 30
+    },
+    "glError": 0,
+    "unhandled": [],
+    "errors": []
+  }
+]

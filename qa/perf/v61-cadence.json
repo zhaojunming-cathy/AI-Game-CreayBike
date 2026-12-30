@@ -1,0 +1,323 @@
+{
+  "comparisons": [
+    {
+      "hz": 24,
+      "before": {
+        "samples": 144,
+        "duplicates": 0,
+        "median": 0.1097,
+        "p95": 0.1749,
+        "max": 0.246
+      },
+      "after": {
+        "samples": 144,
+        "duplicates": 0,
+        "median": 0.1097,
+        "p95": 0.1749,
+        "max": 0.246
+      }
+    },
+    {
+      "hz": 30,
+      "before": {
+        "samples": 180,
+        "duplicates": 0,
+        "median": 0.0874,
+        "p95": 0.1418,
+        "max": 0.2031
+      },
+      "after": {
+        "samples": 180,
+        "duplicates": 0,
+        "median": 0.0874,
+        "p95": 0.1418,
+        "max": 0.2031
+      }
+    },
+    {
+      "hz": 50,
+      "before": {
+        "samples": 300,
+        "duplicates": 0,
+        "median": 6.3942,
+        "p95": 8.7411,
+        "max": 8.819
+      },
+      "after": {
+        "samples": 300,
+        "duplicates": 0,
+        "median": 0.0523,
+        "p95": 0.0861,
+        "max": 0.1247
+      }
+    },
+    {
+      "hz": 59.94,
+      "before": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.044,
+        "p95": 0.071,
+        "max": 0.1059
+      },
+      "after": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0438,
+        "p95": 0.0711,
+        "max": 0.1051
+      }
+    },
+    {
+      "hz": 60,
+      "before": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0441,
+        "p95": 0.071,
+        "max": 0.106
+      },
+      "after": {
+        "samples": 360,
+        "duplicates": 0,
+        "median": 0.0441,
+        "p95": 0.071,
+        "max": 0.106
+      }
+    },
+    {
+      "hz": 75,
+      "before": {
+        "samples": 450,
+        "duplicates": 0,
+        "median": 9.5859,
+        "p95": 13.0971,
+        "max": 13.2082
+      },
+      "after": {
+        "samples": 450,
+        "duplicates": 0,
+        "median": 0.0344,
+        "p95": 0.0589,
+        "max": 0.0853
+      }
+    },
+    {
+      "hz": 90,
+      "before": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 10.1948,
+        "p95": 15.7109,
+        "max": 15.8498
+      },
+      "after": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 0.0283,
+        "p95": 0.05,
+        "max": 0.0798
+      }
+    },
+    {
+      "hz": 100,
+      "before": {
+        "samples": 600,
+        "duplicates": 0,
+        "median": 0.0261,
+        "p95": 17.3896,
+        "max": 17.6109
+      },
+      "after": {
+        "samples": 600,
+        "duplicates": 0,
+        "median": 0.0262,
+        "p95": 0.0449,
+        "max": 0.0648
+      }
+    },
+    {
+      "hz": 119.88,
+      "before": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.0219,
+        "p95": 0.036,
+        "max": 0.0536
+      },
+      "after": {
+        "samples": 719,
+        "duplicates": 0,
+        "median": 0.0219,
+        "p95": 0.0357,
+        "max": 0.0531
+      }
+    },
+    {
+      "hz": 120,
+      "before": {
+        "samples": 720,
+        "duplicates": 0,
+        "median": 0.0219,
+        "p95": 0.0361,
+        "max": 0.0536
+      },
+      "after": {
+        "samples": 720,
+        "duplicates": 0,
+        "median": 0.0219,
+        "p95": 0.0361,
+        "max": 0.0536
+      }
+    },
+    {
+      "hz": 144,
+      "before": {
+        "samples": 864,
+        "duplicates": 144,
+        "median": 0.0338,
+        "p95": 24.9278,
+        "max": 25.3522
+      },
+      "after": {
+        "samples": 864,
+        "duplicates": 0,
+        "median": 0.0179,
+        "p95": 0.0308,
+        "max": 0.0521
+      }
+    },
+    {
+      "hz": 165,
+      "before": {
+        "samples": 990,
+        "duplicates": 270,
+        "median": 14.288,
+        "p95": 28.7768,
+        "max": 29.0494
+      },
+      "after": {
+        "samples": 990,
+        "duplicates": 0,
+        "median": 0.0147,
+        "p95": 0.0289,
+        "max": 0.0462
+      }
+    },
+    {
+      "hz": 240,
+      "before": {
+        "samples": 1440,
+        "duplicates": 720,
+        "median": 34.3255,
+        "p95": 41.9272,
+        "max": 42.2536
+      },
+      "after": {
+        "samples": 1440,
+        "duplicates": 0,
+        "median": 0,
+        "p95": 0.0335,
+        "max": 0.0536
+      }
+    }
+  ],
+  "runs": [
+    {
+      "hz": 90,
+      "render": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 0.0283,
+        "p95": 0.05,
+        "max": 0.0798
+      },
+      "physics": {
+        "samples": 540,
+        "duplicates": 0,
+        "median": 10.1948,
+        "p95": 15.7109,
+        "max": 15.8498
+      },
+      "peak": 2.4225,
+      "snaps": [
+        236,
+        805,
+        840,
+        926,
+        964
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 181.54345021997756,
+          "u": 0.10484923865619616,
+          "speed": 19.336605906949526,
+          "air": 0,
+          "elapsed": 11.000000000000016,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 308,
+          "triangles": 1988959
+        },
+        "gl": 0
+      }
+    },
+    {
+      "hz": 144,
+      "render": {
+        "samples": 864,
+        "duplicates": 0,
+        "median": 0.0179,
+        "p95": 0.0308,
+        "max": 0.0521
+      },
+      "physics": {
+        "samples": 864,
+        "duplicates": 144,
+        "median": 0.0338,
+        "p95": 24.9278,
+        "max": 25.3522
+      },
+      "peak": 2.4225,
+      "snaps": [
+        378,
+        1289,
+        1344,
+        1482,
+        1542
+      ],
+      "state": {
+        "read": {
+          "mode": "ride",
+          "s": 181.54345021997756,
+          "u": 0.10484923865619616,
+          "speed": 19.336605906949526,
+          "air": 0,
+          "elapsed": 11.000000000000016,
+          "gate": 0,
+          "cleared": 0,
+          "hits": 0,
+          "crashes": 0,
+          "steer": 0,
+          "size": [
+            1024,
+            670
+          ],
+          "penalty": 0,
+          "calls": 308,
+          "triangles": 1989439
+        },
+        "gl": 0
+      }
+    }
+  ]
+}

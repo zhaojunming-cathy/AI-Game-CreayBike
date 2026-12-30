@@ -1,0 +1,35 @@
+[
+  {
+    "id": "desktop",
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 1440,
+    "height": 940,
+    "touch": false,
+    "images": 16,
+    "requests": 0,
+    "errors": []
+  },
+  {
+    "id": "phone",
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "images": 16,
+    "requests": 0,
+    "errors": []
+  },
+  {
+    "id": "tiny",
+    "engine": "chrome",
+    "version": "159.0.8154.113",
+    "width": 320,
+    "height": 568,
+    "touch": true,
+    "images": 16,
+    "requests": 0,
+    "errors": []
+  }
+]

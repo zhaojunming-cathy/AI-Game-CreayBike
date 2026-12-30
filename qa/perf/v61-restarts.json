@@ -1,0 +1,403 @@
+{
+  "width": 1024,
+  "height": 620,
+  "quality": "medium",
+  "laps": [
+    {
+      "index": 1,
+      "mode": "race",
+      "op": "go",
+      "frames": 2444,
+      "images": [
+        {
+          "id": 28
+        },
+        {
+          "id": 153
+        },
+        {
+          "id": 596
+        },
+        {
+          "id": 754
+        },
+        {
+          "id": 1150
+        },
+        {
+          "id": 1450
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": -0.23294427543863624,
+        "speed": 22.89697915642438,
+        "air": 0,
+        "elapsed": 81.44166666667755,
+        "gate": 10,
+        "cleared": 10,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0.19370909303522027,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 0,
+        "calls": 124,
+        "triangles": 842309
+      },
+      "memory": {
+        "geometries": 426,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 50330184,
+        "buffers": 55378881,
+        "documents": 1,
+        "nodes": 462,
+        "jsEventListeners": 87
+      }
+    },
+    {
+      "index": 2,
+      "mode": "coast",
+      "op": "replay",
+      "frames": 5000,
+      "images": [
+        {
+          "id": 28
+        },
+        {
+          "id": 153
+        },
+        {
+          "id": 596
+        },
+        {
+          "id": 754
+        },
+        {
+          "id": 1150
+        },
+        {
+          "id": 1450
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": 0.24982737888076817,
+        "speed": 16.513312153340962,
+        "air": 0,
+        "elapsed": 124.9916666667122,
+        "gate": 10,
+        "cleared": 6,
+        "hits": 3,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 11,
+        "calls": 122,
+        "triangles": 829308
+      },
+      "memory": {
+        "geometries": 427,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 50878776,
+        "buffers": 55378922,
+        "documents": 1,
+        "nodes": 464,
+        "jsEventListeners": 87
+      }
+    },
+    {
+      "index": 3,
+      "mode": "fall",
+      "op": "start over",
+      "frames": 3732,
+      "images": [
+        {
+          "id": 28
+        },
+        {
+          "id": 153
+        },
+        {
+          "id": 596
+        },
+        {
+          "id": 754
+        },
+        {
+          "id": 1150
+        },
+        {
+          "id": 1450
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": -0.22925507992019523,
+        "speed": 22.90588394848167,
+        "air": 0,
+        "elapsed": 84.32500000001318,
+        "gate": 10,
+        "cleared": 10,
+        "hits": 0,
+        "crashes": 1,
+        "steer": 0.18986846106588406,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 3,
+        "calls": 124,
+        "triangles": 842827
+      },
+      "memory": {
+        "geometries": 428,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 51191324,
+        "buffers": 55378965,
+        "documents": 1,
+        "nodes": 466,
+        "jsEventListeners": 87
+      }
+    },
+    {
+      "index": 4,
+      "mode": "race",
+      "op": "restart",
+      "frames": 2444,
+      "images": [
+        {
+          "id": 28,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 153,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 596,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 754,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1150,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1450,
+          "mae": 0,
+          "max": 0
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": -0.23294427543863624,
+        "speed": 22.89697915642438,
+        "air": 0,
+        "elapsed": 81.44166666667755,
+        "gate": 10,
+        "cleared": 10,
+        "hits": 0,
+        "crashes": 0,
+        "steer": 0.19370909303522027,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 0,
+        "calls": 124,
+        "triangles": 842309
+      },
+      "memory": {
+        "geometries": 428,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 51237012,
+        "buffers": 55378965,
+        "documents": 1,
+        "nodes": 466,
+        "jsEventListeners": 87
+      }
+    },
+    {
+      "index": 5,
+      "mode": "coast",
+      "op": "enter",
+      "frames": 5000,
+      "images": [
+        {
+          "id": 28,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 153,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 596,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 754,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1150,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1450,
+          "mae": 0,
+          "max": 0
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": 0.24982737888076817,
+        "speed": 16.513312153340962,
+        "air": 0,
+        "elapsed": 124.9916666667122,
+        "gate": 10,
+        "cleared": 6,
+        "hits": 3,
+        "crashes": 0,
+        "steer": 0,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 11,
+        "calls": 122,
+        "triangles": 829308
+      },
+      "memory": {
+        "geometries": 428,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 51420824,
+        "buffers": 55378965,
+        "documents": 1,
+        "nodes": 466,
+        "jsEventListeners": 87
+      }
+    },
+    {
+      "index": 6,
+      "mode": "fall",
+      "op": "replay",
+      "frames": 3732,
+      "images": [
+        {
+          "id": 28,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 153,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 596,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 754,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1150,
+          "mae": 0,
+          "max": 0
+        },
+        {
+          "id": 1450,
+          "mae": 0,
+          "max": 0
+        }
+      ],
+      "result": {
+        "mode": "finish",
+        "s": 1600,
+        "u": -0.22925507992019523,
+        "speed": 22.90588394848167,
+        "air": 0,
+        "elapsed": 84.32500000001318,
+        "gate": 10,
+        "cleared": 10,
+        "hits": 0,
+        "crashes": 1,
+        "steer": 0.18986846106588406,
+        "size": [
+          1024,
+          620
+        ],
+        "penalty": 3,
+        "calls": 124,
+        "triangles": 842827
+      },
+      "memory": {
+        "geometries": 428,
+        "textures": 31,
+        "programs": 29,
+        "elements": 204,
+        "gl": 0,
+        "heap": 51320512,
+        "buffers": 55378965,
+        "documents": 1,
+        "nodes": 466,
+        "jsEventListeners": 87
+      }
+    }
+  ],
+  "initial": {
+    "geometries": 331,
+    "textures": 31,
+    "programs": 26,
+    "elements": 204,
+    "gl": 0,
+    "heap": 48531852,
+    "buffers": 39267048,
+    "documents": 1,
+    "nodes": 454,
+    "jsEventListeners": 87
+  }
+}

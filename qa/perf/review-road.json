@@ -1,0 +1,186 @@
+{
+  "browser": "159.0.8154.113",
+  "views": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 940,
+      "samples": [
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 1,
+          "n": 122,
+          "m": 37.325,
+          "spill": 0
+        },
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 25,
+          "n": 1704,
+          "m": 637.66,
+          "spill": 0
+        },
+        {
+          "index": 74,
+          "n": 4885,
+          "m": 1858.048,
+          "spill": 0
+        }
+      ],
+      "fetched": [],
+      "layout": {
+        "scroll": 0,
+        "inside": true,
+        "overlay": false
+      },
+      "stepped": 1705,
+      "endFrame": 4905
+    },
+    {
+      "id": "portrait",
+      "width": 390,
+      "height": 844,
+      "samples": [
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 1,
+          "n": 122,
+          "m": 37.325,
+          "spill": 0
+        },
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 25,
+          "n": 1704,
+          "m": 637.66,
+          "spill": 0
+        },
+        {
+          "index": 74,
+          "n": 4885,
+          "m": 1858.048,
+          "spill": 0
+        }
+      ],
+      "fetched": [],
+      "layout": {
+        "scroll": 0,
+        "inside": true,
+        "overlay": false
+      },
+      "stepped": 1705,
+      "endFrame": 4905
+    },
+    {
+      "id": "small",
+      "width": 320,
+      "height": 568,
+      "samples": [
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 1,
+          "n": 122,
+          "m": 37.325,
+          "spill": 0
+        },
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 25,
+          "n": 1704,
+          "m": 637.66,
+          "spill": 0
+        },
+        {
+          "index": 74,
+          "n": 4885,
+          "m": 1858.048,
+          "spill": 0
+        }
+      ],
+      "fetched": [],
+      "layout": {
+        "scroll": 0,
+        "inside": true,
+        "overlay": false
+      },
+      "stepped": 1705,
+      "endFrame": 4905
+    },
+    {
+      "id": "landscape",
+      "width": 844,
+      "height": 390,
+      "samples": [
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 1,
+          "n": 122,
+          "m": 37.325,
+          "spill": 0
+        },
+        {
+          "index": 0,
+          "n": 52,
+          "m": 12.369,
+          "spill": 0
+        },
+        {
+          "index": 25,
+          "n": 1704,
+          "m": 637.66,
+          "spill": 0
+        },
+        {
+          "index": 74,
+          "n": 4885,
+          "m": 1858.048,
+          "spill": 0
+        }
+      ],
+      "fetched": [],
+      "layout": {
+        "scroll": 0,
+        "inside": true,
+        "overlay": false
+      },
+      "stepped": 1705,
+      "endFrame": 4905
+    }
+  ],
+  "missing": "graph"
+}

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="风岬线沿途海拔、旗门及起跳点位置" viewBox="0 0 1200 434" width="1200" height="434"><defs><linearGradient id="slope" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#599970"/><stop offset="1" stop-color="#17393c"/></linearGradient></defs><rect width="100%" height="100%" fill="#0c1f27"/><g fill="none" font-family="system-ui, sans-serif"><text x="37" y="45" font-size="25" font-weight="800" text-anchor="start" fill="#f1faf9">风岬线</text>
+<text x="151" y="45" font-size="21" font-weight="600" text-anchor="start" fill="#d8fa7c">1.866 km    /    ↓ 429 m</text>
+<text x="1147" y="43" font-size="16" font-weight="550" text-anchor="end" fill="#a9c6cd">橙色编号为旗门　·　绿色菱形为起跳点</text>
+<text x="63" y="337" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">0 m</text>
+<path d="M78 332H1147" stroke="#28404b" stroke-width="1"  />
+<text x="63" y="301" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">100 m</text>
+<path d="M78 296H1147" stroke="#28404b" stroke-width="1"  />
+<text x="63" y="264" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">200 m</text>
+<path d="M78 259H1147" stroke="#28404b" stroke-width="1"  />
+<text x="63" y="228" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">300 m</text>
+<path d="M78 223H1147" stroke="#28404b" stroke-width="1"  />
+<text x="63" y="191" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">400 m</text>
+<path d="M78 186H1147" stroke="#28404b" stroke-width="1"  />
+<text x="63" y="155" font-size="13" font-weight="500" text-anchor="end" fill="#a9c6cd">500 m</text>
+<path d="M78 150H1147" stroke="#28404b" stroke-width="1"  />
+<path d="M78 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M78 105H269" stroke="#95beb2" stroke-width="3"  />
+<text x="175" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">花海坡</text>
+<path d="M272 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M272 105H441" stroke="#6a9d99" stroke-width="3"  />
+<text x="358" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">鹰脊</text>
+<path d="M444 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M444 105H651" stroke="#95beb2" stroke-width="3"  />
+<text x="549" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">潮门</text>
+<path d="M654 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M654 105H844" stroke="#6a9d99" stroke-width="3"  />
+<text x="750.5" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">白瀑湾</text>
+<path d="M847 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M847 105H1046" stroke="#95beb2" stroke-width="3"  />
+<text x="948" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">双岩岬</text>
+<path d="M1049 102V332" stroke="#39505b" stroke-width="1" stroke-dasharray="3 5" />
+<path d="M1049 105H1144" stroke="#6a9d99" stroke-width="3"  />
+<text x="1098" y="89" font-size="17" font-weight="550" text-anchor="middle" fill="#f1faf9">逐浪崖</text>
+<path d="M78 149L81 150L84 151L87 153L90 154L93 155L96 156L99 158L102 159L105 160L108 161L111 162L114 163L116 164L119 165L121 166L124 167L126 167L129 168L132 169L134 169L137 170L139 170L142 171L144 172L147 172L149 173L152 174L154 174L157 175L159 176L162 176L164 177L167 177L169 178L171 178L174 178L176 178L178 179L181 179L183 180L185 180L188 180L190 181L193 181L195 182L198 182L200 183L203 184L205 184L208 185L211 186L213 187L216 188L218 188L221 189L223 190L226 190L228 191L231 191L233 192L236 193L238 193L241 194L243 194L246 195L248 195L250 195L253 196L255 196L257 196L260 196L262 196L264 196L266 196L269 196L271 196L273 196L276 196L278 196L280 196L283 196L285 196L287 196L290 196L292 197L294 197L297 197L299 197L302 197L305 198L308 198L312 198L316 198L320 199L324 199L328 199L332 199L336 200L341 200L345 200L350 199L354 199L358 199L362 199L365 199L369 199L372 198L375 198L379 198L382 199L385 199L388 199L391 200L394 200L397 201L400 202L404 203L407 204L411 205L414 206L417 207L420 208L423 209L426 210L428 211L431 212L434 213L436 214L439 215L442 215L445 216L449 217L452 218L456 218L459 219L462 220L466 220L469 220L472 221L475 221L479 222L483 222L486 222L490 223L493 223L497 223L501 224L504 224L508 224L512 225L515 225L518 226L522 226L525 227L527 228L530 228L533 229L536 230L539 231L542 231L544 232L547 233L550 234L552 235L555 235L557 236L560 237L563 238L565 238L568 239L571 239L574 240L576 240L579 241L582 241L584 242L587 242L589 242L592 242L594 242L597 243L599 243L602 243L604 243L606 242L609 242L611 242L614 243L616 243L618 243L621 244L623 244L626 245L628 245L631 246L633 246L635 247L638 247L641 248L643 248L646 249L648 249L651 250L654 251L656 251L659 251L661 252L664 252L667 252L669 252L672 253L675 253L678 253L681 253L684 253L686 253L689 253L691 253L694 253L696 253L699 253L701 253L704 253L706 253L708 253L711 253L713 252L715 252L718 252L720 252L722 253L724 253L727 253L729 253L731 253L734 253L736 253L738 254L741 254L743 255L746 255L748 255L750 256L753 256L755 257L758 257L760 258L763 258L765 259L768 259L770 259L773 259L775 259L778 260L781 260L783 259L786 259L789 260L791 260L794 261L797 261L800 262L803 262L805 263L808 263L811 264L813 265L816 265L819 266L822 267L824 267L827 268L829 268L832 269L834 269L837 269L839 270L842 270L844 270L846 270L848 271L851 271L853 271L855 271L858 271L860 271L862 271L865 272L867 272L869 272L872 272L874 272L877 272L879 272L881 272L884 272L887 272L889 272L892 272L895 272L898 272L901 272L903 272L906 272L909 272L912 272L915 272L918 273L921 273L924 273L927 274L929 274L932 275L935 276L938 276L940 277L943 278L946 278L948 279L951 279L953 280L956 280L958 281L961 281L963 282L966 282L968 283L970 283L973 283L975 284L978 284L980 284L982 284L985 284L987 284L990 284L993 284L995 285L998 285L1000 285L1003 286L1006 286L1008 287L1011 287L1013 288L1016 288L1018 289L1021 289L1024 290L1026 290L1029 291L1031 291L1034 292L1036 292L1039 293L1041 293L1044 294L1046 294L1048 294L1050 294L1053 295L1055 295L1057 295L1060 295L1062 295L1065 296L1067 296L1069 296L1072 296L1074 296L1076 296L1079 296L1081 297L1084 297L1086 297L1089 297L1091 297L1093 297L1096 297L1098 298L1101 298L1103 299L1106 299L1108 300L1111 300L1114 301L1116 302L1119 302L1121 303L1123 303L1126 304L1128 304L1131 304L1133 305L1135 305L1138 305L1140 305L1142 306L1145 306L1147 306V332H78Z" stroke="none" stroke-width="0" fill="url(#slope)" />
+<path d="M78 149L81 150L84 151L87 153L90 154L93 155L96 156L99 158L102 159L105 160L108 161L111 162L114 163L116 164L119 165L121 166L124 167L126 167L129 168L132 169L134 169L137 170L139 170L142 171L144 172L147 172L149 173L152 174L154 174L157 175L159 176L162 176L164 177L167 177L169 178L171 178L174 178L176 178L178 179L181 179L183 180L185 180L188 180L190 181L193 181L195 182L198 182L200 183L203 184L205 184L208 185L211 186L213 187L216 188L218 188L221 189L223 190L226 190L228 191L231 191L233 192L236 193L238 193L241 194L243 194L246 195L248 195L250 195L253 196L255 196L257 196L260 196L262 196L264 196L266 196L269 196L271 196L273 196L276 196L278 196L280 196L283 196L285 196L287 196L290 196L292 197L294 197L297 197L299 197L302 197L305 198L308 198L312 198L316 198L320 199L324 199L328 199L332 199L336 200L341 200L345 200L350 199L354 199L358 199L362 199L365 199L369 199L372 198L375 198L379 198L382 199L385 199L388 199L391 200L394 200L397 201L400 202L404 203L407 204L411 205L414 206L417 207L420 208L423 209L426 210L428 211L431 212L434 213L436 214L439 215L442 215L445 216L449 217L452 218L456 218L459 219L462 220L466 220L469 220L472 221L475 221L479 222L483 222L486 222L490 223L493 223L497 223L501 224L504 224L508 224L512 225L515 225L518 226L522 226L525 227L527 228L530 228L533 229L536 230L539 231L542 231L544 232L547 233L550 234L552 235L555 235L557 236L560 237L563 238L565 238L568 239L571 239L574 240L576 240L579 241L582 241L584 242L587 242L589 242L592 242L594 242L597 243L599 243L602 243L604 243L606 242L609 242L611 242L614 243L616 243L618 243L621 244L623 244L626 245L628 245L631 246L633 246L635 247L638 247L641 248L643 248L646 249L648 249L651 250L654 251L656 251L659 251L661 252L664 252L667 252L669 252L672 253L675 253L678 253L681 253L684 253L686 253L689 253L691 253L694 253L696 253L699 253L701 253L704 253L706 253L708 253L711 253L713 252L715 252L718 252L720 252L722 253L724 253L727 253L729 253L731 253L734 253L736 253L738 254L741 254L743 255L746 255L748 255L750 256L753 256L755 257L758 257L760 258L763 258L765 259L768 259L770 259L773 259L775 259L778 260L781 260L783 259L786 259L789 260L791 260L794 261L797 261L800 262L803 262L805 263L808 263L811 264L813 265L816 265L819 266L822 267L824 267L827 268L829 268L832 269L834 269L837 269L839 270L842 270L844 270L846 270L848 271L851 271L853 271L855 271L858 271L860 271L862 271L865 272L867 272L869 272L872 272L874 272L877 272L879 272L881 272L884 272L887 272L889 272L892 272L895 272L898 272L901 272L903 272L906 272L909 272L912 272L915 272L918 273L921 273L924 273L927 274L929 274L932 275L935 276L938 276L940 277L943 278L946 278L948 279L951 279L953 280L956 280L958 281L961 281L963 282L966 282L968 283L970 283L973 283L975 284L978 284L980 284L982 284L985 284L987 284L990 284L993 284L995 285L998 285L1000 285L1003 286L1006 286L1008 287L1011 287L1013 288L1016 288L1018 289L1021 289L1024 290L1026 290L1029 291L1031 291L1034 292L1036 292L1039 293L1041 293L1044 294L1046 294L1048 294L1050 294L1053 295L1055 295L1057 295L1060 295L1062 295L1065 296L1067 296L1069 296L1072 296L1074 296L1076 296L1079 296L1081 297L1084 297L1086 297L1089 297L1091 297L1093 297L1096 297L1098 298L1101 298L1103 299L1106 299L1108 300L1111 300L1114 301L1116 302L1119 302L1121 303L1123 303L1126 304L1128 304L1131 304L1133 305L1135 305L1138 305L1140 305L1142 306L1145 306L1147 306" stroke="#d8fa7c" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M178 171l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="178" y="204" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">174</text>
+<path d="M377 191l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="377" y="224" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">522</text>
+<path d="M611 235l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="611" y="268" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">929</text>
+<path d="M786 252l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="786" y="285" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">1236</text>
+<path d="M991 277l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="991" y="310" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">1594</text>
+<path d="M1092 290l7 7 -7 7 -7 -7Z" stroke="#d8fa7c" stroke-width="2" fill="#123b32" />
+<text x="1092" y="323" font-size="14" font-weight="550" text-anchor="middle" fill="#d8fa7c">1770</text>
+<circle cx="272" cy="196" r="4" fill="#ffc06c"/>
+<path d="M272 196v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="272" cy="163" r="13" fill="#ffc06c"/>
+<text x="272" y="168" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">1</text>
+<text x="272" y="142" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">338</text>
+<circle cx="319" cy="199" r="4" fill="#ffc06c"/>
+<path d="M319 199v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="319" cy="166" r="13" fill="#ffc06c"/>
+<text x="319" y="171" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">2</text>
+<text x="319" y="145" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">421</text>
+<circle cx="444" cy="216" r="4" fill="#ffc06c"/>
+<path d="M444 216v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="444" cy="183" r="13" fill="#ffc06c"/>
+<text x="444" y="188" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">3</text>
+<text x="444" y="162" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">639</text>
+<circle cx="540" cy="231" r="4" fill="#ffc06c"/>
+<path d="M540 231v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="540" cy="198" r="13" fill="#ffc06c"/>
+<text x="540" y="203" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">4</text>
+<text x="540" y="177" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">806</text>
+<circle cx="654" cy="251" r="4" fill="#ffc06c"/>
+<path d="M654 251v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="654" cy="218" r="13" fill="#ffc06c"/>
+<text x="654" y="223" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">5</text>
+<text x="654" y="197" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1005</text>
+<circle cx="741" cy="254" r="4" fill="#ffc06c"/>
+<path d="M741 254v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="741" cy="221" r="13" fill="#ffc06c"/>
+<text x="741" y="226" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">6</text>
+<text x="741" y="200" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1158</text>
+<circle cx="847" cy="270" r="4" fill="#ffc06c"/>
+<path d="M847 270v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="847" cy="237" r="13" fill="#ffc06c"/>
+<text x="847" y="242" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">7</text>
+<text x="847" y="216" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1342</text>
+<circle cx="945" cy="278" r="4" fill="#ffc06c"/>
+<path d="M945 278v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="945" cy="245" r="13" fill="#ffc06c"/>
+<text x="945" y="250" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">8</text>
+<text x="945" y="224" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1513</text>
+<circle cx="1049" cy="294" r="4" fill="#ffc06c"/>
+<path d="M1049 294v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="1049" cy="261" r="13" fill="#ffc06c"/>
+<text x="1049" y="266" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">9</text>
+<text x="1049" y="240" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1695</text>
+<circle cx="1129" cy="304" r="4" fill="#ffc06c"/>
+<path d="M1129 304v-21" stroke="#ffc06c" stroke-width="2"  />
+<circle cx="1129" cy="271" r="13" fill="#ffc06c"/>
+<text x="1129" y="276" font-size="14" font-weight="750" text-anchor="middle" fill="#1b2727">10</text>
+<text x="1129" y="250" font-size="14" font-weight="550" text-anchor="middle" fill="#ffc06c">1835</text>
+<text x="78" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">0 m</text>
+<text x="221" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">250 m</text>
+<text x="364" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">500 m</text>
+<text x="508" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">750 m</text>
+<text x="651" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">1000 m</text>
+<text x="794" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">1250 m</text>
+<text x="937" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">1500 m</text>
+<text x="1147" y="358" font-size="14" font-weight="550" text-anchor="middle" fill="#a9c6cd">1866 m</text>
+<text x="78" y="402" font-size="16" font-weight="550" text-anchor="start" fill="#f1faf9">旗门位置</text>
+<text x="213" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">01</text>
+<text x="246" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">←</text>
+<text x="313" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">02</text>
+<text x="346" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">→</text>
+<text x="413" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">03</text>
+<text x="446" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">←</text>
+<text x="513" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">04</text>
+<text x="546" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">→</text>
+<text x="613" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">05</text>
+<text x="646" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">←</text>
+<text x="713" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">06</text>
+<text x="746" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">→</text>
+<text x="813" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">07</text>
+<text x="846" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">←</text>
+<text x="913" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">08</text>
+<text x="946" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">→</text>
+<text x="1013" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">09</text>
+<text x="1046" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">←</text>
+<text x="1113" y="402" font-size="15" font-weight="550" text-anchor="middle" fill="#ffc06c">10</text>
+<text x="1146" y="404" font-size="24" font-weight="550" text-anchor="middle" fill="#f1faf9">→</text></g></svg>

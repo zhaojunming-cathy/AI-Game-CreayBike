@@ -1,0 +1,103 @@
+[
+  {
+    "name": "race",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "q": "high",
+    "mobile": false,
+    "seconds": 110,
+    "time": 1411.4000000059605,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)",
+    "timer": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "quality": "high",
+    "initial": {
+      "mode": "ready",
+      "s": 0,
+      "u": 0,
+      "speed": 0,
+      "air": 0,
+      "elapsed": 0,
+      "gate": 0,
+      "cleared": 0,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 359,
+      "triangles": 2203843
+    },
+    "hdr": true,
+    "stats": {
+      "frames": 4674,
+      "fps": 58.93,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 33.3,
+      "max": 99.9,
+      "over25": 81,
+      "over50": 1,
+      "onePercentLow": 28.75,
+      "draws": 235,
+      "triangles": 1804381
+    },
+    "all": {
+      "frames": 4787,
+      "fps": 58.87,
+      "median": 16.7,
+      "p95": 16.8,
+      "p99": 33.3,
+      "max": 99.9,
+      "over25": 87,
+      "over50": 1,
+      "onePercentLow": 28.48,
+      "draws": 238,
+      "triangles": 1814808
+    },
+    "changes": [
+      [
+        0,
+        "1920x1080"
+      ]
+    ],
+    "stallEvents": [
+      [
+        28393,
+        99
+      ]
+    ],
+    "final": {
+      "mode": "finish",
+      "s": 1600,
+      "u": -0.22271911739129688,
+      "speed": 22.94555554206389,
+      "air": 0,
+      "elapsed": 81.55000000001097,
+      "gate": 10,
+      "cleared": 10,
+      "hits": 0,
+      "crashes": 0,
+      "steer": 0.026822513178098827,
+      "size": [
+        1920,
+        1080
+      ],
+      "penalty": 0,
+      "calls": 153,
+      "triangles": 1528934
+    },
+    "memory": {
+      "geometries": 431,
+      "textures": 31
+    },
+    "glError": 0,
+    "unhandled": [],
+    "turnChanges": 308,
+    "errors": []
+  }
+]

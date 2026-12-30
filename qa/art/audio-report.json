@@ -1,0 +1,379 @@
+{
+  "sr": 48000,
+  "live": {
+    "unlockMs": 201,
+    "contexts": 1,
+    "sampleRate": 48000,
+    "version": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "activeRms": 0.04682037523516924,
+    "paused": "suspended",
+    "resumed": "running",
+    "resumedRms": 0.04593040108822858,
+    "muted": "suspended",
+    "mutedThenPaused": "suspended",
+    "stress": {
+      "started": 74,
+      "ended": 34,
+      "active": 40,
+      "maxActive": 40,
+      "contexts": 1,
+      "loops": 8
+    },
+    "afterReset": {
+      "started": 74,
+      "ended": 66,
+      "active": 8,
+      "maxActive": 40,
+      "contexts": 1,
+      "loops": 8
+    },
+    "disposed": "closed",
+    "afterDisposeUnlock": false
+  },
+  "offline": {
+    "voices": {
+      "started": 188,
+      "ended": 180,
+      "active": 8,
+      "maxActive": 39,
+      "contexts": 1,
+      "loops": 8
+    },
+    "renderMs": 641.6000000089407,
+    "startupMs": 54.5,
+    "bandsHz": [
+      0,
+      80,
+      250,
+      1000,
+      4000,
+      24000
+    ],
+    "metrics": {
+      "total": {
+        "seconds": [
+          0,
+          24
+        ],
+        "rmsDb": -22.6,
+        "peakDb": -2.34,
+        "clipped": 0,
+        "dc": -0.000001,
+        "leftMinusRightDb": 0.24,
+        "bandsPct": [
+          8.7,
+          24.3,
+          24.8,
+          32.2,
+          10
+        ],
+        "peakFftBinPct": 23.6
+      },
+      "idle": {
+        "seconds": [
+          0.55,
+          1.9
+        ],
+        "rmsDb": -38.71,
+        "peakDb": -25.66,
+        "clipped": 0,
+        "dc": -0.000015,
+        "leftMinusRightDb": 1.78,
+        "bandsPct": [
+          5,
+          33.8,
+          46.5,
+          14.6,
+          0
+        ],
+        "peakFftBinPct": 16.1
+      },
+      "slowlyCoasting": {
+        "seconds": [
+          2.45,
+          3.95
+        ],
+        "rmsDb": -33.42,
+        "peakDb": -18.64,
+        "clipped": 0,
+        "dc": 0.000002,
+        "leftMinusRightDb": 0.55,
+        "bandsPct": [
+          12.8,
+          31.8,
+          32,
+          20.5,
+          2.9
+        ],
+        "peakFftBinPct": 14.4
+      },
+      "pedal": {
+        "seconds": [
+          4.35,
+          6.85
+        ],
+        "rmsDb": -26.49,
+        "peakDb": -13.13,
+        "clipped": 0,
+        "dc": 0.000002,
+        "leftMinusRightDb": 0.17,
+        "bandsPct": [
+          14.1,
+          40.7,
+          23.2,
+          21.2,
+          0.9
+        ],
+        "peakFftBinPct": 24.5
+      },
+      "rough": {
+        "seconds": [
+          7.35,
+          8.65
+        ],
+        "rmsDb": -24.33,
+        "peakDb": -9.72,
+        "clipped": 0,
+        "dc": 0.000013,
+        "leftMinusRightDb": 0.2,
+        "bandsPct": [
+          10.5,
+          34.7,
+          23.3,
+          26.9,
+          4.6
+        ],
+        "peakFftBinPct": 16.5
+      },
+      "brake": {
+        "seconds": [
+          9.35,
+          10.4
+        ],
+        "rmsDb": -23.16,
+        "peakDb": -9.46,
+        "clipped": 0,
+        "dc": -0.000138,
+        "leftMinusRightDb": 0.17,
+        "bandsPct": [
+          12.7,
+          26.5,
+          26.3,
+          31.7,
+          2.8
+        ],
+        "peakFftBinPct": 11.2
+      },
+      "flight": {
+        "seconds": [
+          11.28,
+          11.91
+        ],
+        "rmsDb": -29.68,
+        "peakDb": -15.37,
+        "clipped": 0,
+        "dc": 0.00002,
+        "leftMinusRightDb": 1.25,
+        "bandsPct": [
+          6.9,
+          30.6,
+          31.9,
+          28.4,
+          2.3
+        ],
+        "peakFftBinPct": 9.6
+      },
+      "landing": {
+        "seconds": [
+          12,
+          12.34
+        ],
+        "rmsDb": -22.26,
+        "peakDb": -8.29,
+        "clipped": 0,
+        "dc": -0.000164,
+        "leftMinusRightDb": 0.85,
+        "bandsPct": [
+          14.4,
+          41.9,
+          19.1,
+          17.8,
+          6.9
+        ],
+        "peakFftBinPct": 20.1
+      },
+      "leftWater": {
+        "seconds": [
+          13.52,
+          14.7
+        ],
+        "rmsDb": -24.66,
+        "peakDb": -9.66,
+        "clipped": 0,
+        "dc": -0.000044,
+        "leftMinusRightDb": 10.46,
+        "bandsPct": [
+          4.5,
+          22.7,
+          24.3,
+          36.6,
+          11.9
+        ],
+        "peakFftBinPct": 10.2
+      },
+      "rightWater": {
+        "seconds": [
+          15.28,
+          16.44
+        ],
+        "rmsDb": -24.88,
+        "peakDb": -9.14,
+        "clipped": 0,
+        "dc": -0.000023,
+        "leftMinusRightDb": -9.51,
+        "bandsPct": [
+          5.3,
+          24.2,
+          24.7,
+          34.5,
+          11.3
+        ],
+        "peakFftBinPct": 9.4
+      },
+      "hit": {
+        "seconds": [
+          16.5,
+          16.92
+        ],
+        "rmsDb": -22.15,
+        "peakDb": -8.25,
+        "clipped": 0,
+        "dc": 0,
+        "leftMinusRightDb": 0.68,
+        "bandsPct": [
+          8.9,
+          32.4,
+          20.9,
+          28.3,
+          9.4
+        ],
+        "peakFftBinPct": 12.6
+      },
+      "fall": {
+        "seconds": [
+          17.12,
+          17.91
+        ],
+        "rmsDb": -18.92,
+        "peakDb": -3.49,
+        "clipped": 0,
+        "dc": 0.000062,
+        "leftMinusRightDb": 1.36,
+        "bandsPct": [
+          7,
+          14.6,
+          27,
+          39.1,
+          12.2
+        ],
+        "peakFftBinPct": 10.3
+      },
+      "fullSpeed": {
+        "seconds": [
+          18.95,
+          19.22
+        ],
+        "rmsDb": -20.13,
+        "peakDb": -8.7,
+        "clipped": 0,
+        "dc": -0.000786,
+        "leftMinusRightDb": -2.26,
+        "bandsPct": [
+          14.7,
+          29.7,
+          22.4,
+          26.7,
+          6.5
+        ],
+        "peakFftBinPct": 9.7
+      },
+      "stress": {
+        "seconds": [
+          19.25,
+          19.95
+        ],
+        "rmsDb": -10.91,
+        "peakDb": -2.34,
+        "clipped": 0,
+        "dc": -0.000082,
+        "leftMinusRightDb": 0.49,
+        "bandsPct": [
+          8.4,
+          19,
+          25.1,
+          34.7,
+          12.9
+        ],
+        "peakFftBinPct": 16.4
+      },
+      "mute": {
+        "seconds": [
+          20.25,
+          20.67
+        ],
+        "rmsDb": -120,
+        "peakDb": -120,
+        "clipped": 0,
+        "dc": 0,
+        "leftMinusRightDb": 0,
+        "bandsPct": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peakFftBinPct": 0
+      },
+      "pause": {
+        "seconds": [
+          20.93,
+          21.47
+        ],
+        "rmsDb": -120,
+        "peakDb": -120,
+        "clipped": 0,
+        "dc": 0,
+        "leftMinusRightDb": 0,
+        "bandsPct": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "peakFftBinPct": 0
+      },
+      "finish": {
+        "seconds": [
+          22.04,
+          23.76
+        ],
+        "rmsDb": -22.96,
+        "peakDb": -3.91,
+        "clipped": 0,
+        "dc": 0.00006,
+        "leftMinusRightDb": 0.05,
+        "bandsPct": [
+          7.6,
+          15,
+          32.2,
+          33.9,
+          11.3
+        ],
+        "peakFftBinPct": 14.7
+      }
+    }
+  },
+  "errors": []
+}

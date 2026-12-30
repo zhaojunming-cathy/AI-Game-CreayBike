@@ -1,0 +1,16 @@
+[
+  {
+    "t": 12452,
+    "kind": "browser",
+    "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36",
+    "cores": 2,
+    "viewport": [
+      864,
+      303,
+      2.625
+    ],
+    "gpu": "Android Emulator OpenGL ES Translator (Apple M3 Pro)",
+    "quality": "low",
+    "hdr": true
+  }
+]
