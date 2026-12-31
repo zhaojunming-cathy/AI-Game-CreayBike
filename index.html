@@ -8,7 +8,7 @@
  <script type="module">
    // A bare file browser or simple HTTP server cannot resolve package imports.
    if (typeof import.meta.env === 'undefined') {
-     location.replace('./deliverables/Cloudbreak.html' + location.search + location.hash)
+     location.replace('./Cloudbreak.html' + location.search + location.hash)
    } else {
      await import('./game.js')
    }
