@@ -149,7 +149,7 @@ function applyUpdate(){
 }
 
 if(isSecureContext&&typeof panel.showModal==='function'&&window===window.top){
-  panel.querySelector('img').src='./install/icon-192.png'
+  panel.querySelector('img').src='./install/rider-192.png'
   panel.style.setProperty('--coast','url("'+new URL('./install/coast.jpg',location.href).href+'")')
   camp.onclick=install
   settings.onclick=show
@@ -202,6 +202,9 @@ if(isSecureContext&&typeof panel.showModal==='function'&&window===window.top){
       check(registration.active)
       if(Date.now()-lastUpdate>3600000)lookForUpdate()
     })
-    register()
+    // Let the foreground scene finish before the first full offline download.
+    // A returning player already has a controller and can check it immediately.
+    if(worker||document.body.dataset.screen!=='load')register()
+    else window.addEventListener('cloudbreak-ready',register,{once:true})
   }else setState('unsupported')
 }

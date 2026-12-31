@@ -8,24 +8,18 @@ html,body,canvas,#mobileControls,button{touch-action:none}
 button,select,input{font:inherit;cursor:pointer;color:inherit;border:0;outline-offset:4px}
 button{background:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0}
 button:hover{filter:brightness(1.07)}button:active{transform:scale(.95)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acid)}
-[hidden],.symbols,.mobile,#loading,#start,#pause,#identity,#hud,#mobileControls,[data-screen=load] #actions{display:none!important}
+[hidden],.symbols,.mobile,#start,#pause,#identity,#hud,#mobileControls,[data-screen=load] #actions{display:none!important}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex-shrink:0}
 main{position:relative;isolation:isolate}
-canvas,#wash,#loading,#start,#identity,#actions,#hud,#panelWrap,#mobileControls{position:absolute}
-canvas,#wash,#loading,#hud,#panelWrap,#mobileControls{inset:0}
+canvas,#wash,#start,#identity,#actions,#hud,#panelWrap,#mobileControls{position:absolute}
+canvas,#wash,#hud,#panelWrap,#mobileControls{inset:0}
 canvas{display:block}
 canvas.square{object-fit:contain;background:#071114}
 [data-screen=ride] canvas{cursor:crosshair}
 #wash,#hud,#identity,#mobileControls{pointer-events:none}
 #wash{background:linear-gradient(to bottom,rgba(12,23,27,.3),transparent 14%,transparent 68%,rgba(6,13,14,.41));transition:opacity .28s;opacity:0}
 [data-screen=ready] #wash{opacity:1}
-#loading{background:radial-gradient(ellipse at 70% 0,#365961,#14252b 80%);flex-direction:column;align-items:center;justify-content:center;gap:17px;letter-spacing:1px}
-[data-screen=load] #loading{display:flex!important}
-#loading svg,#identity svg{width:46px;height:32px;color:var(--acid)}
-#loading span{font-size:13px;max-width:min(80%,480px);text-align:center}
-#loading progress{width:140px;height:3px;appearance:none;border:none;background:#ffffff30;accent-color:var(--acid)}
-progress::-webkit-progress-bar{background:#ffffff30}progress::-webkit-progress-value{background:var(--acid);transition:width .25s}
-#retry{background:var(--acid);color:var(--ink);border-radius:99px;padding:10px 24px}
+#identity svg{width:46px;height:32px;color:var(--acid)}
 #identity{left:max(var(--edge),env(safe-area-inset-left));top:var(--safeTop);gap:11px;align-items:center;filter:drop-shadow(0 1px 7px #0c1d2490)}
 #identity b{display:block;font:italic 800 26px/.92 var(--display);letter-spacing:.35px}
 #identity span{display:block;font-size:11px;font-weight:700;letter-spacing:4.3px;margin-top:6px;line-height:1}

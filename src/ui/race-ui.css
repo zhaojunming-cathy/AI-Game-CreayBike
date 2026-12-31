@@ -1,0 +1,161 @@
+/* Cloudbreak's race plates use the same cuts as the flag gates and frame decals. */
+:root {
+  --acid:#dcfc63;
+  --signal:#ff944d;
+  --ice:#9ce4ec;
+  --deep:#091b25;
+  --mist:#bbced4;
+  --border:#c2e5ed29;
+  --cut:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  --ease:cubic-bezier(.16,.73,.22,1);
+}
+button,summary,.key-table kbd {
+  transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s,transform .15s var(--ease);
+}
+button:disabled {filter:none}
+button:not(:disabled):active {transform:translateY(1px);filter:brightness(.94)}
+button:focus-visible,summary:focus-visible,.pad-focus button:focus {outline:2px solid var(--acid);outline-offset:-2px}
+button svg {pointer-events:none}
+#start,#identity,.panel,.hub-head {font-variant-numeric:tabular-nums}
+.primary,#start #go,#hubContent .primary,.result-buttons .primary,#installPanel #installAction {
+  --plate:#dcfc63;
+  position:relative;isolation:isolate;
+  background:linear-gradient(110deg,#e7ff87,var(--plate) 63%,#caf744);
+  clip-path:var(--cut);border-radius:0;color:#102212;
+  box-shadow:inset 0 1px 0 #ffffffe0,inset 0 -3px 0 #4460004a;text-shadow:none;
+  letter-spacing:.055em;font-weight:800;transition:filter .13s,transform .14s;
+}
+.primary:is(:hover,:focus-visible),#start #go:is(:hover,:focus-visible) {filter:brightness(1.09);transform:translateY(-1px)}
+.primary:focus-visible,.pad-focus .primary:focus {outline-color:#0c2e2c;outline-offset:-6px}
+#start #go:active,.primary:active {transform:translateY(1px);filter:brightness(.92)}
+.result-buttons .primary.secondary {
+  color:#f1f7fa;background:#233e4b;box-shadow:inset 0 1px #ffffff34,inset 0 -2px #06182160;
+}
+#start #go {
+  justify-content:flex-start;overflow:hidden;gap:13px;
+  min-width:clamp(235px,18.6vw,303px);min-height:clamp(55px,4.5vw,70px);
+  font-size:clamp(17px,1.3vw,22px);padding:0 52px 0 25px;
+}
+#go svg {width:1.03em;height:1.03em}
+#go i {position:absolute;inset:0 0 0 auto;width:45px;pointer-events:none;
+  background:linear-gradient(112deg,transparent 34%,#10221219 34% 43%,transparent 43% 48%,#10221239 48% 59%,transparent 59% 64%,#10221260 64% 81%,transparent 81%)}
+#go:hover i,#go:focus-visible i {background-position:3px 0;background-repeat:no-repeat}
+#enter {margin-left:auto;background:#d8ff73a1;border:1px solid #27461299;border-bottom-width:2px;padding-inline:6px;height:24px;border-radius:4px}
+#identity {gap:11px;top:var(--safeTop);filter:drop-shadow(0 3px 6px #02121bac)}
+#identity b {font-size:clamp(27px,2.2vw,42px);letter-spacing:.01em}
+#identity span {letter-spacing:.39em;font-size:clamp(11px,.79vw,14px);margin-top:5px}
+#identity svg {width:clamp(43px,3.75vw,64px);height:auto;aspect-ratio:56/36}
+#actions {right:max(env(safe-area-inset-right),var(--edge));gap:7px}
+[data-screen=ready] #actions {right:max(var(--margin),env(safe-area-inset-right))}
+.round,#actions #installGame {
+  color:#f2fcff;background:#0a1d29bb;border:1px solid #dcf6fc52;backdrop-filter:blur(8px);
+  border-radius:8px;box-shadow:inset 0 1px #ffffff12,0 3px 7px #00131b20;
+}
+.round {width:44px;height:44px}
+.round svg {width:21px;height:21px;stroke-width:2.05}
+#actions #installGame {min-height:44px;margin-right:6px;padding-inline:15px;border-color:#dfff78a1}
+#actions #installGame[data-update=true] {background:var(--acid);color:#10251b}
+#installGame[data-update=true] svg {color:currentColor}
+#actions #switchView[aria-pressed=true] {color:var(--acid);border-color:#dbfa7680}
+@media(hover:hover) {
+  .round:hover,#actions #installGame:hover,body[data-screen=ride] #actions .round:hover {background:#143748;color:var(--acid);border-color:var(--acid)}
+}
+body[data-screen=ready] #wash {
+  background:linear-gradient(90deg,#03131c91,transparent 49%),
+    linear-gradient(0deg,#03101bf2 0%,#0212208f 18%,transparent 52%,#02111769 100%);
+}
+#start {gap:clamp(22px,5vh,76px);text-shadow:0 2px 8px #001219cf}
+.chapter-line {display:flex;gap:13px;align-items:center}
+#startChapter {
+  color:#0b2120;background:var(--acid);text-shadow:none;padding:4px 14px;
+  clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);white-space:pre;
+  font:800 clamp(12px,1vw,17px)/1.35 var(--latin),'PingFang SC',system-ui,sans-serif;letter-spacing:.06em
+}
+#startRegion {font-size:clamp(13px,1.08vw,19px);letter-spacing:.12em;font-weight:750}
+#startName {font-weight:950;letter-spacing:.005em;line-height:1.11;margin:13px 0 16px;
+  font-size:clamp(44px,5.3vw,94px);text-shadow:0 4px 24px #00131eb3;transform:skewX(-9deg)}
+#start .start-caption {gap:17px;font-size:clamp(14px,1.1vw,19px);margin-bottom:clamp(18px,3vh,38px)}
+.start-caption>span {display:inline-flex;align-items:center;gap:6px}
+.start-caption svg {color:var(--acid);width:1.15em;height:1.15em;stroke-width:2.1}
+#start .guide {color:#e5edef;font-size:13px;gap:18px}
+.guide kbd {background:#0619228c;box-shadow:0 2px 2px #04151c57;line-height:1;padding-inline:5px;border:1px solid #c2dadd88;border-bottom-width:2px;height:23px;min-width:23px;border-radius:4px}
+#campNav {position:relative;padding-top:clamp(12px,1.9vh,25px);gap:clamp(10px,1.4vw,32px);border-color:#cfebf84f}
+#campNav button,#hubNav button {font-size:clamp(14px,1.12vw,19px);font-weight:710;white-space:nowrap}
+#campNav button {position:relative;isolation:isolate;padding:9px clamp(7px,1.2vw,24px);gap:11px;min-height:48px}
+#campNav svg,#hubNav svg {width:1.78em;height:1.78em}
+#campNav button:first-child {padding-left:0}
+#campNav button:last-child {padding-right:0}
+#campNav button:nth-child(5)::before {display:none}
+svg .spot {color:var(--spot,inherit)}
+#campNav,#hubNav button[aria-pressed=true] {--spot:var(--acid)}
+#campNav button::after {content:'';position:absolute;inset:0;z-index:-1;clip-path:var(--cut);background:#bddbff18;
+  box-shadow:inset 0 -3px var(--acid);opacity:0;transition:opacity .16s}
+#campNav button:is(:focus-visible,:active)::after,.pad-focus #campNav button:focus::after {opacity:1}
+@media(hover:hover){
+  #campNav button:hover::after {opacity:1}
+}
+@media(max-width:1120px),(max-height:650px){
+  #campNav {gap:10px;padding-top:9px}
+  #campNav button,#hubNav button {font-size:14px;gap:7px}
+  #start .guide {gap:11px}
+  #start #go {min-height:52px}
+}
+@media(max-width:920px),(max-height:490px){
+  #campNav button,#hubNav button {font-size:13px;gap:6px}
+  #campNav button {padding:6px;min-height:40px}
+  .round {width:39px;height:39px}
+  #actions #installGame {min-height:39px;margin-right:0;padding-inline:10px;font-size:12px}
+  #actions {gap:6px}
+  #identity {gap:7px}#identity b{font-size:23px}#identity span{font-size:10px;letter-spacing:.32em}
+  #identity svg {width:37px}
+  #start #go {font-size:16px;min-height:48px;min-width:182px;padding-left:20px;padding-right:48px}
+}
+@media(max-width:730px){
+  #campNav {justify-content:space-between;gap:3px}
+  #campNav button,#hubNav button {font-size:12px}
+  #campNav button {padding-inline:3px}
+}
+@media(max-height:540px){
+  #start {gap:clamp(9px,3.2vh,17px)}
+  #startName {font-size:clamp(26px,10vh,46px);margin:7px 0 9px}
+  #start .start-caption {font-size:12px;gap:12px;margin-bottom:13px}
+  #startChapter {font-size:11px;padding:3px 12px}
+  #startRegion {font-size:12px}
+  #start .guide {font-size:11px;margin-top:7px}
+  #start #go {min-height:41px;font-size:14px;gap:10px}
+  #campNav {padding-top:5px}
+  #campNav svg {width:1.57em;height:1.57em}
+  #campNav button {min-height:38px;gap:4px}
+}
+@media(max-width:539px),(max-width:680px) and (orientation:portrait){
+  #start {gap:18px}
+  #startName {font-size:clamp(32px,10vw,49px);margin:9px 0}
+  #start .start-caption {font-size:13px;gap:12px;margin-bottom:16px}
+  #start .guide {font-size:11px;letter-spacing:.03em;margin-top:10px}
+  #campNav button {padding:0;letter-spacing:0;font-size:clamp(10px,2.8vw,13px);flex-direction:column;gap:5px;flex:1;min-width:0;min-height:51px}
+  #campNav svg {width:25px;height:25px}
+  #hubNav button {font-size:clamp(11px,3.1vw,13px);gap:0}
+  #campNav {padding-top:8px;gap:0}
+  #start #go {min-height:48px}
+  #identity b {font-size:20px}
+  #identity svg {width:33px}
+  #startChapter {font-size:11px}
+  #startRegion {font-size:12px}
+  body[data-screen=ready] #wash {background:linear-gradient(0deg,#02101dfa,#02132099 28%,transparent 55%,#02121c70)}
+}
+@media(max-width:680px) and (orientation:landscape){
+  #start #go {min-width:150px;padding-left:15px;padding-right:38px}
+  #start #go:has(kbd) {gap:8px}
+  #actions .round,#actions #installGame {min-height:35px;height:35px}
+}
+@media (max-height:640px) and (orientation:portrait){
+  #start {gap:12px}
+  #start .guide {display:none!important}
+  #start #go {min-height:44px;min-width:159px}
+  #start .start-caption {margin-bottom:11px}
+  #campNav {padding-top:5px}
+  #startRegion {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}

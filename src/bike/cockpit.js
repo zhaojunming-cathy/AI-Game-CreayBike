@@ -18,11 +18,19 @@ const grain = /* glsl */ `
 function hardware(pull,travel,blur) {
   const material=new T.MeshStandardMaterial({ vertexColors:true, fog:false })
   material.userData.paint={value:new T.Color(0x182532)}
+  material.userData.grip={value:new T.Color()}
+  material.userData.stripe={value:new T.Color()}
+  material.userData.accent={value:new T.Color()}
+  material.userData.custom={value:new T.Vector2()}
   material.onBeforeCompile = shader=>{
     shader.uniforms.brakePull=pull
     shader.uniforms.forkTravel=travel
     shader.uniforms.treadBlend=blur
     shader.uniforms.bikePaint=material.userData.paint
+    shader.uniforms.gripTint=material.userData.grip
+    shader.uniforms.stripeTint=material.userData.stripe
+    shader.uniforms.accentTint=material.userData.accent
+    shader.uniforms.customFinish=material.userData.custom
     shader.vertexShader = `
       uniform float forkTravel;
       uniform float treadBlend;
@@ -42,13 +50,26 @@ function hardware(pull,travel,blur) {
       if(finish.z==-1.) transformed.yz*=1.+.01*treadBlend*smoothstep(343.,362.,length(position.yz));
       if(finish.z==-2.) transformed*=1.-vec3(.12,.056,.056)*treadBlend;
     `)
-    shader.fragmentShader=grain+'uniform vec3 bikePaint; uniform float treadBlend; varying vec3 vFinish;\n'+shader.fragmentShader
+    shader.fragmentShader=grain+`
+      uniform vec3 bikePaint, gripTint, stripeTint, accentTint;
+      uniform vec2 customFinish;
+      uniform float treadBlend;
+      varying vec3 vFinish;
+    `+shader.fragmentShader
       .replace('#include <roughnessmap_fragment>',`
         float grit = grain(floor(vLocal*1.8));
         if(abs(vFinish.y-.44)<.002 && abs(vFinish.x-.37)<.002) diffuseColor.rgb=bikePaint;
-        if(abs(vFinish.y-.28)<.01 && abs(vLocal.x)>73. && abs(vLocal.x)<104.) {
-          float band=mod(abs(vLocal.x)+vLocal.y*.37,11.);
-          if(band<6.) diffuseColor.rgb=mix(diffuseColor.rgb,bikePaint,.81);
+        if(vFinish.z==3. && customFinish.x>.5) diffuseColor.rgb=gripTint*(vFinish.y>.5?1.3:.96);
+        if(abs(vFinish.y-.28)<.01) {
+          float x=abs(vLocal.x);
+          if(customFinish.y>.5 && x>58. && x<151.) {
+            float mark=x+vLocal.y*.48;
+            if(mark>70. && mark<122. && mod(mark-70.,19.)<13.) diffuseColor.rgb=stripeTint;
+            if(mark>128. && mark<136.) diffuseColor.rgb=accentTint;
+          } else if(x>73. && x<104.) {
+            float band=mod(x+vLocal.y*.37,11.);
+            if(band<6.) diffuseColor.rgb=mix(diffuseColor.rgb,bikePaint,.81);
+          }
         }
         float roughnessFactor = vFinish.x + .06*(grit-.5);
         diffuseColor.rgb *= .91+.18*grit;
@@ -191,6 +212,10 @@ export function createCockpit() {
   function equip(bikeSpec) {
     spec=bikeSpec
     hard.userData.paint.value.set(spec?.color??0x182532)
+    hard.userData.grip.value.set(spec?.gripStyle?.color??0x11151c)
+    hard.userData.stripe.value.set(spec?.decal?.primary??0)
+    hard.userData.accent.value.set(spec?.decal?.accent??0)
+    hard.userData.custom.value.set(spec?.fitted.grips??0,spec?.fitted.decal??0)
     arms.material.userData.wear.value=spec?.kit.glove?1:0
     arms.material.userData.glove.value.set(spec?.kit.glove??0x111921)
     bars.scale.x=arms.scale.x=spec?.bar??1

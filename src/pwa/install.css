@@ -18,7 +18,7 @@ body:not([data-screen=ready]) #installGame {display:none}
 #installSettings:hover {color:var(--acid)}
 #installPanel:not([open]) {display:none}
 #installPanel {
-  padding:0;border:1px solid #d3f9ff42;border-radius:22px;width:min(416px,94vw);
+  padding:0;border:1px solid #d3f9ff42;border-radius:10px;border-top:3px solid var(--acid);width:min(416px,94vw);
   max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
   max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   margin:auto;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;
@@ -57,7 +57,7 @@ body:not([data-screen=ready]) #installGame {display:none}
   #installGame {min-height:37px;padding:0 11px;font-size:12px;gap:5px}
   #installGame svg {width:16px;height:16px}
 }
-@media (max-width:425px) {
+@media (max-width:465px) {
   #installGame {position:absolute;right:0;top:calc(100% + 8px)}
   .install-body {padding:0 18px 18px}
   #installPanel header {padding:21px 18px}

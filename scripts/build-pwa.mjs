@@ -5,28 +5,17 @@ import {join} from 'node:path'
 import sharp from 'sharp'
 
 const dir='dist'
-const mark=(await readFile('public/mark.svg','utf8')).match(/<path [^>]* d="([^"]+)"/)[1]
+// Use the close-up for small tiles. Android launchers crop the wider portrait
+// around a central safe circle. Neither the Apple nor maskable images have alpha.
 await mkdir(join(dir,'install'),{recursive:true})
-for(const [name,size,scale] of [['apple-touch-icon',180,6.9],['icon-192',192,7.2],['icon-512',512,7.2],['maskable-512',512,6.1]]){
-  // Leave the mark inside Android's central 80% safe circle. The ridges bleed
-  // to the edge so iOS and maskable launchers can choose their own silhouette.
-  const radius=name.startsWith('icon-')?110:0
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
-    <defs>
-      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d2632"/><stop offset="1" stop-color="#387674"/></linearGradient>
-      <linearGradient id="light" x2="0" y2="1"><stop stop-color="#efff9d"/><stop offset="1" stop-color="#c5f54b"/></linearGradient>
-      <clipPath id="edge"><rect width="512" height="512" rx="${radius}"/></clipPath>
-    </defs>
-    <g clip-path="url(#edge)">
-      <rect width="512" height="512" fill="url(#sky)"/>
-      <circle cx="153" cy="153" r="36" fill="#ffb764"/>
-      <path fill="#20454f" d="M0 173 65 231 100 202 174 265 238 224 340 274 456 132 512 199V512H0Z"/>
-      <path fill="#142e38" d="M0 268 114 331 219 288 277 319 355 252 388 287 512 203V512H0Z"/>
-      <path fill="#0c2029" d="M0 402 124 315 225 342 298 309 414 373 512 292V512H0Z"/>
-      <path fill="url(#light)" transform="translate(256 257) scale(${scale}) translate(-27.5 -18)" d="${mark}"/>
-    </g>
-  </svg>`
-  await sharp(Buffer.from(svg)).png().toFile(join(dir,'install',name+'.png'))
+for(const [name,size] of [['apple-touch-icon',180],['rider-192',192],['rider-512',512],['rider-maskable-512',512]]){
+  const maskable=name.includes('maskable')
+  const icon=sharp('src/pwa/helmet'+(maskable?'-mask':'')+'.webp').resize(size)
+  if(!maskable&&name.startsWith('rider-')){
+    const clip=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="100%" height="100%" rx="${size*.205}"/></svg>`)
+    icon.ensureAlpha().composite([{input:clip,blend:'dest-in'}])
+  }else icon.removeAlpha()
+  await icon.png({palette:true,colours:256,effort:9,dither:.34}).toFile(join(dir,'install',name+'.png'))
 }
 
 const head=` <link rel="manifest" href="./manifest.webmanifest">
@@ -36,7 +25,15 @@ const head=` <link rel="manifest" href="./manifest.webmanifest">
  <meta name="apple-mobile-web-app-title" content="云脊速降">
  <meta name="apple-mobile-web-app-status-bar-style" content="black">
 `
-const html=(await readFile(join(dir,'index.html'),'utf8')).replace('</head>',head+'</head>')
+// The launch artwork and its critical styles are already in the first HTML.
+// Fetch the UI and static module graph in parallel instead of waiting for
+// index.js -> game.js -> engine.js on high-latency mobile connections.
+const bundles=await readdir(join(dir,'assets'))
+const preload=bundles.filter(f=>/^(engine|grip|game)-[\w-]+\.js$/.test(f)).sort()
+  .map(f=>` <link rel="modulepreload" crossorigin href="./assets/${f}">`).join('\n')
+const html=(await readFile(join(dir,'index.html'),'utf8'))
+  .replace('<link rel="stylesheet"', '<link data-theme rel="stylesheet" media="print" fetchpriority="high" onload="this.media=\'all\'"')
+  .replace('</head>',head+preload+'\n</head>')
 for(const file of ['index.html','Cloudbreak.html'])await writeFile(join(dir,file),html)
 await mkdir(join(dir,'deliverables'),{recursive:true})
 await writeFile(join(dir,'deliverables/Cloudbreak.html'),`<!doctype html>

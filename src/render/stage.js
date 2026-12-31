@@ -22,7 +22,7 @@ import {clamp} from '../math.js'
 import {releaseGpu} from './resources.js'
 import {PRECISION_RADIUS} from '../world/trail-model.js'
 
-export async function createStage(canvas,quality='high',progress=()=>{}){
+export async function createStage(canvas,quality='high',progress=()=>{},paint=()=>{}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false})
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -38,11 +38,14 @@ export async function createStage(canvas,quality='high',progress=()=>{}){
   progress(.12)
   const [maps,ocean,sky,grove]=await Promise.all([loadSurfaces(quality),createOcean(water,quality),createAtmosphere(scene,quality,film.hdr),createCanopy(group,quality)])
   fg.environment=scene.environment;fg.environmentIntensity=scene.environmentIntensity
-  progress(.44)
+  progress(.45,'正在生成山脊和海岸')
+  await paint()
   const ridge=makeRidge(group,maps,quality)
   const islands=makeIslands(group,maps,quality,ocean,grove)
   ocean.finish();grove.finish()
   sculptMist(sky,islands.falls)
+  progress(.59,'正在装配车辆')
+  await paint()
   const mountainBike=createRider(),cockpit=createCockpit()
   const chase=createRider(mountainBike)
   scene.add(mountainBike.root,chase.root)

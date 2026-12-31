@@ -64,7 +64,6 @@ export function controls(canvas,actions,options){
    if(kind==='jump'||kind==='trick'){
      const rect=actionButtons.jump.getBoundingClientRect()
      if(kind==='jump')pending=true
-     if(kind==='trick'&&actions.inRun())trick=1
      posePointer=e.pointerId
      poseBase=e.clientY
      poseX=kind==='jump'?(sliding?rect.left+rect.width/2:e.clientX):e.clientX
@@ -113,9 +112,9 @@ export function controls(canvas,actions,options){
    if(e.pointerId===posePointer){
      const dx=e.clientX-poseX,dy=e.clientY-poseBase
      if(gestureKind==='trick'){
-       // The dedicated touch button accepts a directional flick. A tap keeps
-       // the familiar whip, while the four directions expose all four moves.
-       if(!swiped && Math.max(Math.abs(dx),Math.abs(dy))>28){
+       // Trigger as soon as we know the direction. Wait until pointerup for
+       // a tap: a whip sent on pointerdown would consume this jump first.
+       if(!swiped && Math.max(Math.abs(dx),Math.abs(dy))>20){
          swiped=true
          trick=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:4)
        }
@@ -147,7 +146,10 @@ export function controls(canvas,actions,options){
    updateKnob(pointerAxis)
  }
  function release(e){
-   if(e.pointerId===posePointer){trim=0;posePointer=-1;gestureKind=''}
+   if(e.pointerId===posePointer){
+     if(e.type==='pointerup'&&gestureKind==='trick'&&!swiped&&actions.inRun())trick=1
+     trim=0;posePointer=-1;gestureKind=''
+   }
    if(e.pointerId===mouseId){mouseId=-1;buttons=0}
    endDrag(e,e.type==='pointerup')
    if(actionsDown.delete(e.pointerId)){

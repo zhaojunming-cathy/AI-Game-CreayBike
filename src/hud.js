@@ -10,6 +10,7 @@ import {careerDone} from './game/profile.js'
 import {lengthText} from './ui/hub.js'
 import {showResults} from './ui/results.js'
 import {trickName} from './sim/freestyle.js'
+import {gameChoices} from './ui/choices.js'
 
 const $=id=>document.getElementById(id)
 const set=(id,value)=>{
@@ -37,16 +38,16 @@ function instructions(event,r,keys,pad){
   if(r.mode!=='ride')return ''
   if(event.mode==='style'){
     const key=pad?'LB':keys.trick
-    const tip=touch
-      ?'起跳后左滑甩尾，右滑转体；特技键上滑桌面，下滑车把旋转'
-      :key+' 甩尾　·　'+pump+' + '+key+' 转体　·　'+keys.forward+' + '+key+' 桌面　·　'+keys.rear+' + '+key+' 车把旋转'
+    const moves=touch?['轻点特技甩尾','特技右滑转体','特技上滑做桌面','特技下滑转车把']:
+      [key+' 甩尾',pump+' + '+key+' 转体',(pad?'右摇杆上下':keys.forward)+' + '+key+' 桌面',(pad?'RB':keys.rear)+' + '+key+' 转车把']
+    const tip=moves[r.tricks%moves.length]
     if(!r.grounded)return r.stunt?'':tip
     const lip=c.JUMPS.find(at=>at>s&&at<c.FINISH)
     const distance=lip-s
     if(distance<7.2)return '现在按「'+jump+'」起跳'
     if(distance<23)return '按住「'+pump+'」蓄力'
-    if(distance<57)return '腾空坡 '+Math.ceil(c.metres(lip)-c.metres(s))+' m　·　'+(touch?'左甩尾，右转体':tip)
-    if(r.elapsed<4)return tip
+    if(distance<57)return '腾空坡 '+Math.ceil(c.metres(lip)-c.metres(s))+' m　·　'+tip
+    if(r.elapsed<4)return '起跳后'+(touch?'':'按 ')+tip
   }
   if(c.precision&&gate&&(r.elapsed<3.5||gate.s-s<54)){
     if(gate.s-s>=37)return '从旗门中央的绿色标记通过'
@@ -90,11 +91,22 @@ export function createHud(r,actions,options,profile) {
   let helpOpen=false,splitOpen=false,hideUI=false,lastStamp=-1,until=-1
   let ticks=[],event,target,previous,names,result
   const editor=bindingEditor($('controlsHelp'),options,shortcuts)
+  const assistChoices=gameChoices($('assist'))
+  const viewChoices=gameChoices($('viewMode'))
+  const qualityChoices=gameChoices($('quality'))
+  const notes={easy:'转向修正更强，适合熟悉线路。',standard:'适度修正方向，落地时辅助回正。',pro:'减少修正，自己控制走线和落地。'}
+  const assistHint=()=>set('assistHint',$('assist').disabled?'回到营地后可以调整辅助。':notes[$('assist').value])
+  function range(){
+    const slider=$('sensitivity')
+    slider.style.setProperty('--filled',(slider.valueAsNumber-slider.min)/(slider.max-slider.min)*100+'%')
+    $('gain').value=options.sensitivity+'%'
+  }
   const handlers={go:actions.begin,pause:actions.pause,continue:actions.pause,restart:actions.restart,
     again:actions.restart,home:actions.home,toStart:actions.home,advance:actions.advance,watch:actions.watch,
     practice:()=>actions.practice(),openSplits:()=>splits(true),closeSplits:()=>splits(false),
     settings:()=>help(true),help:()=>help(true),ok:()=>help(false),
-    closeHelp:()=>help(false),expand:actions.full,sound:actions.mute,switchView:actions.switchView,retry:()=>location.reload()}
+    closeHelp:()=>help(false),expand:actions.full,sound:actions.mute,switchView:actions.switchView,retry:()=>location.reload(),
+    reduced:()=>{const url=new URL(location.href);url.searchParams.set('q','low');location.replace(url.href)}}
   for(const [id,callback] of Object.entries(handlers))$(id).onclick=e=>{e.currentTarget.blur();callback()}
   $('splitRows').onclick=e=>{
     const button=e.target.closest('button[data-gate]')
@@ -122,6 +134,8 @@ export function createHud(r,actions,options,profile) {
     $('switchView').setAttribute('aria-label',label)
     $('switchView').setAttribute('aria-pressed',options.chase)
     $('viewMode').value=options.chase?'chase':'first'
+    viewChoices()
+    set('cameraHint',options.chase?'从骑手身后观察走线和空中动作。':'从车把后方观察前方地形。')
   }
   cameraMode()
   $('viewMode').onchange=actions.switchView
@@ -136,7 +150,9 @@ export function createHud(r,actions,options,profile) {
     const c=r.course
     target=goal(event,c)
     const region=worlds[event.route.world].name
-    set('startChapter',event.mode==='career'?region+'　/　生涯 '+String(e.order+1).padStart(2,'0')+' · 48':region+'　/　'+modeNames[e.mode])
+    $('panelWrap').style.setProperty('--frame',event.route.world*100/3+'%')
+    set('startChapter',event.mode==='career'?'生涯  '+String(e.order+1).padStart(2,'0')+' / 48':modeNames[e.mode])
+    set('startRegion',region)
     set('startName',e.title)
     set('routeName',e.title===e.route.name?weatherNames[e.weather]:e.route.name)
     set('length',lengthText(c.LENGTH))
@@ -144,7 +160,8 @@ export function createHud(r,actions,options,profile) {
     set('goText',e.mode==='career'?(careerDone(profile.data)===48?'重温终章':e.order?'继续生涯':'开始生涯'):'开始骑行')
     set('rideName',(e.mode==='style'?e.route.name:e.title)+'　·　'+weatherNames[e.weather])
     set('pauseTitle',e.title+'　·　'+(r.bike?assistance[r.assist]+' / '+r.bike.name:'经典'))
-    set('home',event.fitting?'返回车库':event.mode==='expedition'?'保留进度离开':'返回营地')
+    set('homeText',event.fitting?'返回车库':event.mode==='expedition'?'保留进度离开':'返回营地')
+    icon('home',event.fitting?'bike':'home',$('homeText').textContent)
     ticks=c.gateData.map(g=>{
       const mark=document.createElement('i')
       mark.style.left=(c.metres(g.s)-c.metres(c.START))*100/c.LENGTH+'%'
@@ -162,11 +179,14 @@ export function createHud(r,actions,options,profile) {
     helpOpen=show
     $('qualityLabel').hidden=r.mode!=='ready'
     $('quality').value=options.setting
+    qualityChoices()
     $('square').checked=options.square
     $('assist').value=r.mode==='ready'?options.assist:r.assist
     $('assist').disabled=r.mode!=='ready'
+    assistChoices()
+    assistHint()
     $('sensitivity').value=options.sensitivity
-    $('gain').value=options.sensitivity+'%'
+    range()
     for(const name of checks)$(name).checked=options[name]
     updateMode()
   }
@@ -180,11 +200,12 @@ export function createHud(r,actions,options,profile) {
   $('assist').onchange=e=>{
     if(r.mode!=='ready')return
     prefs.write('assist',options.assist=e.target.value)
+    assistHint()
     actions.changeAssist()
   }
   $('sensitivity').oninput=e=>{
     prefs.write('sensitivity',options.sensitivity=Number(e.target.value))
-    $('gain').value=options.sensitivity+'%'
+    range()
   }
   $('square').onchange=actions.square
   for(const name of checks)$(name).onchange=e=>{
@@ -193,23 +214,31 @@ export function createHud(r,actions,options,profile) {
     actions.redraw()
   }
   function progress(value,title){
+    if($('loading').classList.contains('is-error'))return
     $('loadingProgress').value=value
+    set('loadPercent',Math.round(value*100)+'%')
     set('loadingTitle',title||(value<.45?'正在加载山脊':value<.9?'正在准备赛道':'即将出发'))
   }
-  function loading(title){
+  function loading(title,course=event,initial=.23){
     document.body.dataset.screen='load'
+    $('loading').classList.remove('is-error')
     $('panelWrap').hidden=true
-    $('loadingProgress').hidden=false
-    $('retry').hidden=true
-    progress(.23,title)
+    $('loadingProgress').hidden=$('loadPercent').hidden=false
+    $('retry').hidden=$('reduced').hidden=true
+    if(course)set('loadTip',course.mode==='style'?'黄箭头处起跳，收好动作再落地':worlds[course.route.world].advice)
+    progress(initial,title)
   }
-  function error(message){
+  function error(message,low=false){
     loading(message)
-    $('loadingProgress').hidden=true
+    $('loading').classList.add('is-error')
+    $('loadingProgress').hidden=$('loadPercent').hidden=true
     $('retry').hidden=false
+    $('reduced').hidden=!low
   }
-  function info(msg,warn=false,duration=1.65) {
-    set('alert',msg)
+  function info(msg,warn=false,duration=1.65,symbol=warn?'brake':'check') {
+    set('alertText',msg)
+    $('alert').querySelector('use').setAttribute('href','#i-'+symbol)
+    $('alert').classList.toggle('trick',symbol==='whip')
     $('alert').classList.toggle('warn',warn)
     until=r.elapsed+duration
     $('alert').classList.add('show')
@@ -239,7 +268,11 @@ export function createHud(r,actions,options,profile) {
   function refresh(force=false) {
     if(!event || !force&&r.mode==='ride'&&r.elapsed>=lastStamp&&r.elapsed-lastStamp<.039)return
     lastStamp=r.elapsed
-    set('speed',String(Math.round(r.speed*3.6)))
+    const speed=Math.round(r.speed*3.6)
+    if($('speed').textContent!==String(speed)){
+      set('speed',String(speed))
+      $('velocity').style.setProperty('--speed',Math.min(1,speed/100))
+    }
     set('timer',clockText(r.total))
     set('meters',Math.round(r.distance)+' m')
     set('checked',r.cleared+' / '+ticks.length)
@@ -251,6 +284,8 @@ export function createHud(r,actions,options,profile) {
     set('instruction',instructions(event,r,names,actions.pad()))
     set('paceNote',until>r.elapsed?'':paceNote())
     if(r.stunt)set('handling',trickName(r.stunt)+(r.spin===1?'　✓':''))
+    $('contact').classList.toggle('in-air',!r.grounded)
+    $('contact').classList.toggle('charged',r.stunt?r.spin>=1:r.charge>.9)
     $('preload').firstElementChild.style.transform='scaleX('+(r.stunt?r.spin:r.charge)+')'
     $('trail').style.transform='scaleX('+r.fraction+')'
     if(event.rule==='chase'){
@@ -309,9 +344,9 @@ export function createHud(r,actions,options,profile) {
         }
         break
       case 'pump':if(until<r.elapsed)info('贴坡加速',false,.8);break
-      case 'trick':info(trickName(r.stunt),false,.63);break
+      case 'trick':info(trickName(r.stunt),false,.63,'whip');break
       case 'bailed':info(r.spin<1?'未收招　·　试试提前起跳':'落地不稳　·　动作失败',true,1.28);break
-      case 'bank':info(trickName(r.stunt)+(event.mode==='style'?'　+'+data+' 分':'　·　落地成功'),false,1.39);break
+      case 'bank':info(trickName(r.stunt)+(event.mode==='style'?'　+'+data+' 分':'　·　落地成功'),false,1.39,'whip');break
       case 'unscored':info(event.mode==='style'?'在腾空坡上起跳才能得分':trickName(r.stunt)+'　·　落地成功',false,1.2);break
       case 'timedJump':info('坡顶起跳　'+r.lipJumps+' 次',false,.93);break
       case 'shortcut':info('快线加速');break

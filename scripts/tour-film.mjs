@@ -61,8 +61,8 @@ cut('车库 · 林道',1.1,async n=>{
 })
 cut('车库 · 速降',2.5,async n=>{
   await button('frame-dh')
-  await page.selectOption('[data-part=brakes]','1')
-  await page.selectOption('[data-part=tires]','3')
+  await click('button[data-part=brakes][data-index="1"]')
+  await click('button[data-part=tires][data-index="3"]')
   await rotate(n,97,14)
   await button('frame-trail')
   await button('fitted')

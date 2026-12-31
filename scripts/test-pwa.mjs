@@ -147,6 +147,7 @@ async function inspect(p){
   await p.click('#closeHelp')
   await p.click('#campNav [data-do=garage]')
   await p.click('[data-do=frame-enduro]')
+  await p.click('[data-do=garage-appearance]')
   await p.click('[data-do=paint-1]')
   await p.click('[data-do=fitted]')
   const stored=await save(p)

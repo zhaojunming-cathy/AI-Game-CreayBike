@@ -119,6 +119,7 @@ export function showResults(event,r,profile,result) {
   if(expedition)label=r.eliminated?'远征结束':run?'第 '+run.leg+' 程 · 抵达营地':'本程已在其他窗口结束'
   if(mode==='classic')label=award(r)
   byId('ceremony').innerHTML=podium(event,grade)
+  byId('finishPanel').classList.toggle('unplaced',!grade&&scored)
   byId('medal').innerHTML=label+(scored?stars(grade):'')
   set('result',mode==='style'?r.points+' 分':clockText(r.total))
   let summary=target.description
@@ -137,7 +138,7 @@ export function showResults(event,r,profile,result) {
   set('penalties','骑行 '+clockText(r.elapsed)+'　罚时 +'+r.penalty+' 秒　摔车 '+r.crashes+' 次')
   const hint=coaching(event,r,weak,grade)
   byId('lesson').innerHTML=`<span class="${grade?'':'improve'}">${hint}</span>`+
-    (rewards.length?`<b>已解锁　${rewards.join('　·　')}</b>`:'')+
+    (rewards.length?`<b>${icon('cup')}已解锁　${rewards.join('　·　')}</b>`:'')+
     (!profile.saved?'<b>未能写入存储，请到档案页导出存档。</b>':'')
   const next=mode==='career'?career[event.order+1]:mode==='challenge'?challenges[event.index*2+event.slot+1]:null
   const forward=grade&&next
@@ -147,13 +148,13 @@ export function showResults(event,r,profile,result) {
   if(event.fitting)title='返回车库'
   if(practice)title='回到正赛'
   if(mode==='career'&&grade&&!next)title=starCount(profile.data)===144?'查看成就':'回顾生涯'
-  set('advance',title)
+  set('advanceText',title)
   byId('advance').classList.toggle('secondary',!primary)
   byId('restart').classList.toggle('secondary',primary)
   byId('restart').hidden=expedition
   byId('toStart').hidden=!!event.fitting
   byId('practice').hidden=expedition||practice||!r.splits.length||mode==='style'
-  set('practice','练第 '+(weak.index+1)+' 门')
+  set('practiceText','练第 '+(weak.index+1)+' 门')
   byId('finishPanel').scrollTop=0
   return {weak:weak.index,next:forward||null,primary}
 }

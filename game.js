@@ -1,6 +1,10 @@
 import './style.css'
 import './src/ui/tour.css'
 import './src/ui/adaptive.css'
+import './src/ui/race-ui.css'
+import './src/ui/options.css'
+import './src/ui/tour-art.css'
+import './src/ui/feedback.css'
 import {DefaultLoadingManager} from 'three'
 import {Race} from './src/sim/race.js'
 import {createStage} from './src/render/stage.js'
@@ -39,7 +43,7 @@ const autoQuality=coarse?(navigator.hardwareConcurrency<6?'low':'medium'):naviga
 const quality=setting==='auto'?autoQuality:setting
 const getFlag=(key,fallback=false)=>prefs.read(key,fallback?'1':'0')==='1'
 const assist=prefs.read('assist','standard')
-let chaseChoice=prefs.read('chase',null),viewingArchive=false
+let viewingArchive=false
 const options={setting,square:params.has('square')||getFlag('square'),mute:getFlag('mute'),
   steady:getFlag('steady',matchMedia('(prefers-reduced-motion: reduce)').matches),
   chase:getFlag('chase'),
@@ -71,10 +75,7 @@ function screen(){
 }
 function prepare(e){
   event=e
-  // Keep the player's camera choice across event types. The previous build
-  // silently switched style races to chase view and every other race to first
-  // person, which made the camera feel inconsistent.
-  options.chase=chaseChoice===null?options.chase:chaseChoice==='1'
+  // The pre-race selector, pause menu and live camera all edit options.chase.
   hud.cameraMode()
   const p=profile.data,course=trailFor(e)
   const bike=e.mode==='classic'?null:e.recordedBuild?buildBike(e.recordedBuild.bike,e.recordedBuild.setup):
@@ -131,7 +132,7 @@ async function transition(e,ride=true,after=null){
   const change=e.route.id!==race.course.route.id
   try{
     if(change){
-      hud.loading('正在准备 '+e.route.name)
+      hud.loading('正在准备 '+e.route.name,e)
       await paint()
       await paint()
     }
@@ -148,7 +149,7 @@ async function transition(e,ride=true,after=null){
     console.error('Could not load route',error)
     busy=false
     ready=false
-    hud.error('此路线载入失败。请重新加载，或降低画质后重试。')
+    hud.error('无法生成这条路线，请重新加载或换用省电画质。',quality!=='low')
   }
 }
 function launch(e){
@@ -250,8 +251,7 @@ function changeAssist(){
 function switchView(){
   if(!['ride','paused','ready','help'].includes(screen()))return
   options.chase=!options.chase
-  chaseChoice=options.chase?'1':'0'
-  prefs.write('chase',chaseChoice)
+  prefs.write('chase',options.chase?'1':'0')
   hud.cameraMode()
   redraw()
 }
@@ -410,21 +410,39 @@ canvas.addEventListener('webglcontextlost',e=>{
 canvas.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{
   lost=false
   if(!stage)return
-  document.getElementById('loadingProgress').hidden=false
-  document.getElementById('retry').hidden=true
+  hud.loading('正在恢复画面',event)
   resize()
   hud.updateMode()
   if(replay.active)document.getElementById('panelWrap').hidden=true
 }))
 async function boot(){
+  let resourcesLoaded=false
   try{
-    hud.progress(.05)
+    hud.loading('正在检查骑行装备',event,.05)
     await paint()
-    stage=await createStage(canvas,quality,hud.progress)
-    hud.progress(.92)
+    // TextureLoader and HDRLoader share this manager. Use actual resource
+    // completions only during initialisation, never a countdown timer.
+    const savedProgress=DefaultLoadingManager.onProgress
+    let fraction=.12
+    DefaultLoadingManager.onProgress=(url,loaded,total)=>{
+      savedProgress?.(url,loaded,total)
+      fraction=Math.max(fraction,.12+.31*loaded/Math.max(1,total))
+      hud.progress(fraction,'正在加载山地环境')
+    }
+    try{
+      stage=await createStage(canvas,quality,(progress,title)=>{
+        if(progress>=.45)resourcesLoaded=true
+        hud.progress(progress,title)
+      },paint)
+    }finally{
+      DefaultLoadingManager.onProgress=savedProgress
+    }
+    hud.progress(.78,'正在准备 '+event.route.name)
     await paint()
     hub=createHub(profile,options,actions,stage)
     prepare(featured())
+    hud.progress(.91,'正在准备出发')
+    await paint()
     resize()
     audio.prepare()
     await document.fonts.ready
@@ -432,6 +450,7 @@ async function boot(){
     await paint()
     ready=true
     hud.updateMode()
+    window.dispatchEvent(new Event('cloudbreak-ready'))
     if(!qa&&!classic){
       const selected=publicSelection(params)
       if(selected)hub.open('trial',selected)
@@ -446,7 +465,10 @@ async function boot(){
     }
   }catch(error){
     console.error('Cloudbreak could not initialise',error)
-    hud.error('场景加载失败。请检查 WebGL 2 硬件加速和本地服务后重试。')
+    const gpu=/WebGL context|WebGL 2/i.test(error?.message)
+    const problem=gpu?'无法启动 3D 画面，请开启硬件加速或使用支持 WebGL 2 的浏览器。':
+      resourcesLoaded?'赛道画面生成失败，请重新加载。':'赛道资源未能载入，请检查网络后重试。'
+    hud.error(problem,!gpu&&quality!=='low')
   }
 }
 boot()

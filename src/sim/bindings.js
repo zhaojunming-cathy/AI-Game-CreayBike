@@ -29,7 +29,7 @@ export function bindingEditor(container,options,changed){
   let waiting='', note
   function render(){
     const expanded=container.firstElementChild?.open
-    container.innerHTML=`<details ${expanded?'open':''}><summary>键盘与鼠标 · 自定义按键</summary>
+    container.innerHTML=`<details ${expanded?'open':''}><summary><svg aria-hidden="true"><use href="#i-keys"/></svg>键鼠与自定义按键</summary>
      <div class="key-table">${Object.keys(defaultKeys).map(k=>`<button data-key="${k}">${captions[k]}<kbd>${glyph(options.bindings[k])}</kbd></button>`).join('')}</div>
      <button class="link" data-key="factory">恢复默认按键</button>
      <small role="status"></small>

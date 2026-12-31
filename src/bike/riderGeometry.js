@@ -100,12 +100,12 @@ export function makeBuilder(palette = null) {
   }
   // Parallel-transport a section along the path, preserving its orientation
   // through changes in pitch. A straight tube can use a radius per endpoint.
-  function sweep(points, radius, m, n = 8, close = true, exponent = 1, attach) {
+  function sweep(points, radius, m, n = 8, close = true, exponent = 1, options) {
     const base = pos.length / 3, p = V(), t = V(), x = V(), z = V();
     const path = points.map(asVec);
     const original = bone, origin = jointOrigin;
     for (let i = 0; i < path.length; i++) {
-      if (attach && i === attach.from) bind(attach.joint, attach.origin);
+      if (i === options?.from) bind(options.joint, options.origin);
       t.subVectors(path[Math.min(i + 1, path.length - 1)], path[Math.max(0, i - 1)]).normalize();
       if (!i) x.copy(abs(t.x) < .95 ? px : py);
       x.addScaledVector(t, -t.dot(x)).normalize();
@@ -125,6 +125,23 @@ export function makeBuilder(palette = null) {
     if (close) {
       caps(base, n, false);
       caps(base + (path.length - 1) * n, n, true);
+    }
+    // Wrap printed bands around the actual tapered tube, using the same
+    // section vertices as its shell. Lift the film just above the paint.
+    if (options?.bands) {
+      const a = V(), b = V();
+      for (const [section, start, end, skew, ink] of options.bands) {
+        const edge = pos.length / 3;
+        for (const t of [start, end]) for (let j = 0; j < n; j++) {
+          const k = base + section * n + j;
+          a.fromArray(pos, k * 3).add(origin);
+          b.fromArray(pos, (k + n) * 3).add(origin);
+          const u = t + skew * sin(TAU * j / n);
+          const centre = p.lerpVectors(path[section], path[section + 1], u);
+          vertex(a.lerp(b, u).sub(centre).multiplyScalar(1.025).add(centre), ink);
+        }
+        join(edge, edge + n, n);
+      }
     }
   }
   const rod = (a, b, r, m, n = 8, close = true) => sweep([a, b], r, m, n, close);

@@ -91,6 +91,19 @@ try {
   check(input.rear===1&&!input.brake,'slide brake to rear brake')
   await touch('Cancel')
   check(!(await read()).rear&&!await p.locator('#mobileControls .down').count(),'interrupted touch clears rear brake')
+  const trickPad=await center('[data-action=trick]',3)
+  for(const [dx,dy,expected] of [[-25,0,1],[25,0,2],[0,-25,3],[0,25,4],[0,0,1]]){
+    await touch('Start',trickPad)
+    // The game consumes one-shot requests every frame, including the one
+    // between contact and the first pointermove.
+    assert.equal((await read()).trick,0)
+    if(dx||dy)await touch('Move',{...trickPad,x:trickPad.x+dx,y:trickPad.y+dy})
+    await touch('End')
+    check((await read()).trick===expected&&!(await read()).trick,'trick pad '+dx+','+dy+' selects only move '+expected)
+  }
+  await touch('Start',trickPad)
+  await touch('Cancel')
+  check(!(await read()).trick,'interrupted trick is not a tap')
   const first=await p.evaluate(()=>ridge.read())
   await p.tap('#switchView')
   check(await p.evaluate(prev=>ridge.frame.external && ridge.race.s===prev.s &&
@@ -106,10 +119,46 @@ try {
   await wait('ready')
   await p.setViewportSize({width:320,height:568})
   await p.tap('#campNav [data-do=garage]')
-  await p.locator('[data-do=kit-1]').scrollIntoViewIfNeeded()
-  const scroll=await p.locator('#hubContent').evaluate(e=>e.scrollTop)
+  const model=await center('.model-zone',1)
+  const leftGrip={...model,x:model.x-30},rightGrip={...model,x:model.x+30,id:2}
+  await touch('Start',leftGrip)
+  await touch('Start',leftGrip,rightGrip)
+  await touch('Move',{...leftGrip,x:model.x-60},{...rightGrip,x:model.x+60})
+  await touch('End')
+  check(await p.getAttribute('.inspect-bike','aria-label')==='查看全车','two-finger pinch magnifies the 3D preview')
+  await p.tap('.inspect-bike')
+  check(await p.getAttribute('.inspect-bike','aria-label')==='放大细节','lens control fits the complete bike after pinching')
+  await p.tap('[data-do=garage-rider]')
+  // The first two kits fit on screen. Scroll down from the second row
+  // first, then choose the partially advanced row with a fresh contact.
+  const gear=await center('[data-do=kit-1]',1)
+  await touch('Start',gear)
+  for(let offset=8;offset<=56;offset+=8)await touch('Move',{...gear,y:gear.y-offset})
+  await p.waitForTimeout(170)
+  await touch('End')
+  const scroll=await p.locator('.gear-list').evaluate(e=>e.scrollTop)
   await p.tap('[data-do=kit-1]')
-  check(scroll>0 && await p.locator('#hubContent').evaluate((e,v)=>Math.abs(e.scrollTop-v)<3,scroll),'changing kit retains garage scroll on a portrait phone')
+  check(scroll>0 && await p.locator('.gear-list').evaluate((e,v)=>Math.abs(e.scrollTop-v)<3,scroll),'changing kit retains garage scroll on a portrait phone')
+  check(await p.evaluate(()=>document.querySelector('#hubContent').scrollTop===0 &&
+    document.querySelector('.model-zone').getBoundingClientRect().height>100 &&
+    document.querySelector('[data-do=fitted]').getBoundingClientRect().bottom<=innerHeight),'model and return action stay visible while changing kit')
+  await p.tap('[data-do=garage-appearance]')
+  await p.tap('[data-do=paint-1]')
+  await p.tap('[data-part=decal][data-index="3"]')
+  await p.tap('[data-part=grips][data-index="2"]')
+  await p.tap('[data-do=garage-performance]')
+  await p.tap('[data-part=tires][data-index="2"]')
+  const fitted=()=>p.evaluate(()=>{
+    const data=ridge.profile.data
+    const {tires,decal,grips,paint,kit}=data.setups[data.bike]
+    return [tires,decal,grips,paint,kit].join()
+  })
+  check(await fitted()==='2,3,2,1,1','performance, paint, decals, grips and rider apply to the same bike')
+  await p.tap('[data-do=stock]')
+  check(await fitted()==='0,3,2,1,1','resetting performance keeps paint, decals, grips and rider')
+  await p.tap('[data-do=garage-appearance]')
+  await p.tap('[data-do=stock]')
+  check(await fitted()==='0,0,0,0,1','resetting livery keeps the rider kit')
   await p.tap('[data-do=fitted]')
   await wait('ready')
   await p.setViewportSize({width:1280,height:800})
@@ -123,7 +172,7 @@ try {
   await p.keyboard.press('p')
   check((await p.locator('#controlsHelp small').innerText()).includes('固定快捷键'),'reserved keys rejected')
   await p.keyboard.press('j')
-  await p.selectOption('#assist','pro')
+  await click('#assistLabel button[value=pro]')
   await p.keyboard.press('Escape')
   await p.reload()
   await wait('ready')
@@ -154,7 +203,7 @@ try {
   await click('#settings')
   await click('#controlsHelp summary')
   await click('[data-key=factory]')
-  await p.selectOption('#assist','standard')
+  await click('#assistLabel button[value=standard]')
   await click('#ok')
   await p.evaluate(()=>{
     window.pad={mapping:'standard',connected:true,index:0,axes:[0,0,0,0],

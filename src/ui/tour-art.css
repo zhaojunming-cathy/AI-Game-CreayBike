@@ -1,0 +1,282 @@
+/* Region art is a single sheet of in-game locations, in tour order.
+   A three-way dark fade leaves the live map and bike unobscured. */
+:root {--postcards:url('/assets/ui/regions.webp')}
+.hub-head {
+  background:linear-gradient(112deg,#0b202b,#091c27 76%,#1a3442);
+  border-bottom-color:#bbeaff24;
+}
+#hubNav button {color:#acbec7;font-weight:650;padding-inline:6px;transition-property:background-color,transform}
+#hubNav button[aria-pressed=true] {background:linear-gradient(transparent 18%,#dbfa7610);color:var(--acid)}
+#hubNav button[aria-pressed=true]::after {height:4px;transform:skew(-28deg)}
+@media(hover:hover){#hubNav button[aria-pressed=false]:hover {color:#fff}}
+#hubContent:is([data-page=career],[data-page=trial],[data-page=challenge],[data-page=garage]){
+  background:linear-gradient(90deg,#05141b9c,transparent 31%,transparent 65%,#03131b83),
+    linear-gradient(0deg,#06182191,transparent 16%,transparent 84%,#0719235e);
+}
+#hubContent .chapter-code {font:italic 800 16px/1.2 var(--display);color:var(--region);letter-spacing:.075em;text-transform:uppercase;margin-bottom:6px}
+#hubContent .lines h2,#hubContent .trophy-layout h2,#hubContent .profile-page h1,#hubContent .camp-view h1 {transform:skewX(-6deg);font-weight:850;letter-spacing:.02em}
+#hubContent .lines p {font-size:clamp(12px,.99vw,17px);line-height:1.6}
+#hubContent .lines h2 {font-size:clamp(22px,2.2vw,40px)}
+.map-page {padding-block:clamp(12px,2.5vh,28px)}
+.regions {gap:clamp(10px,1.2vw,25px);margin:auto;width:min(100%,1190px)}
+.regions button {
+  position:relative;isolation:isolate;overflow:hidden;flex:1;min-width:0;
+  height:clamp(55px,8vh,98px);min-height:0;clip-path:var(--cut);border-radius:0;
+  font-size:clamp(14px,1.26vw,22px);font-weight:750;letter-spacing:.07em;
+  color:#e3f0f3;text-shadow:0 2px 7px #00121f;padding:0;
+}
+.regions button::before,.regions button::after {content:'';position:absolute;inset:0;z-index:-1}
+.regions button::before {
+  background:var(--postcards) center var(--frame)/100% 400%;
+  filter:saturate(.72);opacity:.74;transition:filter .2s,transform .2s;
+}
+.regions button::after {background:linear-gradient(90deg,#021925ec,#03171f97 42%,#07182325);box-shadow:inset 0 0 0 1px #cbf2ff39}
+.regions button span {margin-right:auto;padding-left:10%}
+.regions button[aria-pressed=true] {color:var(--chapter);border-radius:0;background:none}
+.regions button[aria-pressed=true]::after {box-shadow:inset 0 -4px var(--chapter),inset 0 0 0 1px var(--chapter)}
+.regions button[aria-pressed=true]::before,.regions button:hover::before {filter:none;opacity:1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.regions button:hover::before {transform:scale(1.04)}}
+.regions button:focus-visible,.pad-focus .regions button:focus {outline-color:#fff;outline-offset:-5px}
+.select-list,.event-list {gap:4px;border-top:none}
+.select-list button,.event-list button {
+  border:0;border-bottom:1px solid #c5eef61c;
+  background:linear-gradient(90deg,#d1f2ff09,transparent 94%);
+  padding:9px 13px;min-height:clamp(43px,6.7vh,70px)
+}
+.select-list button[aria-pressed=true],.event-list button[aria-pressed=true] {
+  box-shadow:inset 4px 0 var(--region);
+  background:linear-gradient(103deg,color-mix(in srgb,var(--region) 13%,transparent),#ebfbff04);
+  clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);
+  border-bottom-color:transparent;padding-right:16px
+}
+.select-list button svg,.event-list button>svg {color:#8ca2ab;width:16px;height:16px}
+.select-list button[aria-pressed=true] svg {color:var(--region)}
+.stars i {color:#455965}
+.stars i.lit,.select-list .stars i.lit svg,#totalStars svg {color:#ffcb60}
+.stars i:not(.lit) svg {color:#455965}
+#totalStars {font-size:16px}
+.race-card,.lines,.bike-parts {scrollbar-width:thin;scrollbar-color:#a2c1ca57 transparent}
+.race-foot {flex:none}
+@media(min-width:681px),(min-width:540px) and (orientation:landscape) {
+  .race-card {overflow:visible}
+  .race-details {
+    min-height:0;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;
+    overscroll-behavior:contain;scrollbar-color:#a2c1ca57 transparent;
+  }
+}
+.atlas {padding-bottom:clamp(5px,3vh,42px)}
+.map-stats {padding-top:10px}
+.map-stats b {font-size:clamp(16px,1.45vw,28px)}
+.map-stats span {letter-spacing:.08em}
+.drag-hint {color:#c5d6dc}
+.inspect-bike {
+  position:absolute;right:0;top:4px;width:40px;height:40px;
+  border:1px solid #afd5e437;border-radius:7px;color:#c6dbe3;background:#091e29be
+}
+.inspect-bike:active,.inspect-bike:focus-visible {color:var(--acid);border-color:var(--acid)}
+@media(hover:hover){.inspect-bike:hover {color:var(--acid);border-color:var(--acid)}}
+@media(max-height:480px){.inspect-bike {width:33px;height:33px}}
+.camera-choice,.garage-tabs,.segmented {background:#06151ded;border-radius:7px;border:1px solid #9cbfc02e;gap:3px;padding:3px}
+.camera-choice button,.garage-tabs button,.segmented button {min-height:35px;height:auto;border-radius:4px;font-size:13px}
+.camera-choice>span {display:inline-flex;align-items:center;gap:6px;padding:0 6px}
+.camera-choice svg {width:17px;height:17px}
+.segmented button[aria-pressed=true],.camera-choice button[aria-pressed=true],.garage-tabs button[aria-pressed=true] {
+  color:var(--deep);background:var(--acid);box-shadow:inset 0 -2px #233a243d;font-weight:750
+}
+.segmented button[aria-pressed=true],.camera-choice button[aria-pressed=true] {background:var(--region)}
+:is(.camera-choice,.garage-tabs,.segmented) button[aria-pressed=true]:focus-visible,
+.pad-focus :is(.camera-choice,.garage-tabs,.segmented) button[aria-pressed=true]:focus {outline-color:#16343b;outline-offset:-4px}
+#hubContent .mission {margin:clamp(14px,2.3vh,36px) 0;padding:12px 0 12px 14px;border-left:2px solid #c6ddea40;gap:6px}
+.mission strong {font-size:16px}
+#hubContent .mission small {line-height:1.55}
+#hubContent .race-foot .to-garage {color:#e5eff3}
+#hubContent .race-foot .to-garage:hover {color:var(--region)}
+#hubContent .garage-page .select-list b {display:flex;align-items:center;gap:11px}
+.garage-page .select-list b::before {content:'';width:7px;height:14px;background:var(--frame);transform:skew(-15deg)}
+#hubContent .bike-show h1 {letter-spacing:.01em}
+.bike-parts {align-self:stretch;padding:0 6px 7px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.gear-list {min-height:0;min-width:0;overflow-y:auto;scrollbar-width:thin;touch-action:pan-y;overscroll-behavior:contain;padding:0 6px 6px;scrollbar-color:#a2c1ca57 transparent}
+.gear-list .outfits {margin-top:9px}
+.garage-tabs {
+  position:sticky;top:0;z-index:2;box-shadow:0 7px 10px #061a2277;background:#06161f;grid-column:1/-1
+}
+.garage-tabs button {gap:6px}
+.garage-tabs svg {width:17px;height:17px}
+.bike-parts .part {padding-block:13px}
+.part-heading b {font-weight:700}
+.part-heading span,.outfits>.part-heading span {font-size:12px;color:var(--acid)}
+.option-strip {gap:6px}
+.option-strip button {background:#1b333d;border-radius:5px;min-height:37px;justify-content:center;gap:5px;font-weight:600;letter-spacing:.02em}
+.option-strip button:hover {border-color:#92aeb6}
+.option-strip button[aria-pressed=true] {box-shadow:inset 3px 0 var(--acid);color:var(--acid);background:#233a36}
+#hubContent .part small {font-size:12px;color:#a8c0ca;line-height:1.5;margin-top:8px}
+.part-paint,.outfits {grid-column:1/-1}
+.option-strip .grip,.option-strip .decal {display:inline-block;flex:none;width:19px;height:12px;transform:skew(-25deg)}
+.option-strip .decal {background:linear-gradient(90deg,var(--stripe) 35%,transparent 35% 45%,var(--stripe) 45% 66%,transparent 66% 78%,var(--trim) 78%)}
+.option-strip .grip {background:var(--colour);border-radius:3px;border-inline:2px solid #9db9bf;box-shadow:inset 0 2px #fff2}
+.swatches {display:flex;justify-content:flex-start;gap:clamp(6px,.55vw,12px);padding:3px 3px 5px;flex-wrap:wrap}
+.swatches button {
+  display:grid;place-items:center;width:clamp(26px,2.34vw,42px);height:auto;aspect-ratio:1;
+  background:linear-gradient(135deg,#fff3 34%,transparent 35%),var(--paint);
+  border-radius:50%;box-shadow:0 0 0 1px #fff3,inset 0 2px #fff4,inset 0 -6px 9px #0003
+}
+.swatches button svg {width:14px;height:14px;stroke:#091822;filter:drop-shadow(0 1px 2px #fff9)}
+.swatches button[aria-pressed=true] {outline-offset:2px}
+.swatches button:focus-visible,.pad-focus .swatches button:focus {box-shadow:0 0 0 5px #081820,0 0 0 7px var(--acid)}
+.outfits {display:grid;gap:8px;margin-top:12px}
+.outfits>.part-heading {margin-bottom:6px}
+.outfits button {min-height:53px;padding:8px 13px;border-bottom:1px solid var(--border);justify-content:flex-start;background:#aacff409;gap:15px}
+.outfits button[aria-pressed=true] {box-shadow:inset 3px 0 var(--acid);background:#dfff6510}
+.outfits .suit {width:32px;height:30px;clip-path:polygon(0 17%,30% 0,40% 17%,60% 17%,70% 0,100% 17%,96% 52%,83% 48%,83% 100%,17% 100%,17% 48%,4% 52%);
+  background:linear-gradient(150deg,var(--cap) 28%,#eef6ef 29% 34%,var(--jersey) 35% 67%,var(--cap) 68%)}
+.outfits .unlock,.outfits button>svg {display:flex;align-items:center;gap:6px;margin-left:auto}
+.outfits .unlock {font-size:13px;color:var(--mist)}
+.outfits .unlock svg {width:15px}
+.garage-tools button {padding:0 13px;border:1px solid var(--border);background:#102a35;border-radius:5px}
+.handling-bars meter {border:0;height:7px;appearance:none;background:#37525c}
+.handling-bars meter::-webkit-meter-bar {border-radius:0;height:7px}
+.handling-bars meter::-webkit-meter-optimum-value {border-radius:0}
+#hubContent .handling-bars small {min-width:26px;font-size:11px}
+@media(max-width:1120px),(max-height:650px) {
+  #hubNav button {padding-inline:1px}
+  #hubContent .lines h2 {font-size:21px}
+  .select-list button,.event-list button {min-height:39px;font-size:14px}
+  .regions button {height:48px}
+  .camera-choice button,.garage-tabs button,.segmented button {font-size:12px;min-height:33px}
+  .garage-tools button {padding-inline:8px}
+  #hubContent .mission {margin-block:12px;padding-block:8px}
+  .garage-tabs button {gap:4px}
+  .swatches {gap:7px}
+}
+@media(max-width:920px),(max-height:520px){
+  .garage-tabs svg {display:none}
+  .garage-page .select-list b::before {display:none}
+  .select-list button,.event-list button {padding:8px 7px;font-size:13px}
+  .select-list button[aria-pressed=true],.event-list button[aria-pressed=true] {padding-right:9px}
+  .regions button {height:43px}
+  .map-stats b {font-size:15px}
+  .garage-tools button {padding-inline:5px}
+  .handling-bars {gap:4px 9px}
+  #hubContent .handling-bars small {font-size:10px;min-width:17px}
+  #hubContent .part small {font-size:11px}
+  .option-strip button {padding:6px 3px;font-size:12px}
+}
+@media(max-height:540px){
+  #hubContent .chapter-code {display:none}
+  #hubContent .lines h2 {font-size:16px}
+  .regions button {height:33px;font-size:13px}
+  .select-list button,.event-list button {min-height:34px;padding:5px}
+  #hubContent .mission {padding:6px 0 6px 8px;margin-block:6px}
+  .map-stats {padding-top:3px}
+  .map-stats b {font-size:13px}
+  .bike-parts .part {padding-block:9px}
+  .camera-choice>span span {display:none}
+  .segmented button,.garage-tabs button,.camera-choice button {min-height:31px;font-size:12px}
+  .swatches {gap:8px}
+  .swatches button {width:25px}
+}
+@media(min-width:540px) and (orientation:landscape) and (max-height:490px){
+  #hubContent[data-page=trial] .race-details h2 {display:none}
+  .race-details .segmented {margin:0}
+  #hubContent .condition {margin:6px 0 0}
+  .condition .choice-label {display:none}
+  .condition .choices {margin:0}
+  .condition .choices button {min-height:31px;padding:4px 2px}
+}
+@media(min-width:540px) and (max-width:680px) and (orientation:landscape){
+  #hubContent .lines h2 {font-size:14px}
+  .select-list button,.event-list button {font-size:12px;padding:5px 3px}
+  .select-list button[aria-pressed=true],.event-list button[aria-pressed=true] {padding-right:6px}
+  .map-stats b {font-size:12px}
+  .garage-tools button {padding-inline:2px}
+  .option-strip button {font-size:11px}
+  .option-strip .decal,.option-strip .grip {width:11px}
+  .garage-page .select-list button {gap:0}
+  .regions button span {padding-left:7%}
+  #hubContent .handling-bars small {min-width:18px;font-size:9px}
+  .handling-bars {gap:2px 6px}
+}
+@media(max-width:539px),(max-width:680px) and (orientation:portrait){
+  .regions {gap:5px}
+  .regions button {height:50px;align-items:flex-end;justify-content:center;font-size:clamp(11px,3.3vw,14px);letter-spacing:.03em;--cut:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+  .regions button::after {background:linear-gradient(transparent,#06171beb 98%)}
+  .regions button span {padding:0 0 7px;margin:0}
+  .regions button[aria-pressed=true]::after {box-shadow:inset 0 -3px var(--chapter)}
+  .chapter-code {display:none}
+  .garage-page .select-list {gap:3px}
+  .garage-page .select-list button {padding-inline:1px}
+  .select-list button,.event-list button {min-height:38px;padding-block:6px}
+  .select-list,.event-list {gap:2px 6px}
+  .garage-tabs {margin:0 0 4px;top:0}
+  .garage-tabs button {min-height:36px;gap:7px;font-size:13px}
+  .garage-tabs svg {display:block}
+  /* Keep the selected frame, the rotating model and the exit action on
+     screen while the rider scrolls through parts with the other hand. */
+  .garage-page {
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(190px,44%) minmax(176px,1fr);
+    height:100%;min-height:432px;gap:6px;padding-block:8px 10px;align-items:stretch;
+  }
+  .bike-show {height:auto;padding:3px 0}
+  .bike-show .viewer {min-height:0}
+  .garage-page .lines {align-self:center}
+  .bike-parts {padding:0;gap:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;margin:0}
+  .gear-list {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-content:start;
+    padding:0 2px 10px;scroll-padding-block:8px;
+  }
+  .bike-parts .part {padding-block:10px}
+  #hubContent .bike-parts .primary {min-height:44px;margin-top:7px;padding-block:8px}
+  .gear-list .outfits {gap:5px;margin-top:6px}
+  .outfits button {min-height:45px;padding-block:6px}
+  .option-strip {grid-template-columns:1fr 1fr;gap:5px}
+  .option-strip button {text-align:center;font-size:12px;letter-spacing:0;min-height:38px}
+  .part-decal .option-strip,.part-grips .option-strip {grid-template-columns:1fr}
+  .swatches {gap:clamp(7px,2.2vw,12px)}
+  .swatches button {width:clamp(30px,9.3vw,44px)}
+  #hubContent .mission {margin-block:8px;padding:5px 0 5px 10px}
+  .map-stats {padding-top:0}
+  #hubNav button {padding:0}
+  .camera-choice button,.segmented button {min-height:34px}
+  .map-page {padding-block:10px 8px}
+  .map-page:has(.condition) .atlas {height:clamp(105px,23dvh,240px)}
+  .race-foot {
+    position:sticky;bottom:env(safe-area-inset-bottom);z-index:1;
+    background:linear-gradient(0deg,#0a1b24 90%,transparent);padding-block:5px;
+  }
+  #hubContent:is([data-page=trial],[data-page=challenge],[data-page=career]) {scroll-padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+  #hubContent .condition {margin-top:12px}
+}
+@media(max-width:539px) and (max-height:685px){
+  .garage-page {gap:3px;padding-block:5px}
+  #hubContent .bike-show h1 {font-size:23px}
+  #hubContent .bike-show p {display:none}
+  .handling-bars {gap:1px 9px}
+  .handling-bars div {font-size:10px}
+  .garage-tools {margin-top:3px}
+  .gear-list {gap:0 9px}
+  .bike-parts .part {padding-block:7px}
+  .garage-tabs button {min-height:32px}
+  .map-page {padding-block:6px}
+  .regions button {height:38px}
+  .select-list button,.event-list button {min-height:33px;font-size:12px;padding-block:3px}
+  #hubContent .mission {margin-block:6px;padding-block:3px}
+  .camera-choice button,.segmented button {min-height:31px}
+  .map-stats b {font-size:13px}
+}
+
+#hub {padding-top:env(safe-area-inset-top)}
+.hub-head {padding-right:max(var(--margin),env(safe-area-inset-right))}
+.emblem {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;background:#132b36c9;
+  color:#a8bbc6;border:1px solid var(--border);border-radius:4px;
+}
+.earned .emblem {background:#263c30;border-color:#dcfc6380}
+.earned .emblem svg {color:var(--acid)}
+.trail-badge:not(.claimed) {color:#91aab4}
+.trail-badge.claimed .edge {fill:color-mix(in srgb,var(--enamel) 22%,#081822);stroke:#fbe2a3;stroke-width:2.8}
+.trail-badge.claimed g {stroke:#f7fff2}
+.trail-badge.claimed path:nth-child(2) {stroke:var(--enamel);stroke-width:1.5}
+@media (max-width:540px) {
+  .emblem {width:25px;height:25px}
+  .emblem svg {width:18px;height:18px}
+}

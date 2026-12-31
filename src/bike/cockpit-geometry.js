@@ -113,10 +113,14 @@ function screw(b,[x,y,z],r=3.6,s='steel') {
 function controls(b,side) {
   b.frame=grip(side)
   const band=(a,d,r,s)=>b.rod([a,0,0],[a+d,0,0],r,s,r,18)
+  // ID 3 tags just the grip and its lock rings, independently of the
+  // identical rubber and metal finishes used elsewhere on the bike.
+  b.flex=3
   band(-72,121,15.98,'seal')
   for(const x of [-69,-65,-61,-57,41,44,47]) band(x,1.8,16.6,'rubber')
   band(49,5,17.2,'clamp')
   band(-80,9,16.7,'clamp')
+  b.flex=0
   band(-74.8,1.5,16.9,'machined')
   band(-98,14,16.5,'paint')
   band(-115,9,14.5,'clamp')

@@ -63,8 +63,8 @@ export function buildBike(g, joints, equipment = null) {
         ], 4, start, arc);
         sideMark([.0325, .333], .005, a, .26, compound===3?disc:amber);
         sideMark([.0325, .333], .005, a + .29, .052, amber);
-        sideMark([.0205, .301], .007, a + .72, .21, brand);
-        sideMark([.0205, .301], .007, a + .97, .04, flash);
+        sideMark([.0205, .301], .007, a + .72, .21, fit.decal ? decal : brand);
+        sideMark([.0205, .301], .007, a + .97, .04, fit.decal ? decalAccent : flash);
       }
       const hubX = (front ? .032 : .027) * s;
       rod([hubX - .003, 0, 0], [hubX + .003, 0, 0], .033, clamp, 12);
@@ -91,24 +91,26 @@ export function buildBike(g, joints, equipment = null) {
   bind(bike);
   const seat = [0, .724, .271];
   const topRise = ({trail:0,enduro:-.024,dh:-.068,free:-.086,jump:-.12})[equipment?.id] ?? 0;
+  // Each livery has its own cuts as well as a two-colour palette.
+  // The fractions and slant are measured along the main down-tube span.
+  const bands = fit.decal && [
+    null,
+    [[1,.14,.2,.08,decalAccent],[1,.24,.29,.08,decal],[1,.33,.49,.08,decal],[1,.53,.86,.08,decal]],
+    [[1,.11,.38,-.08,decal],[1,.43,.5,-.08,decalAccent],[1,.65,.85,.06,decal]],
+    [[1,.14,.24,.1,decal],[1,.27,.35,.1,decal],[1,.38,.43,.1,decalAccent],[1,.62,.85,-.08,decal]],
+    [[1,.11,.16,0,decal],[1,.19,.24,0,decal],[1,.28,.7,0,decalAccent],[1,.74,.79,0,decal],[1,.82,.87,0,decal]]
+  ][fit.decal];
   // Moulded front triangle and rocker. Shapes deliberately taper at welds.
   sweep([
     [0, .796, -.432], [0, .741, -.407], [0, .394, .011], [0, .341, .122], BB
-  ], [[.047, .037], [.038, .05], [.032, .045], [.033, .039], [.036, .032]], frame, 12, true, .62);
+  ], [[.047, .037], [.038, .05], [.032, .045], [.033, .039], [.036, .032]], frame, 12, true, .62, {bands});
   sweep([seat, [0, .717 + topRise, .227], [0, .806 + topRise*.55, -.261], [0, .866, -.405]],
-    [[.027, .026], [.023, .023], [.022, .028], [.033, .038]], frame, 10, true, .65);
+    [[.027, .026], [.023, .023], [.022, .028], [.033, .038]], frame, 10, true, .65,
+    fit.decal ? {bands:[[1,.67,.73,-.04,decalAccent],[1,.76,.94,-.04,decal]]} : undefined);
   sweep([BB, [0, .427, .215], [0, .63, .236], seat],
     [[.033, .04], [.031, .032], [.026, .024], [.024, .022]], frame, 10, true, .63);
   rod([0, .758, -.451], [0, .928, -.369], [.047, .035], frame, 12);
   rod([0, .889, -.387], [0, .910, -.377], .037, flash, 12);
-  if (fit.decal) {
-    // Two raised inlay lines make the selected livery visible in the
-    // procedural showroom model without requiring a second UV texture.
-    for (const side of [-1, 1]) {
-      sweep([[side*.045,.714,-.337],[side*.037,.626,-.236],[side*.03,.532,-.107]], .0062, decal, 6, false);
-      sweep([[side*.048,.691,-.323],[side*.04,.61,-.224],[side*.032,.55,-.143]], .0038, decalAccent, 5, false);
-    }
-  }
   rod([-.064, BB.y, BB.z], [.064, BB.y, BB.z], .047, clamp, 14);
   if (equipment?.id === 'dh' || equipment?.id === 'enduro') {
     sweep([[0,.737,-.361],[0,.671,-.226],[0,.625,-.109]], [.025,.029,.016], frame, 10);
@@ -129,7 +131,7 @@ export function buildBike(g, joints, equipment = null) {
       rod([s * .026, y, z], [s * (z > .5 ? .088 : .061), y, z], .013, steel, 8);
     bind(bike);
     // Broken bands on the down tube.
-    for (const t of [0, .031, .062]) {
+    if (!fit.decal) for (const t of [0, .031, .062]) {
       rod([s * .039, .62 - t, -.293 + t * 1.2], [s * .039, .56 - t, -.249 + t * 1.2], .005, flash, 5);
     }
   }
@@ -193,7 +195,7 @@ export function buildBike(g, joints, equipment = null) {
     sweep([[s * .063, .331, -.618], [s * .063, .389, -.615], [s * .063, .612, -.525], [s * .063, .673, -.498]],
       [.023, .025, .026, .025], carbon, 12);
     rod([s * .063, .661, -.504], [s * .063, .683, -.493], .028, ring, 12);
-    rod([s * .063, .507, -.57], [s * .063, .578, -.539], .0265, flash, 12);
+    rod([s * .063, .507, -.57], [s * .063, .578, -.539], .0265, fit.decal ? decal : flash, 12);
     rod([s * .048, WHEEL_RADIUS, -HALF_BASE], [s * .082, WHEEL_RADIUS, -HALF_BASE], .014, steel, 10);
   }
   sweep([[-.064, .646, -.515], [-.052, .747, -.54], [0, .769, -.565], [.052, .747, -.54], [.064, .646, -.515]], .016, carbon, 8);
@@ -213,7 +215,7 @@ export function buildBike(g, joints, equipment = null) {
     [.101, .986, -.396], [.205, 1.007, -.38], [.39, 1.008, -.352]], [.011, .013, .017, .017, .013, .011], clamp, 10);
   for (const s of [-1, 1]) {
     rod([s * .278, 1.008, -.369], [s * .394, 1.008, -.351], .017, barGrip, 10);
-    rod([s * .265, 1.006, -.369], [s * .279, 1.006, -.368], .02, flash, 8);
+    rod([s * .265, 1.006, -.369], [s * .279, 1.006, -.368], .02, fit.grips ? barGrip : flash, 8);
     sweep([[s * .249, 1.002, -.378], [s * .232, .984, -.409], [s * .325, .965, -.417]], .005, steel, 5);
     cable([[s * .235, 1, -.397], [s * .141, .947, -.501], [s * -.024, .876, -.514],
       s > 0 ? [-.041, .81, -.358] : [-.052, .602, -.545], s > 0 ? [-.035, .804, -.315] : [-.05, .437, -.539]],

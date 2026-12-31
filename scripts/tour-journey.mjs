@@ -126,9 +126,13 @@ try {
     await click('.to-garage')
     const bike=bikes[i%bikes.length].id
     await button('frame-'+bike)
+    await click('button[data-part=tires][data-index="'+route.world+'"]')
+    await button('garage-appearance')
     await button('paint-3')
+    await button('garage-rider')
     await button('kit-2')
-    await p.selectOption('[data-part=tires]',String(route.world))
+    const setup=(await save()).setups[bike]
+    assert.deepEqual([setup.tires,setup.paint,setup.kit],[route.world,3,2])
     if(i===5){
       await start(button('test'))
       const test=await run()
@@ -183,7 +187,7 @@ try {
   await button('free')
   for(const [i,weather] of ['clear','mist','rain','dusk','night','snow'].entries()){
     await button('world-'+(i%4))
-    await p.selectOption('#weather',weather)
+    await click('.condition button[value="'+weather+'"]')
     await start(button('ride'))
     const row=await run('idle')
     assert.equal(row.weather,weather)
@@ -235,7 +239,8 @@ try {
   const count=await p.locator('#ranking li').count()
   check(count>=1&&count<=5,'ranked local records are visible')
   const archived=Object.keys(restored.boards).find(k=>k.startsWith('style-mirage-'))
-  await p.selectOption('#recordSelect',archived)
+  await click('.archive-select .choices-open')
+  await click('#recordList button[value="'+archived+'"]')
   await button('archive')
   await ready('replay')
   await p.evaluate(()=>ridge.replay.draw(5.1))

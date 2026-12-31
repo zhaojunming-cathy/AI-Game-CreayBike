@@ -9,14 +9,22 @@ const $=id=>document.getElementById(id)
 export function playback(actions,options) {
   const camera=followCamera()
   const bar=$('replayControls'),scrub=$('scrub')
+  const playText=$('playReplay').querySelector('span'),playIcon=$('playReplay').querySelector('use')
+  const cameraText=$('cameraReplay').querySelector('span')
   let tape=null,course,playing=false,at=0,speed=1,external=true
   const rates=[1,.5,.25,2]
   function update() {
     $('replayClock').textContent=clockText(at,1)+' / '+clockText(tape.duration,1)
-    $('playReplay').textContent=playing?'暂停':at>=tape.duration?'重播':'播放'
-    $('cameraReplay').textContent=external?'跟拍':'第一视角'
-    $('rateReplay').textContent=speed+'×'
+    const text=playing?'暂停':at>=tape.duration?'重播':'播放'
+    if(playText.textContent!==text){
+      playText.textContent=text
+      playIcon.setAttribute('href','#i-'+(playing?'pause':at>=tape.duration?'replay':'play'))
+    }
+    const mode=external?'跟拍':'第一视角'
+    if(cameraText.textContent!==mode)cameraText.textContent=mode
+    if($('rateReplay').textContent!==speed+'×')$('rateReplay').textContent=speed+'×'
     scrub.value=at
+    scrub.style.setProperty('--filled',(100*at/Math.max(.001,tape.duration))+'%')
   }
   function draw(dt=0) {
     if(!tape)return

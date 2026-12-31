@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-31",
+  "previousBuild": "a04846d7eb1cbcf8",
+  "webRevision": "0ec5e238e199a86d",
+  "offlineSHA256": "716a1ce3dbbc2f2122c45bfabf5fc97e4779848f4c80c1f088a542fdac7e5e34",
+  "tests": 70,
+  "engines": [
+    {
+      "name": "chrome",
+      "version": "159.0.8154.113",
+      "checks": 18,
+      "requests": 0,
+      "errors": 0
+    },
+    {
+      "name": "firefox",
+      "version": "162.0.1",
+      "checks": 18,
+      "requests": 0,
+      "errors": 0
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "checks": 18,
+      "requests": 0,
+      "errors": 0
+    }
+  ],
+  "viewportChecks": {
+    "count": 456,
+    "failures": 0,
+    "sizes": [
+      "320x568",
+      "360x740",
+      "375x667",
+      "390x844",
+      "412x915",
+      "432x936",
+      "540x960",
+      "568x320",
+      "640x360",
+      "667x375",
+      "684x456",
+      "700x420",
+      "740x412",
+      "760x362",
+      "844x390",
+      "915x412",
+      "768x1024",
+      "820x1180",
+      "1024x600",
+      "1024x768",
+      "1280x720",
+      "1440x900",
+      "1920x1080",
+      "2560x1080"
+    ]
+  },
+  "controls": [
+    "steering with one finger while compressing with another",
+    "pump actually supplies preload",
+    "slide-to-jump fires once with a charged takeoff",
+    "pitch and steering remain independent after jumping",
+    "horizontal jump-pad flick initiates one whip",
+    "release clears all contact buttons",
+    "touch pedal",
+    "touch braking without lifting the throttle finger",
+    "slide brake to rear brake",
+    "interrupted touch clears rear brake",
+    "trick pad -25,0 selects only move 1",
+    "trick pad 25,0 selects only move 2",
+    "trick pad 0,-25 selects only move 3",
+    "trick pad 0,25 selects only move 4",
+    "trick pad 0,0 selects only move 1",
+    "interrupted trick is not a tap",
+    "camera tap switches to chase without consuming time or moving the bike",
+    "rotation and pause freeze the official clock",
+    "two-finger pinch magnifies the 3D preview",
+    "lens control fits the complete bike after pinching",
+    "changing kit retains garage scroll on a portrait phone",
+    "model and return action stay visible while changing kit",
+    "performance, paint, decals, grips and rider apply to the same bike",
+    "resetting performance keeps paint, decals, grips and rider",
+    "resetting livery keeps the rider kit",
+    "duplicate keyboard assignment swaps keys",
+    "reserved keys rejected",
+    "remapped controls and pro assistance survive reload",
+    "follow camera selection restored on reload",
+    "V returns to first person",
+    "remapped action changes physics",
+    "keyboard pump and trick start a spin",
+    "focus loss pauses play and clears held controls",
+    "D-pad focuses the main action",
+    "gamepad X switches camera",
+    "standard gamepad analog axes, triggers and pump",
+    "A jumps during riding",
+    "gamepad LB initiates a whip",
+    "menu pause, B resume and Y restart",
+    "simulated impact requests standard haptic feedback",
+    "disconnect pauses immediately",
+    "WebGL context restoration preserves progress and resumes on demand",
+    "individual split training starts at the selected gate",
+    "return from practice to the complete heat",
+    "no uncaught exceptions or renderer errors"
+  ],
+  "interface": [
+    "entry failure offers a working retry",
+    "theme failure offers a working retry",
+    "engine failure offers a working retry",
+    "texture failure offers a working retry",
+    "first paint with a blocked entry module on nine aspect ratios",
+    "optional cover art does not block a ride",
+    "weather remains keyboard-navigable after a re-render",
+    "camera selection survives the transition from time trial to challenge and pause",
+    "record list supports arrow navigation, cancel and confirmation",
+    "transparent desktop corners and opaque Apple and maskable icons"
+  ],
+  "app": {
+    "cacheEntries": 38,
+    "icons": [
+      {
+        "file": "install/rider-192.png",
+        "width": 192,
+        "height": 192,
+        "hasAlpha": true,
+        "sha256": "31cf410f5268d748fe17aa854bba510129dd6a36c1211d85d4c4db059b2dbbda"
+      },
+      {
+        "file": "install/rider-512.png",
+        "width": 512,
+        "height": 512,
+        "hasAlpha": true,
+        "sha256": "c49069eb633eed16f794affc3c9ed55a1e4b3343ddfe1467726684d06a182808"
+      },
+      {
+        "file": "install/rider-maskable-512.png",
+        "width": 512,
+        "height": 512,
+        "hasAlpha": false,
+        "sha256": "bfb5b1b60abdf882ce24498c8626f9442e48e9936b783ee0f507f19ed7b7c701"
+      },
+      {
+        "file": "install/apple-touch-icon.png",
+        "width": 180,
+        "height": 180,
+        "hasAlpha": false,
+        "sha256": "85c932b7d8eaddbf406da494391c659d52d36bfdbf574e5f4233aea093878f22"
+      }
+    ],
+    "checks": [
+      "Chrome installability, trusted install event, app identity, scope and complete cache",
+      "Install dialog keeps keyboard input out of the race and restores focus. Garage saved.",
+      "Cold start after browser restart with no network, garage restored and real-time ride past 25 m",
+      "Offline low/high quality, style race, classic and legacy URLs preserve parameters and save data",
+      "Deleted cache entries are detected and recover on retry",
+      "A stale HTTP 200 blocks the new worker. The previous build still opens.",
+      "User-approved refresh preserves saves, another race and unrelated caches",
+      "Failed initial download leaves online play available. Retry enables offline entry.",
+      "Five compact touch layouts fit the installation steps without clipping or overlap",
+      "Dismissed offers are single-use and successful installation hides the camp button"
+    ],
+    "upgrade": [
+      {
+        "phone": false,
+        "sameSave": true,
+        "view": "chase",
+        "cache": "0ec5e238e199a86d",
+        "icons": [
+          "./install/rider-192.png",
+          "./install/rider-512.png",
+          "./install/rider-maskable-512.png"
+        ],
+        "errors": []
+      },
+      {
+        "phone": true,
+        "sameSave": true,
+        "view": "chase",
+        "cache": "0ec5e238e199a86d",
+        "icons": [
+          "./install/rider-192.png",
+          "./install/rider-512.png",
+          "./install/rider-maskable-512.png"
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "rides": {
+    "automated": 130,
+    "threeStarEvents": 96,
+    "checks": [
+      "locked stages cannot launch",
+      "replay and segment practice preserve career totals",
+      "personal ghost available on immediate restart",
+      "chapter 1 complete via ordinary next-stage selection",
+      "chapter 2 complete via ordinary next-stage selection",
+      "chapter 3 complete via ordinary next-stage selection",
+      "chapter 4 complete via ordinary next-stage selection",
+      "144 career stars, all 48 objectives",
+      "failed clean ride grants no record or stars",
+      "32 special challenges, including a retry",
+      "daily course and return selection",
+      "garage test ride uses the last selected course and climate",
+      "test ride returns to the selected setup",
+      "16 time trials with all five frames, tires and earned equipment",
+      "freestyle replay shows the recorded rotation",
+      "16 scored freestyle runs and return selection",
+      "all six free-ride climates are unranked and penalty-free",
+      "legacy start from time trials",
+      "four expedition legs including double mileage and supplies",
+      "final failed rescue retires the expedition",
+      "four chapter badges earned",
+      "complete archive survives reload",
+      "ranked local records are visible",
+      "personal-best playback reopens the original rider and event",
+      "rematch restores the same score group and loads the correct ghost",
+      "download, reject malformed file, idempotent re-import",
+      "bounded active graphics resources after repeated route changes",
+      "no storage support leaves progress in memory",
+      "no browser errors"
+    ]
+  },
+  "realtimeKeyEvents": [
+    {
+      "title": "初见云海",
+      "actions": 44,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 26.59,
+      "medal": "初见云海 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "00:26.38",
+      "flags": "2 / 2",
+      "penalties": "骑行 00:26.38　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "穿过潮门",
+      "actions": 96,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 32.59,
+      "medal": "穿过潮门 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "00:32.50",
+      "flags": "4 / 4",
+      "penalties": "骑行 00:32.50　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "风岬线",
+      "actions": 216,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 85.07,
+      "medal": "风岬线 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "01:24.61",
+      "flags": "10 / 10",
+      "penalties": "骑行 01:24.61　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "蜃楼飞台 · 花式赛",
+      "actions": 177,
+      "jumps": 9,
+      "spins": 5,
+      "whips": 4,
+      "wall": 74.04,
+      "medal": "蜃楼飞台 · 花式赛 · 完赛",
+      "stars": 2,
+      "timeOrPoints": "1360 分",
+      "flags": "9 / 9",
+      "penalties": "骑行 01:13.74　罚时 +0 秒　摔车 0 次",
+      "next": "更换路线"
+    }
+  ],
+  "album": 35,
+  "guide": {
+    "routes": 16,
+    "widths": [
+      320,
+      390,
+      568,
+      660,
+      800,
+      820,
+      1024,
+      1280,
+      1920
+    ],
+    "offlineLinks": [
+      {
+        "id": "mirage",
+        "mode": "style"
+      },
+      {
+        "id": "owls",
+        "mode": "free"
+      },
+      {
+        "id": "tide",
+        "mode": "trial"
+      }
+    ]
+  },
+  "coldStart": {
+    "browser": "159.0.8154.113",
+    "description": "Cold contexts, service workers blocked, extra delay on each JS/CSS response. Same local server, no bandwidth cap.",
+    "delayMs": 600,
+    "samples": [
+      {
+        "version": "old",
+        "w": 1440,
+        "h": 900,
+        "i": 0,
+        "paint": 660,
+        "ready": 3208
+      },
+      {
+        "version": "new",
+        "w": 1440,
+        "h": 900,
+        "i": 0,
+        "paint": 60,
+        "ready": 1764
+      },
+      {
+        "version": "new",
+        "w": 1440,
+        "h": 900,
+        "i": 1,
+        "paint": 52,
+        "ready": 1778
+      },
+      {
+        "version": "old",
+        "w": 1440,
+        "h": 900,
+        "i": 1,
+        "paint": 640,
+        "ready": 3026
+      },
+      {
+        "version": "old",
+        "w": 1440,
+        "h": 900,
+        "i": 2,
+        "paint": 636,
+        "ready": 3007
+      },
+      {
+        "version": "new",
+        "w": 1440,
+        "h": 900,
+        "i": 2,
+        "paint": 52,
+        "ready": 1808
+      },
+      {
+        "version": "new",
+        "w": 1440,
+        "h": 900,
+        "i": 3,
+        "paint": 32,
+        "ready": 1754
+      },
+      {
+        "version": "old",
+        "w": 1440,
+        "h": 900,
+        "i": 3,
+        "paint": 656,
+        "ready": 3011
+      },
+      {
+        "version": "old",
+        "w": 1440,
+        "h": 900,
+        "i": 4,
+        "paint": 652,
+        "ready": 3007
+      },
+      {
+        "version": "new",
+        "w": 1440,
+        "h": 900,
+        "i": 4,
+        "paint": 52,
+        "ready": 1759
+      },
+      {
+        "version": "old",
+        "w": 390,
+        "h": 844,
+        "i": 0,
+        "paint": 636,
+        "ready": 2841
+      },
+      {
+        "version": "new",
+        "w": 390,
+        "h": 844,
+        "i": 0,
+        "paint": 52,
+        "ready": 1577
+      },
+      {
+        "version": "new",
+        "w": 390,
+        "h": 844,
+        "i": 1,
+        "paint": 56,
+        "ready": 1594
+      },
+      {
+        "version": "old",
+        "w": 390,
+        "h": 844,
+        "i": 1,
+        "paint": 640,
+        "ready": 2827
+      },
+      {
+        "version": "old",
+        "w": 390,
+        "h": 844,
+        "i": 2,
+        "paint": 696,
+        "ready": 2891
+      },
+      {
+        "version": "new",
+        "w": 390,
+        "h": 844,
+        "i": 2,
+        "paint": 36,
+        "ready": 1592
+      },
+      {
+        "version": "new",
+        "w": 390,
+        "h": 844,
+        "i": 3,
+        "paint": 56,
+        "ready": 1594
+      },
+      {
+        "version": "old",
+        "w": 390,
+        "h": 844,
+        "i": 3,
+        "paint": 656,
+        "ready": 2842
+      },
+      {
+        "version": "old",
+        "w": 390,
+        "h": 844,
+        "i": 4,
+        "paint": 656,
+        "ready": 2827
+      },
+      {
+        "version": "new",
+        "w": 390,
+        "h": 844,
+        "i": 4,
+        "paint": 52,
+        "ready": 1592
+      }
+    ],
+    "medians": {
+      "390": {
+        "old": {
+          "paint": 656,
+          "ready": 2841
+        },
+        "new": {
+          "paint": 52,
+          "ready": 1592
+        }
+      },
+      "1440": {
+        "old": {
+          "paint": 652,
+          "ready": 3011
+        },
+        "new": {
+          "paint": 52,
+          "ready": 1764
+        }
+      }
+    }
+  },
+  "limits": "Browser tests and phone viewport emulation only. Ride inputs are automated. Timings describe the local comparison only."
+}

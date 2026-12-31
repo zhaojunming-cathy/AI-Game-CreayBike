@@ -7,6 +7,7 @@ import {record} from '../sim/score.js'
 import {createShowroom} from './showroom.js'
 import {trophyCase} from './badges.js'
 import {prefs} from '../sim/preferences.js'
+import {gameChoices} from './choices.js'
 
 const byId=id=>document.getElementById(id)
 const menu=[
@@ -36,7 +37,8 @@ export function createHub(profile,options,actions,stage) {
   let recordId='',recordTop=0
   const boardsById=new Map()
   const activeBike=()=>buildBike(profile.data.bike,profile.data.setups[profile.data.bike])
-  const model=()=>`<div class="viewer"><div class="model-zone" aria-label="拖动旋转模型"></div>
+  const model=()=>`<div class="viewer"><div class="model-zone" aria-label="拖动旋转，双击复位"></div>
+    ${page==='garage'?'<button class="inspect-bike" aria-label="放大细节">'+icon('zoom-in')+'</button>':''}
     <div class="drag-hint">${icon('rotate')}拖动旋转</div></div>`
   function toast(message) {
     clearTimeout(timer)
@@ -98,7 +100,8 @@ export function createHub(profile,options,actions,stage) {
   }
   function worldSwitch() {
     return `<div class="regions" aria-label="地区">${worlds.map((w,i)=>
-      tab('world-'+i,`<span>${w.name}</span>`,i===world)).join('')}</div>`
+      action('world-'+i,`<span>${w.name}</span>`,
+        `aria-pressed="${i===world}" style="--chapter:${w.accent};--frame:${i/3*100}%"`)).join('')}</div>`
   }
   function courseList() {
     const rows=routes.map((route,i)=>{
@@ -112,15 +115,15 @@ export function createHub(profile,options,actions,stage) {
     let extra=''
     if(page==='challenge') extra=tab('daily',icon('watch')+'今日路线',daily)
     if(page==='trial' && world===0)extra=action('classic',icon('flag')+'经典风岬线')
-    return `<aside class="lines"><h2>${worlds[world].name}</h2><p>${worlds[world].advice}</p>
+    return `<aside class="lines"><div class="chapter-code">${worlds[world].title}</div><h2>${worlds[world].name}</h2><p>${worlds[world].advice}</p>
       <div class="select-list">${rows}</div><div class="more-modes">${extra}</div></aside>`
   }
   function eventList() {
     if(daily)return `<h2>每日赛道</h2><p>按本地日期生成，同一天的起伏和旗门位置相同。</p>`
     if(page==='trial') {
       return `<h2>${routes[routeIndex].name}</h2><div class="segmented">${tab('time','计时赛',!free&&!style)}${tab('style','花式赛',style)}${tab('free','自由骑行',free)}</div>
-        ${free?`<label class="condition setting-select">天气<select id="weather">${Object.entries(weatherNames).map(([id,name])=>
-          `<option value="${id}" ${id===weather?'selected':''}>${name}</option>`).join('')}</select></label>`:''}
+        ${free?`<div class="condition choice-row"><span class="choice-label">天气</span><select id="weather" aria-label="天气">${Object.entries(weatherNames).map(([id,name])=>
+          `<option value="${id}" ${id===weather?'selected':''}>${name}</option>`).join('')}</select><div class="choices"></div></div>`:''}
         <p>${free?'碰撞与漏门免罚时，可在设置中隐藏领骑员。':style?'黄箭头处起跳。甩尾 100 分，转体 240 分，桌面 180 分，车把旋转 210 分。平稳落地加 40 分，相邻坡换招加 50 分。':routes[routeIndex].feature}</p>`
     }
     const list=(page==='career'?career:challenges).filter(e=>e.index===routeIndex)
@@ -140,11 +143,11 @@ export function createHub(profile,options,actions,stage) {
     const challenge=chosen.mode==='free'?'':chosen.mode==='style'?
       `<small>二星　${chosen.silver} 分　　三星　${chosen.gold} 分</small>`:`<small>二星　${chosen.limit} 秒内不摔车<br>三星　${chosen.gold} 秒内全门零罚时</small>`
     const camera=chosen.mode==='classic'?'':`<div class="camera-choice" role="group" aria-label="骑行视角">
-      <span>骑行视角</span>${tab('camera-first','第一人称',!options.chase)}${tab('camera-chase','跟车',options.chase)}</div>`
-    return {course,html:`<aside class="race-card">${eventList()}
+      <span>${icon('camera')}<span>视角</span></span>${tab('camera-first','第一人称',!options.chase)}${tab('camera-chase','跟车',options.chase)}</div>`
+    return {course,html:`<aside class="race-card"><div class="race-details">${eventList()}
       <div class="mission"><strong>${target.description}</strong>${challenge}
       ${course.precision?'<small>对准两面橙旗中央的绿色菱形。</small>':''}
-      ${board?`<small>个人最佳　${board[0].points?board[0].points+' 分':clockText(board[0].time)}</small>`:''}</div>
+      ${board?`<small>个人最佳　${board[0].points?board[0].points+' 分':clockText(board[0].time)}</small>`:''}</div></div>
       <div class="race-foot">${camera}${action('garage',icon('bike')+bike.name+' · '+bike.tires.name+icon('chevron'),'class="to-garage"')}
       ${ready?action('ride',icon('play')+'出发','class="primary"'):
         action('recommended',icon('lock')+'先完成「'+next.title+'」','class="locked"')}</div></aside>`}
@@ -163,11 +166,12 @@ export function createHub(profile,options,actions,stage) {
       <div class="atlas">${legend}${model()}${data}</div>${html}</div></div>`)
     const region=daily?pending.route.world:world
     content.style.setProperty('--region',worlds[region].accent)
+    if(byId('weather'))gameChoices(byId('weather'),{clear:'sun',mist:'mist',rain:'rain',dusk:'dusk',night:'night',snow:'snow'})
     preview.show(content.querySelector('.model-zone'),'map',course)
   }
   function garagePage() {
     const p=profile.data, bike=activeBike(),setup=p.setups[bike.id],count=starCount(p)
-    const frames=bikes.map(b=>tab('frame-'+b.id,`<b>${b.name}</b><span>${b.model}</span>`,b.id===bike.id)).join('')
+    const frames=bikes.map(b=>tab('frame-'+b.id,`<b style="--frame:${paints[p.setups[b.id].paint].color||b.color}">${b.name}</b><span>${b.model}</span>`,b.id===bike.id)).join('')
     const baseline=buildBike(bike.id,stock)
     const bars=handlingBars(bike).map(([name,n],i)=>{
       const base=handlingBars(baseline)[i][1],delta=n-base
@@ -176,40 +180,50 @@ export function createHub(profile,options,actions,stage) {
     }).join('')
     function choiceStrip(key,part) {
       const index=setup[key]
-      return `<div class="part"><div class="part-heading"><b>${part.name}</b><span>${part.options[index].name}</span></div>
-        <select class="part-select" data-part="${key}" aria-label="${part.name}">${part.options.map((o,i)=>
-          `<option value="${i}" ${i===index?'selected':''}>${o.name}</option>`).join('')}</select>
-        <div class="option-strip" role="radiogroup" aria-label="${part.name}">${part.options.map((o,i)=>{
+      return `<div class="part part-${key}"><div class="part-heading"><b>${part.name}</b><span>${part.options[index].name}</span></div>
+        <div class="option-strip" role="group" aria-label="${part.name}">${part.options.map((o,i)=>{
           const locked=(o.stars||0)>count
-          return action('part',`${locked?icon('lock'):''}<span>${o.name}</span>`,
+          const sample=key==='decal'?`<i class="decal" style="--stripe:${o.primary||bike.color};--trim:${o.accent||'#e9f5ff'}"></i>`:
+            key==='grips'?`<i class="grip" style="--colour:${o.color}"></i>`:''
+          return action('part',`${locked?icon('lock'):sample}<span>${o.name}</span>`,
             `data-part="${key}" data-index="${i}" aria-pressed="${index===i}" ${locked?'disabled':''}`)
         }).join('')}</div><small>${part.options[index].summary}</small></div>`
     }
     function swatches(key,title,list) {
       const current=list[setup[key]]
-      return `<div class="part"><b>${title}　${current.name}</b><div class="swatches">${list.map((o,i)=>{
+      return `<div class="part part-${key}"><div class="part-heading"><b>${title}</b><span>${current.name}</span></div><div class="swatches">${list.map((o,i)=>{
         const label=o.name+(o.stars>count?'　需要 '+o.stars+' 星':'')
-        const color=o.color||o.jersey||bikes.find(b=>b.id===bike.id).color
-        return action(key+'-'+i,o.stars>count?icon('lock'):'',
+        const color=o.color||baseline.color
+        const locked=o.stars>count
+        return action(key+'-'+i,locked?icon('lock'):setup[key]===i?icon('check'):'',
           `style="--paint:${color}" aria-label="${label}" aria-pressed="${setup[key]===i}" title="${label}"`)
       }).join('')}</div></div>`
     }
     const route=returnTo&&pending?pending.route:routes[routeIndex]
-    const tabs=['performance','appearance','rider'].map((id,i)=>tab('garage-'+id,['性能','外观','骑手'][i],garageTab===id)).join('')
+    const tabs=['performance','appearance','rider'].map((id,i)=>tab('garage-'+id,icon(['tune','paint','rider'][i])+['性能','外观','骑手'][i],garageTab===id)).join('')
+    const outfits=kits.map((k,i)=>{
+      const locked=k.stars>count
+      return action('kit-'+i,`<span class="suit" style="--jersey:${k.jersey};--cap:${k.helmet}"></span><span>${k.name}</span>
+        ${locked?`<span class="unlock">${icon('lock')}${k.stars} 星</span>`:setup.kit===i?icon('check'):''}`,
+        `aria-pressed="${setup.kit===i}"`)
+    }).join('')
+    const resetLabel={performance:'原厂配件',appearance:'原厂外观',rider:'初始套装'}[garageTab]
     const controls=garageTab==='performance'
-      ? Object.entries(parts).map(([key,part])=>choiceStrip(key,part)).join('')+swatches('paint','车漆',paints)+swatches('kit','骑行套装',kits)
+      ? Object.entries(parts).map(([key,part])=>choiceStrip(key,part)).join('')
       : garageTab==='appearance'
-        ? choiceStrip('decal',cosmetics.decal)+choiceStrip('grips',cosmetics.grips)+swatches('paint','车漆',paints)
-        : swatches('kit','骑行套装',kits)
-    show(`<div class="garage-page">
-      <aside class="lines"><h2>我的车库</h2><p>每辆车单独保存配置</p><div class="select-list">${frames}</div></aside>
-      <div class="bike-show"><h1>${bike.model}</h1><p>${bike.summary}</p>${model()}<div class="handling-bars">${bars}</div>
-        <div class="garage-tools">${action('stock',icon('reset')+'原厂配件')}${action('test',icon('play')+'试骑 · '+route.name)}</div>
+        ? swatches('paint','车漆',paints)+choiceStrip('decal',cosmetics.decal)+choiceStrip('grips',cosmetics.grips)
+        : `<div class="outfits"><div class="part-heading"><b>骑行套装</b><span>${kits[setup.kit].name}</span></div>${outfits}</div>`
+    show(`<div class="garage-page" data-category="${garageTab}">
+      <aside class="lines"><div class="chapter-code">Workshop</div><h2>我的车库</h2><p>每辆车单独保存配置</p><div class="select-list">${frames}</div></aside>
+      <div class="bike-show"><h1>${bike.model}</h1><p>${bike.summary}</p>${model()}${garageTab==='performance'?'<div class="handling-bars">'+bars+'</div>':''}
+        <div class="garage-tools">${action('stock',icon('reset')+resetLabel,'aria-label="'+resetLabel+'"')}${action('test',icon('play')+'试骑 · '+route.name)}</div>
       </div>
-      <aside class="bike-parts"><div class="garage-tabs" role="tablist">${tabs}</div>${controls}
+      <aside class="bike-parts"><div class="garage-tabs" role="group" aria-label="改装类别">${tabs}</div>
+      <div class="gear-list">${controls}</div>
       ${action('fitted',returnTo?'返回赛前准备':'完成改装','class="primary"')}</aside>
       </div>`)
-    preview.show(content.querySelector('.model-zone'),'bike',bike)
+    content.style.setProperty('--region','var(--acid)')
+    preview.show(content.querySelector('.model-zone'),garageTab==='rider'?'rider':'bike',bike)
   }
   function expeditionPage() {
     const p=profile.data,run=p.expedition
@@ -236,8 +250,9 @@ export function createHub(profile,options,actions,stage) {
   }
   function profilePage() {
     const p=profile.data,medals=achievements(p)
-    const accomplishments=medals.map(([name,hint,done])=>
-      `<li class="${done?'earned':''}">${icon(done?'cup':'lock')}<div><b>${name}</b><small>${hint}</small></div></li>`).join('')
+    const emblems=['wind','star','route','up','watch','mountain','bike','cup','flag','whip']
+    const accomplishments=medals.map(([name,hint,done],i)=>
+      `<li class="${done?'earned':''}"><span class="emblem" role="img" aria-label="${done?'已达成':'未达成'}">${icon(emblems[i])}</span><div><b>${name}</b><small>${hint}</small></div></li>`).join('')
     const optionsList=[]
     const available=[...career,...challenges,...styleEvents,...routes.map((r,i)=>singleEvent(i)),singleEvent(0,'classic')]
     const dailyKeys=new Set()
@@ -263,7 +278,9 @@ export function createHub(profile,options,actions,stage) {
       }
     }
     optionsList.sort((a,b)=>b.date-a.date)
-    const boards=optionsList.length?`<label class="setting-select archive-select">选择成绩<select id="recordSelect" aria-label="选择成绩">${optionsList.map(o=>`<option value="${o.id}" ${o.id===recordId?'selected':''}>${o.title}</option>`).join('')}</select></label><ol id="ranking"></ol>
+    const boards=optionsList.length?`<div class="choice-row archive-select"><span class="choice-label">选择成绩</span><select id="recordSelect" aria-label="选择成绩">${optionsList.map(o=>`<option value="${o.id}" ${o.id===recordId?'selected':''}>${o.title}</option>`).join('')}</select>
+      <button class="choices-open" aria-expanded="false" aria-controls="recordList" hidden><span></span>${icon('chevron')}</button>
+      <div id="recordList" class="choices" hidden></div></div><ol id="ranking"></ol>
       <div class="archive-buttons">${action('archive',icon('replay')+'最佳回放')}${action('rematch',icon('play')+'同组再战')}</div>`:'<p>完成一场比赛后，可在这里对比本机前五名的成绩。</p>'
     const legacy=record()
     show(`<div class="profile-page"><header><h1>骑手档案</h1><div>${action('export','导出存档')}${action('import','合并存档')}</div></header>
@@ -276,6 +293,7 @@ export function createHub(profile,options,actions,stage) {
       <p>${profile.saved?'进度保存在此浏览器。合并存档会保留更高星数和更快成绩，采用导入的车辆配置。':'浏览器存储不可用，请导出档案以保留本次进度。'} 幽灵仅保留在原设备。</p>
       </section></div></div>`)
     if(optionsList.length){
+      gameChoices(byId('recordSelect'))
       drawBoard()
       content.scrollTop=recordTop
       recordTop=0
@@ -293,6 +311,7 @@ export function createHub(profile,options,actions,stage) {
   }
   function draw() {
     if(!page)return
+    content.style.removeProperty('--region')
     for(const button of navbar.querySelectorAll('button'))button.setAttribute('aria-pressed',button.dataset.do===page)
     byId('totalStars').innerHTML=icon('star')+starCount(profile.data)+' / 144'
     if(page==='profile')profilePage()
@@ -327,8 +346,8 @@ export function createHub(profile,options,actions,stage) {
       case 'classic':return launch(singleEvent(0,'classic'))
       case 'frame':profile.equip(value);break
       case 'stock':{
-        const {paint,kit}=p.setups[p.bike]
-        profile.equip(p.bike,{...stock,paint,kit})
+        const keys=garageTab==='performance'?Object.keys(parts):garageTab==='appearance'?['paint',...Object.keys(cosmetics)]:['kit']
+        profile.equip(p.bike,Object.fromEntries(keys.map(key=>[key,stock[key]])))
         break
       }
       case 'test':{
@@ -368,16 +387,16 @@ export function createHub(profile,options,actions,stage) {
       case 'import':return byId('loadProfile').click()
       default:return
     }
-    redrawSelection()
+    redrawSelection(command==='garage')
   }
-  function redrawSelection(){
+  function redrawSelection(newTab=false){
     const top=content.scrollTop
-    const panes=['.lines','.race-card','.bike-parts'].map(sel=>[sel,content.querySelector(sel)?.scrollTop])
+    const panes=['.lines','.race-details','.gear-list'].map(sel=>[sel,content.querySelector(sel)?.scrollTop])
     draw()
     content.scrollTop=top
     for(const [sel,y] of panes){
       const pane=content.querySelector(sel)
-      if(pane && y)pane.scrollTop=y
+      if(pane && y&&!(newTab&&sel==='.gear-list'))pane.scrollTop=y
     }
     if(top)preview.draw()
   }
@@ -388,7 +407,8 @@ export function createHub(profile,options,actions,stage) {
     const name=button.dataset.do
     choose(name,button)
     if(keyboard && page) {
-      const control=hub.querySelector('[data-do="'+name+'"]')
+      const control=name==='part'?content.querySelector('button[data-part="'+button.dataset.part+'"][data-index="'+button.dataset.index+'"]'):
+        content.querySelector('[data-do="'+name+'"]')||navbar.querySelector('[data-do="'+name+'"]')
       if (control) control.focus({preventScroll:true})
       else byId('leaveHub').focus()
     }
@@ -401,12 +421,10 @@ export function createHub(profile,options,actions,stage) {
   content.addEventListener('change',e=>{
     const el=e.target
     if(el.id==='recordSelect')return drawBoard()
-    if(el.id==='weather')weather=el.value
-    if(el.dataset.part)profile.equip(profile.data.bike,{[el.dataset.part]:Number(el.value)})
-    redrawSelection()
-    if(el.id==='weather')byId('weather').focus({preventScroll:true})
-    if(el.dataset.part) {
-      content.querySelector('[data-part="'+el.dataset.part+'"]').focus({preventScroll:true})
+    if(el.id==='weather'){
+      weather=el.value
+      redrawSelection()
+      content.querySelector('.condition [aria-checked=true]')?.focus({preventScroll:true})
     }
   })
   byId('loadProfile').onchange=async e=>{

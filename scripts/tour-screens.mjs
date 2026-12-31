@@ -17,6 +17,7 @@ const overlapPairs=[
   ['#checked','#timer'],['#timer','#meters'],['#rideContext','#stick'],['#rideContext','.buttons'],
   ['#instruction','.buttons'],['#instruction','#stick'],['#instruction','#course'],
   ['#paceNote','#instruction'],['#stick','.buttons'],['#course','#rideContext'],
+  ['.garage-tabs','.garage-tools'],['.garage-tabs','.gear-list'],['.gear-list','[data-do=fitted]'],
   ['.replay-header','.replay-bar'],['#watch','#toStart'],['#restart','#advance'],
   ['[data-action=pump]','[data-action=jump]'],['[data-action=brake]','[data-action=pedal]']
 ]
@@ -55,7 +56,7 @@ async function inspect(size){
         const dy=Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)
         if(dx>3&&dy>3)problems.push('overlap '+a+' '+b+' '+Math.round(dx)+'x'+Math.round(dy))
       }
-      for(const e of document.querySelectorAll('#hubContent,.race-card,.event-list,.mission,.segmented,.panel,.replay-bar,#rideGoal,#rideSecondary,#campNav,#hubNav,button')){
+      for(const e of document.querySelectorAll('#hubContent,.race-card,.event-list,.mission,.segmented,.panel,.replay-bar,.gear-list,.outfits,.part,#rideGoal,#rideSecondary,#campNav,#hubNav,button')){
         if(e.clientWidth>0&&e.scrollWidth>e.clientWidth+3 && e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))
           problems.push('wide '+(e.id||e.dataset.do||e.className)+' by '+(e.scrollWidth-e.clientWidth))
       }
@@ -63,7 +64,7 @@ async function inspect(size){
     },{required,pairs:overlapPairs})
     if(issues.length)report.failures.push({size,label,issues})
     if(draw||issues.length){
-      await p.screenshot({path:out+'/'+size+'-'+label+'.jpg',quality:88,scale:'css'})
+      await p.screenshot({path:out+'/'+size+'-'+label+'.jpg',quality:88,scale:'css',animations:'disabled'})
       report.images++
     }
     screens.push(label)
@@ -82,9 +83,17 @@ async function inspect(size){
     await inspectScreen('camp',['#go','#actions','#campNav'])
     await button('career')
     const menu=['#hubNav','#leaveHub']
-    await inspectScreen('career',menu)
+    const launch=[...menu,'.race-foot .primary','.camera-choice']
+    const garage=[...menu,'.garage-tabs','.bike-show .model-zone','.gear-list','[data-do=fitted]']
+    await inspectScreen('career',launch)
     await hub('garage')
-    await inspectScreen('garage',menu)
+    await inspectScreen('garage',garage)
+    await button('garage-appearance')
+    await click('[data-part=decal][data-index="2"]')
+    await inspectScreen('livery',garage)
+    await button('garage-rider')
+    await button('kit-1')
+    await inspectScreen('outfit',garage)
     await hub('challenge')
     await button('world-3')
     await button('route-14')
@@ -92,9 +101,9 @@ async function inspect(size){
     await inspectScreen('night',menu)
     await hub('trial')
     await button('style')
-    await inspectScreen('freestyle',menu)
+    await inspectScreen('freestyle',launch)
     await button('free')
-    await inspectScreen('weather',menu)
+    await inspectScreen('weather',launch)
     await hub('expedition')
     await inspectScreen('expedition',menu)
     await hub('profile')

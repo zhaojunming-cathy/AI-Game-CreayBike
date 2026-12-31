@@ -13,11 +13,12 @@ await mkdir(tour,{recursive:true})
 const tmp=await mkdtemp(join(root,'.tour-'))
 const media=process.argv.includes('--media')
 const approved=new Map([
-  ['src',/^[\w/-]+\.(?:js|css|bin)$/],
+  ['src',/^(?:[\w/-]+\.(?:js|css|bin)|pwa\/helmet(?:-mask)?\.webp)$/],
   ['public',/^(?:[\w/-]+\.(?:hdr|webp|svg)|manifest\.webmanifest|install\/(?:coast|coast-touch|mirage|mirage-wide)\.jpg)$/],
   ['scripts',/^[\w/-]+\.(?:js|mjs|md|css|html|py|cpp|sh)$/],
   ['tests',/^[\w./-]+\.mjs$/],
-  ['docs',/^(?:(?:CLASSIC|ARCHITECTURE|CREDITS|GAME-DESIGN|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
+  ['docs',/^(?:(?:CLASSIC|ARCHITECTURE|CREDITS|GAME-DESIGN|INTERFACE-VALIDATION|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
+  ['qa/interface',/^report\.json$/],
   ['qa/art',/^[\w-]+\.(?:mjs|js|html|md)$/],
   ['qa/tour',/^(?:report|cadence|journey|controls|seeds|clearance|engines|guide|handling|keyboard|screens|media|inputs|context)\.json$/]
 ])
@@ -65,7 +66,7 @@ async function archive(base,name,members) {
 
 try{
   for(const [dir,allow] of approved) {
-    if(!existsSync(dir)&&dir==='qa/tour')continue
+    if(!existsSync(dir)&&['qa/tour','qa/interface'].includes(dir))continue
     const candidates=await list(dir,!['docs','qa/art','qa/tour'].includes(dir))
     for(const file of candidates) {
       if(allow.test(file))entries.push(dir+'/'+file)
@@ -96,14 +97,15 @@ ${hasGuide?'\n打开[骑行手册](Cloudbreak-Guide.html)可看 16 条路线的�
 按 Enter 从海岸出发。W 踩踏，A、D 转向，S 刹车。第一跳松开转向，落地后稍向左靠，瞄准两面橙旗之间的空隙。第一场骑到终点即可解锁下一关。
 
 - 在「选道骑行」中直接选择四个地区的任意路线。「花式赛」推荐赤岩峡谷的蜃楼飞台。「自由骑行」可以指定天气。
-- 按住左 Shift 压车，在黄箭头处按空格起跳。离地后按 Z 甩尾，或按住左 Shift 再按 Z 转体。收招后平稳落地得分。
+- 按住左 Shift 压车，在黄箭头处按空格起跳。离地后按 Z 甩尾，左 Shift + Z 转体，Q + Z 做桌面，X + Z 做车把旋转。收招后平稳落地得分。
+- 车库中可拖动车身旋转，双指缩放或点放大镜查看细节。「性能」「外观」「骑手」可分别复原，改装后可直接试骑。
 - V 切换跟车和第一人称，P 暂停，R 重试，M 静音，H 隐藏信息。营地设置可以调低镜头晃动、改键或切换辅助。
 - 谨慎进入「山野远征」，三次摔车用尽救援就会结束本次远征。每次到营地可以选择补给和下一程的难度。
 - 档案保存在本机当前浏览器。切换浏览器、路径、端口或清理数据前，请在「档案」中导出存档。导入会合并进度，回放和设置仅留在原浏览器。
 
 ## 版本说明
 
-这是单人离线版，提供本机成绩与个人最佳幽灵。手机和实体手柄的表现仍需实机验证。完整源码包里的 README.md、docs/TOUR-ENGINEERING.md 与 docs/TOUR-VALIDATION.md 说明了安装、关卡扩展和本版测试范围。
+这是单人离线版，提供本机成绩与个人最佳幽灵。手机和实体手柄的表现仍需实机验证。完整源码包里的 README.md、docs/TOUR-ENGINEERING.md 与 docs/INTERFACE-VALIDATION.md 说明了安装、关卡扩展和本版测试范围。
 `
   await writeFile(join(tmp,'README.md'),notes)
   const play=['Cloudbreak.html','README.md','THIRD_PARTY_LICENSES.txt']

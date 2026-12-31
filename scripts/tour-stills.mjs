@@ -50,9 +50,9 @@ try {
     await save('03-atlas')
     await click('#hubNav [data-do=garage]')
     await button('frame-dh')
-    await page.selectOption('[data-part=tires]','3')
-    await page.selectOption('[data-part=brakes]','1')
-    await page.selectOption('[data-part=suspension]','1')
+    await click('button[data-part=tires][data-index="3"]')
+    await click('button[data-part=brakes][data-index="1"]')
+    await click('button[data-part=suspension][data-index="1"]')
     await drag(19,12)
     await save('04-garage')
     await button('frame-trail')
@@ -143,6 +143,6 @@ try {
 }
 async function cameraSetup(){
   await click('#settings')
-  await page.selectOption('#viewMode','first')
+  await click('#viewMode + .choices button[value=first]')
   await key('Escape')
 }

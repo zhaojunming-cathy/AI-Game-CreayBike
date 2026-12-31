@@ -227,7 +227,7 @@ body[data-screen=load] #loading {z-index:20}
   #hubContent .bike-show p {font-size:12px;line-height:1.35;margin-top:4px}
   .handling-bars {gap:3px 22px}
   .bike-parts {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 15px;margin-top:6px}
-  .bike-parts .part:nth-child(n+5),.bike-parts .primary {grid-column:1/-1}
+  .bike-parts .primary {grid-column:1/-1}
   .part {font-size:13px}
   .part small {font-size:11px!important}
   .swatches {gap:15px}
@@ -311,13 +311,16 @@ body[data-screen=load] #loading {z-index:20}
   .mission {gap:2px;padding-block:5px}
   .mission strong {font-size:12px}
   .mission small {font-size:11px!important}
-  .race-foot {position:sticky;bottom:0;display:flex;align-items:center;gap:4px;background:#102027;padding-block:3px}
-  .race-foot {flex-wrap:wrap}
+}
+@media (min-width:540px) and (orientation:landscape) and (max-height:540px) {
+  .race-foot {display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-block:3px}
   .race-foot .camera-choice {order:-1;flex:0 0 100%;margin:3px 0}
   .race-foot .primary,.race-foot .locked {width:43%!important;min-height:35px!important;font-size:12px!important;margin:0!important;padding:5px 2px;gap:2px}
   .race-foot .to-garage {flex:1;min-width:0;border:0;gap:4px;font-size:11px;padding:1px}
   .to-garage svg {width:15px}
   .to-garage svg:last-child {display:none}
+}
+@media (min-width:540px) and (max-height:405px) {
   #finishPanel {padding-block:10px}
   #finishPanel .stats {margin:7px 0}
   #finishPanel .extras {margin-top:4px}

@@ -1,0 +1,114 @@
+/* A named group of choices is faster to scan than an OS picker at race time. */
+.choice-row {position:relative;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.choice-label {white-space:nowrap}
+.enhanced select {position:absolute;width:1px;height:1px!important;opacity:0;pointer-events:none;overflow:hidden;padding:0}
+.choices {display:flex;gap:3px;background:#06151ee0;border:1px solid #9cbfc02e;padding:3px;border-radius:7px}
+.choices button,.choices-open {
+  color:var(--mist);min-height:34px;font-size:13px;padding:5px 9px;min-width:0;justify-content:center;border-radius:4px;
+  white-space:nowrap;touch-action:manipulation
+}
+.choices button {flex:1}
+.choices-open {display:flex;justify-content:space-between;gap:6px;text-align:left}
+.choices-open span {overflow:hidden;text-overflow:ellipsis}
+.choices button:not(:disabled):hover,.choices-open:hover {color:#fff;background-color:#243e48}
+.choices button[aria-checked=true],.choices button[aria-checked=true]:hover {
+  background:var(--acid);color:#102321;font-weight:750;box-shadow:inset 0 -2px #233a243d
+}
+.choices button[aria-checked=true]:focus-visible,.pad-focus .choices button[aria-checked=true]:focus{outline-color:#203c3c;outline-offset:-4px}
+.condition.choice-row {display:block;margin-top:14px}
+.condition .choices {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px;background:none;padding:0;border:none}
+.condition .choices button {background:#d2f2fe0f;gap:5px;font-size:12px;padding:6px 3px}
+.condition .choices button[aria-checked=true] {color:var(--region);background:#ccf5ff12;box-shadow:inset 0 0 0 1.5px var(--region)}
+.condition .choices svg {width:16px;height:16px}
+.condition .choices button:focus-visible {outline-color:#fff}
+.archive-select {align-items:stretch;flex-direction:column;margin:18px 0 5px;gap:5px}
+.archive-select .choices-open {font-size:14px;min-height:44px;background:#1d3640;border:1px solid #bddae432;padding:6px 12px;color:#fff}
+.choices-open svg {transform:rotate(90deg);width:15px;color:var(--acid)}
+.choices-open[aria-expanded=true] svg {transform:rotate(-90deg)}
+#recordList {max-height:min(260px,38vh);overflow-y:auto;flex-direction:column;scrollbar-width:thin;touch-action:pan-y}
+#recordList button {min-height:39px;height:auto;justify-content:flex-start;white-space:normal;text-align:left;flex:none}
+#helpPanel {
+  --pad:clamp(16px,2.4vw,34px);
+  background:#0b202aed;
+  width:min(840px,96vw);padding:0 var(--pad) 22px;border-radius:14px;
+  font-size:14px;scroll-padding:74px 0 10px;overflow-x:hidden;
+}
+#helpPanel .settings-head {position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;
+  background:#0d222cf5;min-height:67px;border-bottom:1px solid var(--border);
+  padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad))}
+.settings-head>svg {color:var(--acid);width:26px;height:26px}
+#helpPanel .settings-head h1 {margin:0;font-size:24px;letter-spacing:.025em;transform:skew(-6deg)}
+#helpPanel #closeHelp {position:static;margin-left:auto;width:37px;height:37px}
+#helpPanel #installSettings {margin:13px 0 0;padding:0 12px;border-radius:6px;background:#29485270;border:1px solid #a7d2e02b}
+#installSettings svg:first-child {color:var(--acid)}
+.settings-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px)}
+.options {min-width:0}
+.options h2 {font-size:15px;display:flex;gap:8px;align-items:center;color:var(--acid);letter-spacing:.05em;margin:20px 0 12px}
+.options h2 svg {width:22px;height:22px}
+.options .choice-row {min-height:43px;font-size:14px}
+.options .choices {width:55%;min-width:151px}
+.options small {display:block;font-size:12px;line-height:1.55;margin:6px 0 10px;color:#b6cbd3}
+.options #qualityLabel {border-top:1px solid var(--border);padding-top:8px}
+.options #qualityLabel .choices {width:78%}
+#helpPanel .options label {min-height:45px;letter-spacing:.01em;cursor:pointer;gap:10px;touch-action:manipulation}
+#helpPanel .options label:hover {color:#e6ffc1}
+.options input[role=switch] {
+  appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;padding:3px;margin:0;
+  border-radius:14px;border:1px solid #b9d8e255;background:#2a434d;cursor:pointer;transition:background .16s;
+}
+.options input[role=switch]::after {content:'';display:block;width:16px;height:16px;border-radius:50%;background:#deedf1;transition:transform .16s var(--ease)}
+.options input[role=switch]:checked {background:var(--acid);border-color:var(--acid)}
+.options input[role=switch]:checked::after {background:var(--deep);transform:translateX(18px)}
+#helpPanel #gain {min-width:45px;text-align:right;color:var(--acid)}
+#helpPanel #sensitivity,#replayControls #scrub {
+  appearance:none;-webkit-appearance:none;flex:1;min-width:0;margin:0;height:30px;border:none;touch-action:none;
+  background:linear-gradient(90deg,var(--acid) var(--filled),#617781 var(--filled)) center / 100% 4px no-repeat;
+}
+#helpPanel #sensitivity {margin-left:4%}
+input[type=range]::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:14px;height:18px;border:2px solid #dfff74;border-radius:3px;background:#e3ff87;box-shadow:0 1px 3px #04120b8e}
+input[type=range]::-moz-range-thumb {width:14px;height:18px;border:0;border-radius:3px;background:var(--acid)}
+.handbook {margin-top:14px;border-block:1px solid var(--border);padding:4px 0}
+#helpPanel #controlsHelp {padding:0;border:none}
+.handbook details {padding:0;border-bottom:1px solid var(--border)}
+.handbook>details:last-child {border-bottom:none}
+#helpPanel .handbook summary {
+  list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;
+  font-size:14px;min-height:44px;line-height:1.4;color:#f6fbf9;font-weight:630;
+  touch-action:manipulation;
+}
+.handbook summary svg {width:19px;height:19px;color:var(--mist)}
+.handbook summary::-webkit-details-marker {display:none}
+.handbook summary::after {
+  content:'';width:7px;height:7px;border:solid var(--mist);border-width:0 2px 2px 0;margin:0 7px 3px auto;
+  transform:rotate(45deg);transition:transform .16s
+}
+#helpPanel .handbook details[open] summary,.handbook details[open] summary svg,#helpPanel .handbook summary:hover {color:var(--acid)}
+.handbook details[open] summary::after {transform:rotate(-135deg);margin-bottom:-4px}
+#helpPanel .handbook dl {grid-template-columns:90px 1fr;border:0;padding:0 0 14px;margin:5px 0;font-size:13px}
+#helpPanel .handbook p {margin:8px 0}
+#helpPanel .key-table button {background:#203945;min-height:38px}
+#helpPanel .key-table button:focus {color:var(--acid);outline:1px solid var(--acid)}
+#helpPanel #ok {margin:16px 0 0;display:flex;width:165px;margin-left:auto;min-height:44px}
+@media(max-width:745px){
+  .settings-grid {grid-template-columns:minmax(0,1fr);gap:0}
+  #helpPanel {width:min(480px,96vw);--pad:16px}
+  #helpPanel .settings-head {min-height:58px;font-size:20px}
+  #helpPanel .settings-head h1 {font-size:21px}
+  #helpPanel #ok {width:100%}
+  .choices button {padding-inline:5px}
+  .options h2 {margin:15px 0 8px}
+  #helpPanel .handbook dl {grid-template-columns:74px 1fr}
+}
+@media(max-width:359px),(max-height:480px){
+  #helpPanel {--pad:12px;font-size:13px}
+  #helpPanel .settings-head {min-height:47px}
+  #helpPanel .settings-head h1 {font-size:19px}
+  #helpPanel .options label,.options .choice-row,.choices button {font-size:12px}
+  .choices button {padding:6px 4px}
+  .options .choices {min-width:142px}
+  .options #qualityLabel .choices {min-width:202px}
+  #helpPanel .options label {min-height:41px}
+  .options .choice-row {gap:6px}
+  .condition .choices button {gap:3px}
+  .condition .choices svg {width:13px}
+}

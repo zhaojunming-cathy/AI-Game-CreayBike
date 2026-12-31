@@ -13,7 +13,7 @@ function navigate(screen,dx,dy,tab=0) {
   const scope={menu:'#hub',help:'#helpPanel',install:'#installPanel',splits:'#splitPanel',paused:'#pausePanel',finish:'#finishPanel',replay:'#replayControls',ready:'#app'}[screen]
   if(!scope)return
   const visible=[...document.querySelector(scope).querySelectorAll('button,select,input,summary')]
-    .filter(b=>!b.disabled&&b.getClientRects().length&&!b.closest('[inert]'))
+    .filter(b=>!b.disabled&&b.getClientRects().length&&!b.closest('[inert],[aria-hidden=true]'))
   if(!visible.length)return
   const origin=document.activeElement,index=visible.indexOf(origin)
   let chosen

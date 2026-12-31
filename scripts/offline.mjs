@@ -18,10 +18,17 @@ for(const m of style.matchAll(/url\(([^)]*\.woff2)\)/g)){
 const bank={}
 for(const f of await readdir('dist/assets',{recursive:true})){
  if(!/\.(hdr|webp)$/.test(f))continue
+ if(f.startsWith('ui/')){
+   const data=await dataURL(join('dist/assets',f))
+   html=html.replaceAll('./assets/'+f,data)
+   style=style.replaceAll('../assets/'+f,data).replaceAll('./'+f,data)
+   continue
+ }
  bank[f.replaceAll('\\','/')]=await dataURL(join('dist/assets',f))
 }
 const rights=await Promise.all(['three','@fontsource/barlow','@fontsource/barlow-condensed'].map(n=>readFile('node_modules/'+n+'/LICENSE','utf8')))
 const license=rights.join('\n\n').replaceAll('--','—')
+if(/assets\/ui\/[\w-]+\.webp/.test(style+html))throw new Error('Missing embedded interface art')
 html=html.replace(/<link rel="modulepreload"[^>]*>/g,'')
  .replace(/<link rel="stylesheet"[^>]*>/,()=>'<style>'+style+'</style>')
  .replace('./mark.svg',await dataURL('public/mark.svg'))

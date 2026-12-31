@@ -5,11 +5,11 @@ export function installGuide({userAgent:ua='',platform='',maxTouchPoints=0}={}){
   if(/MicroMessenger|FBAN|FBAV|Instagram|BytedanceWebview|; wv\)/i.test(ua)){
     return {title:'在浏览器中安装',steps:[
       '打开右上角菜单，选择「在浏览器中打开」。',
-      ios?'在 Safari 点「分享」，再选「添加到主屏幕」。':'在 Chrome 打开游戏，再点「安装游戏」。'
+      ios?'在 Safari 点「共享」或「分享」，再选「添加到主屏幕」。':'在 Chrome 打开游戏，再点「安装游戏」。'
     ]}
   }
   if(ios)return {title:'添加到主屏幕',steps:[
-    '在 Safari 点「分享」。看不到时，先点工具栏的「…」。',
+    '在 Safari 点「共享」或「分享」。看不到时先点工具栏的「…」。',
     '选「添加到主屏幕」。如未显示，先点「查看更多」或上滑展开。',
     '如有「作为网页 App 打开」，保持开启，再点「添加」。'
   ],separate:true}

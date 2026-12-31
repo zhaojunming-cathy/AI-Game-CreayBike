@@ -40,7 +40,7 @@ const {sin,cos,abs,pow}=Math
 // Successive radial rings use the same world-space elevation field. The crest
 // can move off the centre and the final ring is the actual coastline polygon.
 function horizonIsland(batch,shore,grove,rng,data,id,detail){
- const [x,s,h,rx,rz]=data, z=-s
+ const x=data[0],z=-data[1],h=data[2],rx=data[3],rz=data[4]
  const res=Math.round(29*detail),rings=Math.round(13*detail)
  const first=batch.pos.length/3,bay=[],seed=1894+id*.73
  const slope=rng()*.48,lean=rng()-.5
@@ -73,8 +73,12 @@ function horizonIsland(batch,shore,grove,rng,data,id,detail){
  shore.addContour(bay,h*.73)
 }
 function peak(batch,shore,grove,falls,rng,data,id,far,detail){
- const [x,s,h,rx,rz,life,fallHeading,fallWidth]=data,z=-s
  if(far)return horizonIsland(batch,shore,grove,rng,data,id,detail)
+ // Most peaks have six numbers. Only waterfalls have the final pair.
+ // WebKit in standalone mode can throw while destructuring these mixed
+ // lengths in this hot loop. Read the fixed positions without an iterator.
+ const x=data[0],s=data[1],h=data[2],rx=data[3],rz=data[4],z=-s
+ const life=data[5],fallHeading=data[6],fallWidth=data[7]
  const major=Math.max(rx,rz)>23
  const res=Math.round((major?64:35)*detail),offset=rng()*310
  const drift=rng()*2-1, slope=rng()*.128-.044
@@ -185,7 +189,7 @@ function peak(batch,shore,grove,falls,rng,data,id,far,detail){
 }
 
 function arch(batch,shore,grove,rng,info,id,detail){
- const [x,s,h,rx,r,depth]=info;
+ const x=info[0],s=info[1],h=info[2],rx=info[3],r=info[4],depth=info[5]
  const n=Math.floor(78*detail),m=Math.floor(19*detail);
  const first=batch.pos.length/3
  // The continuous underside joins the waterline on both sides.

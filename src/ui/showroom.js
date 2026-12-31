@@ -127,10 +127,10 @@ function relief(course) {
   return model
 }
 
-function stand(equipment) {
+function stand(equipment,showRider=false) {
   const model=new T.Group()
-  const bike=createRider(null,equipment,true,'showroom')
-  bike.update({pedal:-1.52})
+  const bike=createRider(null,equipment,!showRider,'showroom')
+  bike.update({pedal:showRider?-.17:-1.52})
   bike.root.rotation.y=-Math.PI/2
   model.add(bike.root)
   const base=new T.Mesh(new T.CylinderGeometry(1.08,1.14,.066,96),
@@ -142,6 +142,19 @@ function stand(equipment) {
   edge.rotation.x=Math.PI/2
   edge.position.y=.001
   model.add(edge)
+  // Radial reference marks on the stand make changes in yaw easy to read.
+  const ticks=new T.InstancedMesh(new T.BoxGeometry(.009,.002,.04),
+    new T.MeshBasicMaterial({color:0x859ea8}),96)
+  const marker=new T.Object3D()
+  for(let i=0;i<96;i++){
+    const turn=i*Math.PI/48
+    marker.position.set(Math.sin(turn)*1.046,.002,Math.cos(turn)*1.046)
+    marker.rotation.y=turn
+    marker.scale.set(i%8===0?2.4:1,1,i%8===0?1:.36)
+    marker.updateMatrix()
+    ticks.setMatrixAt(i,marker.matrix)
+  }
+  model.add(ticks)
   const floor=new T.Mesh(new T.CylinderGeometry(1.136,1.12,.054,96),new T.MeshStandardMaterial({color:0x0b171d,roughness:.72}))
   floor.position.y=-.094
   model.add(floor)
@@ -160,13 +173,16 @@ function stand(equipment) {
   brace.rotation.x=-.51
   brace.position.set(-.166,.17,.108)
   model.add(brace)
-  model.position.y=-.39
+  model.position.y=showRider?-.76:-.38
   const samples=[]
   for(let i=0;i<72;i++) {
     const a=i/72*Math.PI*2
     for(const y of [0,-.12])samples.push(new T.Vector3(1.14*Math.cos(a),y,1.14*Math.sin(a)))
   }
   for(const x of [-.68,.57])for(const z of [-.39,.39])samples.push(new T.Vector3(x,1.06,z))
+  if(showRider){
+    for(const x of [-.26,.53])for(const z of [-.26,.26])samples.push(new T.Vector3(x,1.78,z))
+  }
   model.userData.bounds=samples
   return model
 }
@@ -176,6 +192,7 @@ function disposeModel(model) {
   const resources=new Set()
   model.traverse(node=>{
     if(node.isMesh){
+      if(node.isInstancedMesh)resources.add(node)
       resources.add(node.geometry)
       resources.add(node.material)
       if(node.material.roughnessMap)resources.add(node.material.roughnessMap)
@@ -186,11 +203,48 @@ function disposeModel(model) {
   model.removeFromParent()
 }
 
+// Draw this behind the geometry rather than tinting the bike with a CSS
+// overlay. Edge colours match the renderer clear colour, even on tall screens.
+function lightBox(){
+  const mat=new T.ShaderMaterial({
+    uniforms:{vehicle:{value:1},aspect:{value:1},tint:{value:new T.Color()}},
+    depthTest:false,depthWrite:false,toneMapped:false,
+    vertexShader:'varying vec2 point;void main(){point=uv;gl_Position=vec4(position.xy,0.998,1.);}',
+    fragmentShader:`varying vec2 point;
+      uniform vec3 tint;
+      uniform float vehicle,aspect;
+      void main(){
+        vec2 pos=(point-.5)*vec2(aspect,1.);
+        vec3 base=vec3(16.,33.,41.)/255.;
+        vec2 edge=min(point,1.-point);
+        float fade=smoothstep(0.,.18,edge.x)*smoothstep(0.,.13,edge.y);
+        float spot=exp(-4.7*dot(pos,pos));
+        vec3 colour=mix(vec3(.075,.129,.149),vec3(.165,.245,.28),vehicle);
+        colour+=.08*tint;
+        vec2 g=pos*14.;
+        float depth=max(.05,.46-point.y);
+        if(vehicle>.5)g=vec2(pos.x*2.5/depth,2./depth);
+        vec2 lines=abs(fract(g-.5)-.5)/max(vec2(.001),fwidth(g));
+        float grid=1.-min(1.,min(lines.x,lines.y));
+        float mask=mix(.56,smoothstep(.07,.25,depth),vehicle);
+        float shine=vehicle*exp(-65.*pow(abs(point.y-.32),2.));
+        vec3 rgb=base+fade*(colour*spot*(.79+.37*shine)+vec3(.052)*mask*grid);
+        gl_FragColor=vec4(rgb,1.);
+      }`
+  })
+  const sheet=new T.Mesh(new T.PlaneGeometry(2,2),mat)
+  sheet.frustumCulled=false
+  sheet.renderOrder=-100
+  return sheet
+}
+
 // Use the game's existing WebGL context. Only redraw while dragging,
 // choosing a different build or changing the dimensions of the viewport.
 export function createShowroom(stage) {
   const {renderer}=stage
   const scene=new T.Scene()
+  const box=lightBox()
+  scene.add(box)
   renderer.domElement.addEventListener('webglcontextlost',()=>releaseGpu(scene))
   scene.background=new T.Color(0x102129)
   scene.environment=stage.scene.environment
@@ -228,6 +282,7 @@ export function createShowroom(stage) {
     renderer.clear()
     renderer.setViewport(x,y,rect.width*ratio,rect.height*ratio)
     camera.aspect=rect.width/rect.height
+    box.material.uniforms.aspect.value=camera.aspect
     const direction=new T.Vector3(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt))
     const right=new T.Vector3().crossVectors(camera.up,direction).normalize()
     const up=new T.Vector3().crossVectors(direction,right)
@@ -241,7 +296,7 @@ export function createShowroom(stage) {
       const extent=Math.max(Math.abs(ray.dot(right))/camera.aspect,Math.abs(ray.dot(up)))
       radius=Math.max(radius,ray.dot(direction)+extent/half)
     }
-    const d=radius*(vehicle?1.037:1.08)/zoom
+    const d=radius*(vehicle?1.025:1.05)/zoom
     camera.position.copy(direction).multiplyScalar(d)
     camera.lookAt(0,0,0)
     main.castShadow=vehicle
@@ -253,34 +308,64 @@ export function createShowroom(stage) {
   function show(element,kind,subject) {
     clear()
     node=element
-    vehicle=kind==='bike'
+    vehicle=kind!=='map'
+    box.material.uniforms.vehicle.value=vehicle?1:0
+    box.material.uniforms.tint.value.set(vehicle?subject.color:worlds[subject.route.world].accent)
     if(kind!==lastKind) {
-      yaw=vehicle?-.34:.34
-      tilt=vehicle?.19:.65
+      yaw=kind==='rider'?.72:vehicle?.33:.34
+      tilt=kind==='rider'?.08:vehicle?.17:.65
       zoom=1
       lastKind=kind
     }
-    model=vehicle?stand(subject):relief(subject)
+    model=vehicle?stand(subject,kind==='rider'):relief(subject)
     scene.add(model)
-    let drag
+    const inspect=node.parentElement.querySelector('.inspect-bike')
+    function syncLens(){
+      if(!inspect)return
+      const enlarged=zoom>1.02
+      inspect.title=enlarged?'查看全车':'放大细节'
+      inspect.setAttribute('aria-label',inspect.title)
+      inspect.querySelector('use').setAttribute('href',enlarged?'#i-zoom-out':'#i-zoom-in')
+    }
+    const scale=value=>{
+      zoom=clamp(value,.74,1.85)
+      syncLens()
+      draw()
+    }
+    if(inspect)inspect.onclick=()=>scale(zoom>1.02?1:1.65)
+    syncLens()
+    const pointers=new Map()
+    let drag,pinch
+    function resetDrag(){
+      const [a,b]=pointers.values()
+      drag=a&&{x:a.x,y:a.y,yaw,tilt}
+      pinch=b&&{initial:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y)),zoom}
+    }
     node.onpointerdown=e=>{
       node.setPointerCapture(e.pointerId)
-      drag={x:e.clientX,y:e.clientY,yaw,tilt}
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      resetDrag()
     }
     node.onpointermove=e=>{
-      if(!drag)return
+      if(!pointers.has(e.pointerId))return
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      if(pinch){
+        const [a,b]=pointers.values()
+        return scale(pinch.zoom*Math.hypot(b.x-a.x,b.y-a.y)/pinch.initial)
+      }
       yaw=drag.yaw+(drag.x-e.clientX)*.009
       tilt=clamp(drag.tilt+(e.clientY-drag.y)*.007,.046,1.46)
       draw()
     }
-    node.onlostpointercapture=()=>drag=null
+    node.onlostpointercapture=node.onpointercancel=node.onpointerup=e=>{
+      if(pointers.delete(e.pointerId))resetDrag()
+    }
     node.onwheel=e=>{
       if(node.closest('#hubContent').scrollHeight>node.closest('#hubContent').clientHeight&&!e.ctrlKey)return
       e.preventDefault()
-      zoom=clamp(zoom*Math.exp(-e.deltaY*.0017),.74,1.85)
-      draw()
+      scale(zoom*Math.exp(-e.deltaY*.0017))
     }
-    node.ondblclick=()=>{zoom=1;yaw=vehicle?-.34:.34;tilt=vehicle?.19:.65;draw()}
+    node.ondblclick=()=>{yaw=kind==='rider'?.72:vehicle?.33:.34;tilt=kind==='rider'?.08:vehicle?.17:.65;scale(1)}
     draw()
   }
   return {draw,show,clear}
