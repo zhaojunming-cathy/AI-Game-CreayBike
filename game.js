@@ -69,7 +69,10 @@ function screen(){
 }
 function prepare(e){
   event=e
-  options.chase=chaseChoice===null?e.mode==='style':chaseChoice==='1'
+  // Keep the player's camera choice across event types. The previous build
+  // silently switched style races to chase view and every other race to first
+  // person, which made the camera feel inconsistent.
+  options.chase=chaseChoice===null?options.chase:chaseChoice==='1'
   hud.cameraMode()
   const p=profile.data,course=trailFor(e)
   const bike=e.mode==='classic'?null:e.recordedBuild?buildBike(e.recordedBuild.bike,e.recordedBuild.setup):

@@ -94,6 +94,7 @@
       <button data-action="brake" aria-label="刹车"><svg><use href="#i-brake"/></svg>刹车</button>
       <button data-action="jump" aria-label="起跳"><svg><use href="#i-up"/></svg>起跳</button>
       <button data-action="pedal" aria-label="踩踏"><svg><use href="#i-skip"/></svg>踩踏</button>
+      <button data-action="trick" aria-label="特技"><svg><use href="#i-rotate"/></svg>特技</button>
      </div>
    </div>
    <div id="replayControls" hidden>
@@ -131,16 +132,16 @@
       <div class="overline">CLOUDBREAK</div><h1>操作设置</h1>
       <p id="instructions">穿过橙色旗门获得加速。漏门加 2 秒，撞石加 1 秒，滑落加 3 秒。橙色岔路有额外加速，蓝色岔路较稳。</p>
       <div id="controlsHelp"></div>
-      <p>手柄用左摇杆转向，右摇杆前后移重心。RT 踩踏，LT 制动，RB 后刹，A 起跳，B 压车，X 切换视角，Y 重试，菜单键暂停。空中按 LB 甩尾，按住 B 再按 LB 转体。</p>
-      <p class="mobile">左手滑动转向，右手可在踩踏和刹车之间滑动。按住压车，向右滑到起跳。起跳后上下滑动调姿，左滑甩尾，右滑转体。按住刹车上滑切换后刹。</p>
-      <label id="assistLabel">转向与落地辅助<select id="assist"><option value="easy">轻松</option><option value="standard">标准</option><option value="pro">进阶</option></select></label>
+      <p>手柄用左摇杆转向，右摇杆前后移重心。RT 踩踏，LT 制动，RB 后刹，A 起跳，B 压车，X 切换视角，Y 重试，菜单键暂停。空中按 LB 甩尾，按住 B 再按 LB 转体，压低车头再按 LB 做桌面，按住 RB 再按 LB 做车把旋转。</p>
+      <p class="mobile">左手滑动转向，右手可在踩踏和刹车之间滑动。按住压车，向右滑到起跳。起跳后上下滑动调姿，左滑甩尾，右滑转体。特技键上滑做桌面，下滑做车把旋转。按住刹车上滑切换后刹。</p>
+      <label id="assistLabel" class="setting-select">转向与落地辅助<select id="assist"><option value="easy">轻松</option><option value="standard">标准</option><option value="pro">进阶</option></select></label>
       <label>自动踩踏<input type="checkbox" id="autoPedal"></label>
-      <label>骑行视角<select id="viewMode"><option value="first">第一人称</option><option value="chase">跟车</option></select></label>
+      <label class="setting-select">骑行视角<select id="viewMode"><option value="first">第一人称</option><option value="chase">跟车</option></select></label>
       <label>显示红衣领骑员<input type="checkbox" id="showGuide"></label>
       <label>显示个人最佳幽灵<input type="checkbox" id="showGhost"></label>
       <label>转向灵敏度<input type="range" min="60" max="130" value="100" id="sensitivity"><output id="gain"></output></label>
       <label>手柄震动<input type="checkbox" id="rumble"></label>
-      <label id="qualityLabel">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="medium">均衡</option><option value="low">省电</option></select></label>
+      <label id="qualityLabel" class="setting-select">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="medium">均衡</option><option value="low">省电</option></select></label>
       <label><span>方形画幅 1∶1　<kbd class="desktop">C</kbd></span><input type="checkbox" id="square"></label>
       <label>减弱镜头晃动和拖影<input type="checkbox" id="steady"></label>
       <button class="primary" id="ok">返回</button>

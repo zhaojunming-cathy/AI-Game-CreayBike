@@ -19,7 +19,7 @@ function poseCode(r){
   if(!r.stunt)return 1
   return Math.sign(r.stunt)*(3+(Math.abs(r.stunt)-1)*8192+Math.round(clamp(r.spin)*8191))
 }
-const trickOf=code=>Math.abs(code)<3?0:Math.sign(code)*(Math.abs(code)>8194?2:1)
+const trickOf=code=>Math.abs(code)<3?0:Math.sign(code)*Math.min(4,1+Math.floor((Math.abs(code)-3)/8192))
 const phaseOf=code=>((Math.abs(code)-3)&8191)/8191
 
 function writeTime(data,i,seconds) {
@@ -108,7 +108,7 @@ export class Replay {
       const data=new Int16Array(Uint8Array.from(bin,c=>c.charCodeAt(0)).buffer)
       for(let i=0;i<data.length;i+=stride) {
         if(i && timeAt(data,i)<=timeAt(data,i-stride)) return null
-        if(data[i+5]<0 || data[i+8]<0 || Math.abs(data[i+4])>16386) return null
+        if(data[i+5]<0 || data[i+8]<0 || Math.abs(data[i+4])>32760) return null
       }
       return new Replay(data)
     } catch {return null}

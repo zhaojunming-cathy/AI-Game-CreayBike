@@ -89,6 +89,10 @@ body[data-screen=ready] #wash {
 .mission {display:grid;gap:8px;padding:clamp(16px,3vh,42px) 5px;line-height:1.55}
 .mission strong {font-size:17px}
 .race-foot {margin-top:auto}
+.camera-choice {display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:5px;margin:12px 0 8px;padding:4px;background:#08171d;border-radius:8px}
+.camera-choice > span {font-size:12px;color:var(--mist);padding:0 7px}
+.camera-choice button {min-height:31px;border-radius:6px;font-size:12px;color:#9fb2b5}
+.camera-choice button[aria-pressed=true] {background:var(--acid);color:#102027}
 .to-garage {font-size:14px;color:var(--mist);justify-content:flex-start;min-height:48px}
 .to-garage svg:last-child {margin-left:auto;width:16px}
 .locked {color:var(--mist);width:100%;padding:15px 2px;margin-top:13px;border:1px solid var(--border);border-radius:9px}
@@ -97,6 +101,13 @@ body[data-screen=ready] #wash {
 .segmented button[aria-pressed=true] {background:#314a51;color:#f0f6e2}
 .condition,.part label {display:flex;justify-content:space-between;align-items:center;gap:8px}
 .condition {margin-top:18px}
+.setting-select {position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.setting-select::after {content:'⌄';position:absolute;right:11px;bottom:8px;color:var(--acid);font:700 14px var(--latin);pointer-events:none}
+.setting-select select {appearance:none;-webkit-appearance:none;min-width:112px;padding:0 29px 0 11px;border-radius:8px;color:#f2f8ea;background:linear-gradient(180deg,#2b444b,#1a3037);border-color:#ffffff2e;box-shadow:inset 0 1px #ffffff10,0 3px 12px #0002}
+.setting-select select:hover {border-color:#dafa7388;background:#304d54}
+.setting-select select:focus-visible {outline:2px solid var(--acid);outline-offset:2px}
+.archive-select {display:flex;margin-top:24px;font-size:12px;color:var(--mist)}
+.archive-select select {flex:1;margin-left:10px;min-width:0}
 .garage-page {padding-block:clamp(15px,4vh,64px)}
 .bike-show {padding-block:2vh;text-align:center}
 .bike-show h1 {font:italic 800 60px/.92 var(--display)}
@@ -105,12 +116,26 @@ body[data-screen=ready] #wash {
 .part {border-bottom:1px solid var(--border);padding:12px 1px;font-size:14px}
 .part b {font-weight:500}
 .part small {margin-top:4px}
+.part-heading {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.part-heading span {color:var(--acid);font-size:12px}
+.part-select {position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.garage-tabs {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px;padding:4px;background:#07161b;border-radius:9px}
+.garage-tabs button {min-height:33px;border-radius:6px;font-size:12px;color:#a8bec2}
+.garage-tabs button[aria-pressed=true] {background:#dafa73;color:#102027}
+.option-strip {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}
+.option-strip button {min-height:35px;justify-content:flex-start;padding:5px 8px;border:1px solid #ffffff1c;border-radius:6px;background:#15282e;color:#d6e5e6;font-size:12px;text-align:left}
+.option-strip button[aria-pressed=true] {border-color:var(--acid);background:#dafa7315;color:#f3ffd1;box-shadow:inset 2px 0 var(--acid)}
+.option-strip button:disabled {opacity:.45}
+.option-strip button svg {width:13px;height:13px}
 .swatches {display:flex;gap:10px;margin:12px 0 3px}
 .swatches button {height:26px;width:26px;flex:none;border-radius:100%;background:var(--paint);box-shadow:inset 0 -5px 8px #0004;color:#09191d}
 .swatches button[aria-pressed=true] {outline:2px solid #fff;outline-offset:3px}
 .swatches svg {width:15px;height:15px;stroke-width:2.4}
 .handling-bars {display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(18px,2vw,44px);width:min(94%,510px)}
-.handling-bars div {display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mist)}
+.handling-bars div {display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mist)}
+.bar-delta {font:600 10px var(--latin);min-width:28px;text-align:right;color:#9fb2b5}
+.bar-delta.up {color:var(--acid)}
+.bar-delta.down {color:#ffae88}
 meter {min-width:0;height:9px;flex:1;background:none;border:none;border-radius:0}
 meter::-webkit-meter-bar {border:none;background:#40585d;height:4px}
 meter::-webkit-meter-optimum-value {background:var(--acid)}

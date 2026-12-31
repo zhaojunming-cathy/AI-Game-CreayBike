@@ -75,7 +75,7 @@ function createSolver() {
  * spin spans a full takeoff-to-landing interval. wheel and pedal accumulate
  * positive forward rotation. update is a pure pose solve, safe for seeking.
  */
-export function createRider(shadowOf = null, equipment = null, bikeOnly = false) {
+export function createRider(shadowOf = null, equipment = null, bikeOnly = false, renderMode = 'game') {
   const joints = rig();
   const { turn, bike, crank, steering, slider, swingarm, damper, rearHub, frontHub, hip, chest, head, legs } = joints;
   const root = new THREE.Group();
@@ -99,16 +99,35 @@ export function createRider(shadowOf = null, equipment = null, bikeOnly = false)
     mesh.name='Chase bike shadow';
     root.name='Chase rider';
   } else {
+    const decal = equipment?.decal || {primary:null,accent:null}
+    const grip = equipment?.gripStyle?.color || '#11151c'
     const palette = equipment && new Map([
       [0x347362,equipment.color], [0xf67524,equipment.kit.helmet],
       [0xd63839,equipment.kit.jersey], [0xe9453f,equipment.kit.jersey],
       [0x313c43,equipment.kit.helmet], [0xdcded7,0xfff7db],
-      [0xb31521,equipment.kit.helmet], [0xa83034,equipment.kit.helmet]
+      [0xb31521,equipment.kit.helmet], [0xa83034,equipment.kit.helmet],
+      [0x5a2f88,decal.primary || equipment.color], [0x6c35b5,decal.accent || equipment.color],
+      [0x4c7791,grip]
     ]);
     const builder = makeBuilder(palette);
     buildBike(builder, joints, equipment);
     if (!bikeOnly) buildRider(builder, joints);
     mesh = builder.finish();
+    if (renderMode === 'showroom') {
+      const previous = mesh.material;
+      // The garage needs a deterministic studio finish. The race shader uses
+      // environment reflections and a baked visibility mask, which can make
+      // a painted bike read as a black silhouette in an isolated scene.
+      mesh.material = new THREE.MeshStandardMaterial({
+        name: 'Cloudbreak garage studio finish',
+        vertexColors: true,
+        roughness: .52,
+        metalness: .12
+      });
+      previous.roughnessMap?.dispose();
+      previous.metalnessMap?.dispose();
+      previous.dispose();
+    }
   }
   root.add(mesh);
   mesh.add(turn);
@@ -140,12 +159,13 @@ export function createRider(shadowOf = null, equipment = null, bikeOnly = false)
     // Hands and shoes stay constrained to the bike throughout each trick.
     // A whip throws the rear to the side, a tabletop rolls the frame under
     // a counter-leaning torso. Both recover before either tyre is loaded.
-    const table = trick === 'table', tail = trick === 'whip' || trick === 'cutback';
+    const table = trick === 'table', barspin = trick === 'barspin', tail = trick === 'whip' || trick === 'cutback';
     const sign = trick === 'reverse' || trick === 'cutback' || table ? -1 : 1;
     const hipDrive = sign * move;
     const fling = move * (1.023 + .18 * whip);
     const turnYaw = sign * (table ? .54 * fling : tail ? 1.23 * fling : progress * TAU - .19 * whip);
-    const handle = -.095 * steer + .014 * sin(time * 4) * moving + hipDrive*(tail ? -.27 : table ? .21 : .24*whip);
+    const handle = -.095 * steer + .014 * sin(time * 4) * moving + hipDrive*(tail ? -.27 : table ? .21 : .24*whip)
+      + (barspin ? .72 * sin(TAU * progress) : 0);
     const roll = -.96 * lean - hipDrive * ((table ? 1.03 : tail ? .53 : trick==='spin' ? -.398 : .49) + .12 * whip);
     const nose = ((tail ? .215 : table ? .19 : .335) * whip - .095 * move) * unloaded;
     // On the ground the tyre contact line is the roll axis. Move the pivot
@@ -217,7 +237,7 @@ export function createRider(shadowOf = null, equipment = null, bikeOnly = false)
     }
   }
   update();
-  if(!shadowOf)smoothJoints(mesh);
+  if(!shadowOf)smoothJoints(mesh, renderMode !== 'showroom');
   function dispose() {
     mesh.skeleton.dispose();
     if (!shadowOf) {

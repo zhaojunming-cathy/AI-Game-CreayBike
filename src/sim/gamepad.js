@@ -71,7 +71,10 @@ export function gamepad(actions,options,hop,trick) {
       else if(pressed(3))actions.restart()
       else if(pressed(2))actions.switchView()
       else if(pressed(0))hop()
-      if(pressed(4) && screen==='ride')trick(held[1]?2:1)
+      if(pressed(4) && screen==='ride') {
+        const trim=Math.abs(device.axes[3]||0)
+        trick(held[5]?4:trim>.55?3:held[1]?2:1)
+      }
     } else if(pressed(1)||pressed(9)&&screen!=='ready') {
       actions.pause()
     } else if(pressed(3)&&screen==='finish')actions.restart()

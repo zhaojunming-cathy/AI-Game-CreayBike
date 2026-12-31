@@ -23,6 +23,8 @@ export function buildBike(g, joints, equipment = null) {
   const carbon = paint(0x242932, 'resin'), graphite = paint(0x3a434b, 'anodized');
   const spoke = paint(0x686c72, 'metal'), black = paint(0x11151c, 'tire');
   const frame = paint(0x347362, 'paint'), flash = paint(0xf67524, 'paint');
+  const decal = paint(0x5a2f88, 'paint'), decalAccent = paint(0x6c35b5, 'ink');
+  const barGrip = paint(0x4c7791, 'resin');
   const stanchion = paint(0xbf8c3b, 'anodized'), clamp = paint(0x1e242a, 'anodized');
   const { bike, steering, slider, swingarm, damper, crank, rearHub, frontHub, legs } = joints;
   // Both wheels have a recessed alloy rim, sidewall bead, crowned rubber,
@@ -99,6 +101,14 @@ export function buildBike(g, joints, equipment = null) {
     [[.033, .04], [.031, .032], [.026, .024], [.024, .022]], frame, 10, true, .63);
   rod([0, .758, -.451], [0, .928, -.369], [.047, .035], frame, 12);
   rod([0, .889, -.387], [0, .910, -.377], .037, flash, 12);
+  if (fit.decal) {
+    // Two raised inlay lines make the selected livery visible in the
+    // procedural showroom model without requiring a second UV texture.
+    for (const side of [-1, 1]) {
+      sweep([[side*.045,.714,-.337],[side*.037,.626,-.236],[side*.03,.532,-.107]], .0062, decal, 6, false);
+      sweep([[side*.048,.691,-.323],[side*.04,.61,-.224],[side*.032,.55,-.143]], .0038, decalAccent, 5, false);
+    }
+  }
   rod([-.064, BB.y, BB.z], [.064, BB.y, BB.z], .047, clamp, 14);
   if (equipment?.id === 'dh' || equipment?.id === 'enduro') {
     sweep([[0,.737,-.361],[0,.671,-.226],[0,.625,-.109]], [.025,.029,.016], frame, 10);
@@ -202,7 +212,7 @@ export function buildBike(g, joints, equipment = null) {
   sweep([[-.39, 1.008, -.352], [-.205, 1.007, -.38], [-.101, .986, -.396],
     [.101, .986, -.396], [.205, 1.007, -.38], [.39, 1.008, -.352]], [.011, .013, .017, .017, .013, .011], clamp, 10);
   for (const s of [-1, 1]) {
-    rod([s * .278, 1.008, -.369], [s * .394, 1.008, -.351], .017, black, 10);
+    rod([s * .278, 1.008, -.369], [s * .394, 1.008, -.351], .017, barGrip, 10);
     rod([s * .265, 1.006, -.369], [s * .279, 1.006, -.368], .02, flash, 8);
     sweep([[s * .249, 1.002, -.378], [s * .232, .984, -.409], [s * .325, .965, -.417]], .005, steel, 5);
     cable([[s * .235, 1, -.397], [s * .141, .947, -.501], [s * -.024, .876, -.514],

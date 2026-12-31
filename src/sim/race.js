@@ -80,7 +80,7 @@ export class Race{
    if(!this.active)return 0
    if(keys.jump&&this.mode==='ride')this.jumpWindow=.145
    if(keys.trick && this.bike && this.mode==='ride' && !this.stunt){
-     this.trickRequest=keys.trick===2?2:1
+     this.trickRequest=clamp(Math.round(keys.trick),1,4)
      this.trickUntil=this.time+.22
    }
    this.acc+=Math.min(.25,Math.max(delta,0))

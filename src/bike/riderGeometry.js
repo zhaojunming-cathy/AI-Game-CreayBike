@@ -214,7 +214,7 @@ export function makeBuilder(palette = null) {
 // Faces crossing a joint must be smoothed in the assembled pose, then
 // transformed back into each vertex's joint frame. Treating local origins
 // as one space would give boundary triangles discontinuous or inverted normals.
-export function smoothJoints(mesh) {
+export function smoothJoints(mesh, stylized = true) {
   const geo = mesh.geometry;
   mesh.updateMatrixWorld(true);
   const local = geo.getAttribute('position');
@@ -234,8 +234,10 @@ export function smoothJoints(mesh) {
     shading[k + 3] = valid ? visibility.charCodeAt(i) / 255 : 1;
   }
   geo.setAttribute('riderData', new THREE.BufferAttribute(shading, 4));
-  mesh.material.onBeforeCompile = shadeRider;
-  mesh.material.customProgramCacheKey = () => 'ridge-rider-1';
+  if (stylized) {
+    mesh.material.onBeforeCompile = shadeRider;
+    mesh.material.customProgramCacheKey = () => 'ridge-rider-1';
+  }
   geo.setAttribute('position', posed);
   geo.computeVertexNormals();
   geo.setAttribute('position', local);

@@ -6,12 +6,12 @@ export function controls(canvas,actions,options){
  const pad=document.getElementById('stick'),knob=pad.querySelector('b')
  const actionButtons=Object.fromEntries([...document.querySelectorAll('[data-action]')].map(b=>[b.dataset.action,b]))
  let drive=null,pending=false,pointerAxis=0,mouseId=-1,buttons=0
- let trim=0,posePointer=-1,poseBase=0,poseX=0,trick=0,swiped=false
+ let trim=0,posePointer=-1,poseBase=0,poseX=0,trick=0,swiped=false,gestureKind=''
  const controller=gamepad(actions,options,()=>pending=true,value=>trick=value)
  function start(){if(actions.ready())actions.begin()}
  function updateKnob(v){knob.style.transform='translateX('+v*32+'px)'}
  function stop(){
-  trim=0;posePointer=-1;trick=0;swiped=false;held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
+   trim=0;posePointer=-1;trick=0;swiped=false;gestureKind='';held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
   for(const b of document.querySelectorAll('[data-action]'))b.classList.remove('down')
  }
  function keydown(e){
@@ -37,7 +37,11 @@ export function controls(canvas,actions,options){
    e.preventDefault()
    if(e.repeat)return
    if(key==='trick'){
-     if(actions.inRun())trick=held.has(options.bindings.pump)?2:1
+     if(actions.inRun()) {
+       // The modifier is sampled when the trick is requested. This keeps the
+       // familiar one-key whip while adding two deliberate advanced variants.
+       trick=held.has(options.bindings.rear)?4:held.has(options.bindings.forward)?3:held.has(options.bindings.pump)?2:1
+     }
      return
    }
    if(key==='jump'){
@@ -57,14 +61,16 @@ export function controls(canvas,actions,options){
    actionsDown.set(e.pointerId,kind)
    for(const [key,button] of Object.entries(actionButtons))
      button.classList.toggle('down',!!heldButton(key)||key==='brake'&&!!heldButton('rear'))
-   if(kind==='jump'){
+   if(kind==='jump'||kind==='trick'){
      const rect=actionButtons.jump.getBoundingClientRect()
-     pending=true
+     if(kind==='jump')pending=true
+     if(kind==='trick'&&actions.inRun())trick=1
      posePointer=e.pointerId
      poseBase=e.clientY
-     poseX=sliding?rect.left+rect.width/2:e.clientX
+     poseX=kind==='jump'?(sliding?rect.left+rect.width/2:e.clientX):e.clientX
      trim=0
      swiped=false
+     gestureKind=kind
    }
  }
  function press(e){
@@ -105,13 +111,22 @@ export function controls(canvas,actions,options){
      }
    }
    if(e.pointerId===posePointer){
-     trim=clamp((e.clientY-poseBase)/48,-1,1)
-     // The jump pad is close to the right bezel. A short flick in
-     // either direction selects a trick without consuming vertical trim.
-     const dx=e.clientX-poseX
-     if(!swiped && Math.abs(dx)>28 && Math.abs(dx)>Math.abs(e.clientY-poseBase)){
-       swiped=true
-       trick=dx<0?1:2
+     const dx=e.clientX-poseX,dy=e.clientY-poseBase
+     if(gestureKind==='trick'){
+       // The dedicated touch button accepts a directional flick. A tap keeps
+       // the familiar whip, while the four directions expose all four moves.
+       if(!swiped && Math.max(Math.abs(dx),Math.abs(dy))>28){
+         swiped=true
+         trick=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:4)
+       }
+     }else{
+       trim=clamp(dy/48,-1,1)
+       // The jump pad is close to the right bezel. A short flick in either
+       // direction selects a trick without consuming vertical trim.
+       if(!swiped && Math.abs(dx)>28 && Math.abs(dx)>Math.abs(dy)){
+         swiped=true
+         trick=dx<0?1:2
+       }
      }
    }
    // A mouse only sends pointerdown for the first held button. Chorded
@@ -132,7 +147,7 @@ export function controls(canvas,actions,options){
    updateKnob(pointerAxis)
  }
  function release(e){
-   if(e.pointerId===posePointer){trim=0;posePointer=-1}
+   if(e.pointerId===posePointer){trim=0;posePointer=-1;gestureKind=''}
    if(e.pointerId===mouseId){mouseId=-1;buttons=0}
    endDrag(e,e.type==='pointerup')
    if(actionsDown.delete(e.pointerId)){

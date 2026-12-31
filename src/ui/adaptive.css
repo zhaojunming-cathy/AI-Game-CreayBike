@@ -133,6 +133,7 @@ body[data-screen=load] #loading {z-index:20}
   .buttons [data-action=jump] {position:static;grid-row:1;grid-column:2}
   .buttons [data-action=brake] {grid-row:2;grid-column:1}
   .buttons [data-action=pump] {grid-row:1;grid-column:1;width:53px;height:53px}
+  .buttons [data-action=trick] {position:static;grid-row:3;grid-column:2;width:49px;height:49px;background:#203f43e6;border-color:#dafa73b8;color:#eaffb4}
   .buttons button {background:#0c1d24a6}
   #contact {bottom:calc(97px + env(safe-area-inset-bottom));left:max(var(--edge),env(safe-area-inset-left));padding:6px 10px;min-width:96px;gap:1px}
   #contact span {font-size:11px}
@@ -162,7 +163,7 @@ body[data-screen=load] #loading {z-index:20}
     #rideName {font-size:12px}
     #rideGoal {text-align:right;font-size:11px}
     #paceNote,#alert {top:calc(var(--safeTop) + 121px);font-size:12px}
-    #instruction {max-width:88vw}
+    #instruction {max-width:88vw;bottom:calc(215px + env(safe-area-inset-bottom))}
     #rideContext #rideName {max-width:52%}
     #toast {font-size:13px}
   }
@@ -211,7 +212,8 @@ body[data-screen=load] #loading {z-index:20}
   .race-card h2 {margin-top:12px!important}
   .mission {padding:11px 5px;gap:3px}
   .mission strong {font-size:14px}
-  .race-foot {display:flex;align-items:center;gap:6px}
+  .race-foot {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .race-foot .camera-choice {order:-1;flex:0 0 100%;margin:5px 0 2px}
   .race-foot .primary,.race-foot .locked {width:46%!important;margin:0!important}
   .locked {white-space:normal;font-size:11px;padding:10px 6px}
   .race-foot .to-garage {flex:1;min-width:0;border:0;gap:4px;font-size:12px}
@@ -310,6 +312,8 @@ body[data-screen=load] #loading {z-index:20}
   .mission strong {font-size:12px}
   .mission small {font-size:11px!important}
   .race-foot {position:sticky;bottom:0;display:flex;align-items:center;gap:4px;background:#102027;padding-block:3px}
+  .race-foot {flex-wrap:wrap}
+  .race-foot .camera-choice {order:-1;flex:0 0 100%;margin:3px 0}
   .race-foot .primary,.race-foot .locked {width:43%!important;min-height:35px!important;font-size:12px!important;margin:0!important;padding:5px 2px;gap:2px}
   .race-foot .to-garage {flex:1;min-width:0;border:0;gap:4px;font-size:11px;padding:1px}
   .to-garage svg {width:15px}

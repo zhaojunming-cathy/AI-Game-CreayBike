@@ -37,6 +37,25 @@ export const parts = {
   ]}
 }
 
+// Cosmetic parts are kept separate from handling parts so the garage can
+// present them as a deliberate appearance collection. They do not affect
+// race parameters.
+export const cosmetics = {
+  decal:{name:'纹贴',options:[
+    {name:'原厂线条',primary:null,accent:null,summary:'保留车架原厂涂装'},
+    {name:'海岸脉冲',primary:'#7ce8e0',accent:'#ffbf59',summary:'青绿色流线和暖橙标记'},
+    {name:'赤岩切面',primary:'#ff765d',accent:'#ffe28a',summary:'珊瑚红切线，适合峡谷路线'},
+    {name:'极光折线',primary:'#dafa73',accent:'#8ad8ff',summary:'荧光黄和冰蓝几何线'},
+    {name:'夜行反光',primary:'#f2f6f4',accent:'#a86cff',summary:'暗处更醒目的反光线'}
+  ]},
+  grips:{name:'把套',options:[
+    {name:'石墨',color:'#11151c',summary:'低调耐磨的黑色把套'},
+    {name:'海蓝',color:'#3f9fb1',summary:'青蓝色软胶把套'},
+    {name:'沙金',color:'#d7a44c',summary:'暖金色锁定把套'},
+    {name:'珊瑚',color:'#ef705d',summary:'珊瑚色锁定把套'}
+  ]}
+}
+
 export const paints = [
   {name:'原厂',color:null,stars:0},{name:'霜白',color:'#e5eff2',stars:0},
   {name:'石榴',color:'#f44438',stars:3},{name:'珊瑚',color:'#ff7857',stars:9},
@@ -52,11 +71,12 @@ export const kits = [
   {name:'冰川',glove:'#d5edff',jersey:'#7eb3eb',helmet:'#5496e6',stars:48}
 ]
 
-export const stock = {tires:0,suspension:0,wheels:0,brakes:0,paint:0,kit:0}
+export const stock = {tires:0,suspension:0,wheels:0,brakes:0,paint:0,kit:0,decal:0,grips:0}
 
 export function normalizeSetup(value={},stars=0) {
   const out = {...stock}
-  const choices = {...Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,v.options])),paint:paints,kit:kits}
+  const choices = {...Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,v.options])),
+    ...Object.fromEntries(Object.entries(cosmetics).map(([k,v])=>[k,v.options])),paint:paints,kit:kits}
   for (const [key,options] of Object.entries(choices)) {
     const i = value?.[key]
     if (Number.isInteger(i) && options[i] && (options[i].stars||0)<=stars) out[key]=i
@@ -73,6 +93,7 @@ export function buildBike(bikeId='trail', setup=stock, boon='') {
     ...frame, fitted,tires:selected('tires'), brakes:selected('brakes'),
     frontRadius:fitted.wheels===2?.349:.366,rearRadius:fitted.wheels===1?.366:.349,
     color:paints[fitted.paint].color || frame.color, kit:kits[fitted.kit],
+    decal:cosmetics.decal.options[fitted.decal], gripStyle:cosmetics.grips.options[fitted.grips],
     turn:frame.turn*wheels.turn, stable:frame.stable*wheels.stable,
     drive:frame.drive*wheels.drive*(boon==='drive'?1.13:1),
     lift:frame.lift*suspension.lift, travel:frame.travel*suspension.travel*(boon==='travel'?1.2:1),

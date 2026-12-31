@@ -37,7 +37,9 @@ function instructions(event,r,keys,pad){
   if(r.mode!=='ride')return ''
   if(event.mode==='style'){
     const key=pad?'LB':keys.trick
-    const tip=touch?'起跳后左滑甩尾，右滑转体':key+' 甩尾　·　'+pump+' + '+key+' 转体'
+    const tip=touch
+      ?'起跳后左滑甩尾，右滑转体；特技键上滑桌面，下滑车把旋转'
+      :key+' 甩尾　·　'+pump+' + '+key+' 转体　·　'+keys.forward+' + '+key+' 桌面　·　'+keys.rear+' + '+key+' 车把旋转'
     if(!r.grounded)return r.stunt?'':tip
     const lip=c.JUMPS.find(at=>at>s&&at<c.FINISH)
     const distance=lip-s
@@ -126,7 +128,7 @@ export function createHud(r,actions,options,profile) {
   function shortcuts(){
     names=keyNames(options)
     const key=kind=>'<kbd>'+names[kind]+'</kbd>'
-    $('shortcuts').innerHTML=`<span>${key('left')}${key('right')}转向</span><span>${key('pedal')}踩踏</span><span>${key('brake')}刹车</span><span>${key('jump')}起跳</span>`
+    $('shortcuts').innerHTML=`<span>${key('left')}${key('right')}转向</span><span>${key('pedal')}踩踏</span><span>${key('brake')}刹车</span><span>${key('jump')}起跳</span><span><kbd>V</kbd>视角</span>`
   }
   shortcuts()
   function configure(e){

@@ -2,9 +2,10 @@ import {clamp} from '../math.js'
 
 // +/- mirrors around the rider's centre line. The sign of a turn is
 // sampled at initiation, so steering out of it doesn't flip the animation.
-export const trickName=id=>Math.abs(id)===2?'360° 转体':'甩尾'
+const trickNames={1:'甩尾',2:'360° 转体',3:'桌面动作',4:'车把旋转'}
+export const trickName=id=>trickNames[Math.abs(id)]||'空中特技'
 export function trickPose(r) {
-  const trick=({1:'whip','-1':'cutback',2:'spin','-2':'reverse'})[r.stunt]
+  const trick=({1:'whip','-1':'cutback',2:'spin','-2':'reverse',3:'table','-3':'table',4:'barspin','-4':'barspin'})[r.stunt]
   return {trick:trick||null,spin:trick?r.spin:0}
 }
 
@@ -22,8 +23,9 @@ export function flight(r,dt) {
   }
   if(!r.stunt)return
   r.trickRequest=0
-  // A spin commits the rider for roughly twice as long as a whip.
-  const duration=Math.abs(r.stunt)===2?1.035:.49
+  // A spin commits the rider for roughly twice as long as a whip. The
+  // tabletop and barspin sit between those two windows.
+  const duration=({1:.49,2:1.035,3:.72,4:.82})[Math.abs(r.stunt)]||.55
   r.spin=clamp(r.spin+dt*(.67+.33*r.bike.lift)/duration)
 }
 
@@ -43,7 +45,8 @@ export function bankTrick(r){
     r.emit('bailed',id)
   }else if(lip>r.scoredLip&&lip>=0){
     const variety=r.lastCombo && r.scoredLip===lip-1 && r.lastCombo!==id
-    const score=(id===2?240:100)+(r.landing>.6?40:0)+(variety?50:0)
+    const base=({1:100,2:240,3:180,4:210})[id]||100
+    const score=base+(r.landing>.6?40:0)+(variety?50:0)
     r.scoredLip=lip
     r.lastCombo=id
     r.tricks++

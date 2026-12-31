@@ -129,7 +129,7 @@ function relief(course) {
 
 function stand(equipment) {
   const model=new T.Group()
-  const bike=createRider(null,equipment,true)
+  const bike=createRider(null,equipment,true,'showroom')
   bike.update({pedal:-1.52})
   bike.root.rotation.y=-Math.PI/2
   model.add(bike.root)
@@ -196,12 +196,14 @@ export function createShowroom(stage) {
   scene.environment=stage.scene.environment
   scene.environmentIntensity=stage.film.hdr?.48:1.8
   const camera=new T.PerspectiveCamera(34,1,.015,65)
-  const main=new T.DirectionalLight(0xffebc9,2.09)
+  const main=new T.DirectionalLight(0xffebc9,2.72)
   main.position.set(3,5,3)
-  const rim=new T.DirectionalLight(0xa4eaff,2.18)
+  const rim=new T.DirectionalLight(0xa4eaff,2.42)
   rim.position.set(-3,4,-4)
-  const fill=new T.HemisphereLight(0xe2f6ff,0x83a5ad,.83)
-  scene.add(main,rim,fill)
+  const fill=new T.HemisphereLight(0xe2f6ff,0x83a5ad,1.34)
+  const key=new T.DirectionalLight(0xffffff,.72)
+  key.position.set(0,2.5,5)
+  scene.add(main,rim,fill,key)
   main.castShadow=true
   main.shadow.mapSize.set(1024,1024)
   Object.assign(main.shadow.camera,{left:-1.6,right:1.6,bottom:-1.6,top:1.6,near:1,far:12})
