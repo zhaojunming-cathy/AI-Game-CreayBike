@@ -1,4 +1,4 @@
-const revision='0ec5e238e199a86d', assets={
+const revision='5ccaa9e2708014e5', assets={
   "THIRD_PARTY_LICENSES.txt": "sha256-5ZOYTTY09rhyAhuveL+QyeFIgiBVBHa41hWggItVRnE=",
   "assets/barlow-condensed-latin-800-italic-BR5gTf96.woff2": "sha256-Kj6O0c1q4/LAdfh6A9OZ4fvduJSX3evuH2naK6b6lwo=",
   "assets/barlow-latin-600-normal-DFH1XzM5.woff2": "sha256-h76iPqqutp7SpodzTNtU6N03+avQKxlQHXRKIOFU53o=",
@@ -13,8 +13,8 @@ const revision='0ec5e238e199a86d', assets={
   "assets/ground/shale.webp": "sha256-W89WHyeW9zSbriYbt/cCyZLOjd90LTxj4Bwcjq+9Kgc=",
   "assets/ground/trail.webp": "sha256-iCqFxNRwfObVnRLFYh/LSbFgrqjWt7pI8kAir7URd+s=",
   "assets/ground/turf.webp": "sha256-G0viYThQHK0KAH9g9tABXLCKTMgNpyfwJoS0U61LNDg=",
-  "assets/index-D0EWEHBC.js": "sha256-C7aSWGkw5UyjFwzKhnoxqM+2vMWIy752ql69dRjhWJc=",
-  "assets/install-B-QigsnK.js": "sha256-C4u/+f8Y0zdB24zeqOgLlK5N00ZINq2/cAIaR7WZ8VY=",
+  "assets/index-D3h5H8ct.js": "sha256-HzYpC/Dm0z42NiH58imXwYAN5+V7arIxdphd8aSpnyg=",
+  "assets/install-rkZNHI25.js": "sha256-J2wvfIFe98r0OPLU87B+cLZovrGxv36K84VjdnkzZJY=",
   "assets/ocean/swell.webp": "sha256-NighP2l2ybn9l+o5u/G2+T/YCqJx3Z9/x3GPtuAiyfw=",
   "assets/sky/bank-mobile.webp": "sha256-UN+/1Xne5b11XKTcwNdzD8xU94Dogontzxo2i5SwDTo=",
   "assets/sky/bank.webp": "sha256-dFFmJOWZLU+2HS9NG4MCQSWwwXQP1piaCeGi5sW1CoM=",
@@ -26,16 +26,16 @@ const revision='0ec5e238e199a86d', assets={
   "assets/ui/regions.webp": "sha256-e1zmzvVWIHhuooPopYVDmaGehJkNrKk6Gkgkrle2dHg=",
   "assets/ui/ridge.webp": "sha256-VmmHO4pHz233Pj78BJAQeIe5rRbkuY9HVbcCOq5XrUY=",
   "deliverables/Cloudbreak.html": "sha256-sC6KtkJ6mZqFnsVnrog/50jO7LLODlLhqeXavmLlq7c=",
-  "index.html": "sha256-lEULl09aQB9p9+giqZZa2XBLGWfGECCjGyUGiy1u0i0=",
-  "install/apple-touch-icon.png": "sha256-hckyt9jq3b9AbaSUORxlnVLTa/2/V05fQjOuoJOHjyI=",
+  "index.html": "sha256-2i6B2Kphik7N1ssENiTkwUsAnyJMmFKvOP9S6HvKvGw=",
   "install/coast-touch.jpg": "sha256-anI4rkH2mGf697pYodEab2LaN9vHmU+A55Y1mdRg5p0=",
   "install/coast.jpg": "sha256-W+pyNCu6RYUjJPsqRXgOJUaLAl+27oZWWFw9Vd2nIRo=",
   "install/mirage-wide.jpg": "sha256-HlraDzrJyBhjbNRAhldMfYh2FaqrzhModL267yaPm9w=",
   "install/mirage.jpg": "sha256-3VzAwEL3L+7pt+WOWKazbMJP5uUhXly3sw1/6XuvMyw=",
-  "install/rider-192.png": "sha256-Mc9BD1Jo10j+F6qFS7pRASndajbBIR2F1MTbBZstu9o=",
-  "install/rider-512.png": "sha256-xJBp62M+7Rb3lK/8PJ7VWh5LM0Pd/hRncmaE0GoYKAg=",
-  "install/rider-maskable-512.png": "sha256-v7Wxtgq9+ILOJEmMhib5RC5I6ZNreD7g9Qfxnte3xwE=",
-  "manifest.webmanifest": "sha256-kDPFdWglSI43sH08N696trxCo0rpgu3VcXiIcn9nJ4M=",
+  "install/summit-192.png": "sha256-uU5nzQZpwJHAaX7EAbZdU4TtwIUK5bKh9bsSbDFbR8k=",
+  "install/summit-512.png": "sha256-ULpFPHefHS62akWlNnRQedKy/DD9XdcZLuhXlmavlmA=",
+  "install/summit-apple-180.png": "sha256-BFyRvP9/5UvH8DH+JpW0RYFXUt3+/l95VjfVuWK7Ecw=",
+  "install/summit-maskable-512.png": "sha256-ty1WVMKJuPsmac85hZdFlJxwmdP9MNyIrgL2S7Au6NU=",
+  "manifest.webmanifest": "sha256-BY/BFUAj3/oOwmBR3SOyE0sZQT67LouRIubEDI2G8/Q=",
   "mark.svg": "sha256-3cwVW5FIvB3qSWH4Spv9N5X4apj/9tiyMyAlEG7PVuY="
 }
 // build-pwa.mjs supplies revision and assets. Never touch another game or
