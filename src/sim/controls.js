@@ -1,52 +1,80 @@
 import {clamp} from '../math.js'
-export function controls(canvas,actions){
+import {arrows,shortcuts} from './bindings.js'
+import {gamepad} from './gamepad.js'
+export function controls(canvas,actions,options){
  const held=new Set(),actionsDown=new Map()
- const tracked=new Set(['KeyA','KeyD','KeyW','KeyS','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyR','KeyP','KeyM','KeyH','KeyC','KeyF','Escape'])
  const pad=document.getElementById('stick'),knob=pad.querySelector('b')
+ const actionButtons=Object.fromEntries([...document.querySelectorAll('[data-action]')].map(b=>[b.dataset.action,b]))
  let drive=null,pending=false,pointerAxis=0,mouseId=-1,buttons=0
+ let trim=0,posePointer=-1,poseBase=0,poseX=0,trick=0,swiped=false
+ const controller=gamepad(actions,options,()=>pending=true,value=>trick=value)
  function start(){if(actions.ready())actions.begin()}
  function updateKnob(v){knob.style.transform='translateX('+v*32+'px)'}
  function stop(){
-  held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
+  trim=0;posePointer=-1;trick=0;swiped=false;held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
   for(const b of document.querySelectorAll('[data-action]'))b.classList.remove('down')
  }
  function keydown(e){
-   if(e.ctrlKey||e.metaKey||e.altKey||!tracked.has(e.code))return
-   if((e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)&&!e.target.closest('[hidden]')&&e.code!=='Escape')return
-   if((e.code==='Enter'||e.code==='Space')&&e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible'))return
+   const screen=actions.screen()
+   if(e.ctrlKey||e.metaKey||e.altKey||screen==='load')return
+   if(screen==='help'&&actions.binding(e)){e.preventDefault();return}
+   const native=e.target.closest?.('input,select,button,summary')
+   if(e.code==='Escape'){e.preventDefault();if(!e.repeat)actions.pause();return}
+   if(native && (native.matches('input,select')||(['Space','Enter'].includes(e.code)&&native.matches(':focus-visible'))))return
+   if(screen==='menu'||screen==='help'||screen==='splits')return
+   if(screen==='replay'){
+     if(e.code==='Space'||e.code==='Enter'||e.code==='KeyP'){e.preventDefault();if(!e.repeat)actions.confirm()}
+     return
+   }
+   const command=shortcuts[e.code]
+   if(command){
+     e.preventDefault()
+     if(!e.repeat)actions[command]()
+     return
+   }
+   const key=arrows[e.code]||Object.keys(options.bindings).find(k=>options.bindings[k]===e.code)
+   if(!key)return
    e.preventDefault()
    if(e.repeat)return
-   switch(e.code){
-    case 'Enter':actions.confirm();return
-    case 'KeyR':actions.restart();return
-    case 'Escape':case 'KeyP':actions.pause();return
-    case 'KeyH':actions.hide();return
-    case 'KeyC':actions.square();return
-    case 'KeyM':actions.mute();return
-    case 'KeyF':actions.full();return
-    case 'Space':
+   if(key==='trick'){
+     if(actions.inRun())trick=held.has(options.bindings.pump)?2:1
+     return
+   }
+   if(key==='jump'){
      if(actions.ready())start()
      else if(actions.inRun())pending=true
-     else actions.confirm()
+     else if(screen==='finish'||screen==='paused')actions.confirm()
      return
    }
    if(actions.ready())start()
-   held.add(e.code)
+   if(actions.inRun())held.add(e.code)
  }
  window.addEventListener('keydown',keydown)
  window.addEventListener('keyup',e=>held.delete(e.code))
  window.addEventListener('blur',stop)
+ function setAction(e,kind){
+   const sliding=actionsDown.has(e.pointerId)
+   actionsDown.set(e.pointerId,kind)
+   for(const [key,button] of Object.entries(actionButtons))
+     button.classList.toggle('down',!!heldButton(key)||key==='brake'&&!!heldButton('rear'))
+   if(kind==='jump'){
+     const rect=actionButtons.jump.getBoundingClientRect()
+     pending=true
+     posePointer=e.pointerId
+     poseBase=e.clientY
+     poseX=sliding?rect.left+rect.width/2:e.clientX
+     trim=0
+     swiped=false
+   }
+ }
  function press(e){
    if(!actions.inRun())return
    e.preventDefault()
    const btn=e.currentTarget,kind=btn.dataset.action
    const mouse=e.pointerType==='mouse'
    btn.setPointerCapture(e.pointerId)
-   if(kind){
-     actionsDown.set(e.pointerId,kind)
-     btn.classList.add('down')
-     if(kind==='jump')pending=true
-   }else{
+   if(kind)setAction(e,kind)
+   else{
      if(mouse&&btn===canvas)mouseId=e.pointerId
      else if(!drive)beginDrag(e)
      move(e)
@@ -63,6 +91,29 @@ export function controls(canvas,actions){
    pointerAxis=0;drive=null;updateKnob(0)
  }
  function move(e){
+   // The right thumb can slide between controls without letting go of
+   // steering with the other hand. Once airborne the same drag sets pitch.
+   const action=actionsDown.get(e.pointerId)
+   if(action && action!=='jump' && e.pointerType!=='mouse'){
+     const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-action]')?.dataset.action
+     if((action==='pump'||action==='pedal')&&hit==='jump')setAction(e,'jump')
+     else if(action==='pedal'&&hit==='pump')setAction(e,'pump')
+     else if(action==='pedal'&&hit==='brake')setAction(e,'brake')
+     else if(action==='brake'||action==='rear'){
+       const next=hit==='pedal'?'pedal':e.clientY<actionButtons.brake.getBoundingClientRect().top-4?'rear':'brake'
+       if(action!==next)setAction(e,next)
+     }
+   }
+   if(e.pointerId===posePointer){
+     trim=clamp((e.clientY-poseBase)/48,-1,1)
+     // The jump pad is close to the right bezel. A short flick in
+     // either direction selects a trick without consuming vertical trim.
+     const dx=e.clientX-poseX
+     if(!swiped && Math.abs(dx)>28 && Math.abs(dx)>Math.abs(e.clientY-poseBase)){
+       swiped=true
+       trick=dx<0?1:2
+     }
+   }
    // A mouse only sends pointerdown for the first held button. Chorded
    // presses and releases arrive as moves with an updated buttons mask.
    if(e.pointerId===mouseId){
@@ -81,10 +132,13 @@ export function controls(canvas,actions){
    updateKnob(pointerAxis)
  }
  function release(e){
+   if(e.pointerId===posePointer){trim=0;posePointer=-1}
    if(e.pointerId===mouseId){mouseId=-1;buttons=0}
    endDrag(e,e.type==='pointerup')
-   actionsDown.delete(e.pointerId)
-   if(!heldButton(e.currentTarget.dataset.action))e.currentTarget.classList.remove('down')
+   if(actionsDown.delete(e.pointerId)){
+     for(const [key,button] of Object.entries(actionButtons))
+       if(!heldButton(key)&&!(key==='brake'&&heldButton('rear')))button.classList.remove('down')
+   }
  }
  for(const btn of [canvas,pad,...document.querySelectorAll('[data-action]')]){
    btn.addEventListener('pointerdown',press)
@@ -98,11 +152,21 @@ export function controls(canvas,actions){
    return 0
  }
  function read(){
-   const left=held.has('ArrowLeft')||held.has('KeyA'),right=held.has('ArrowRight')||held.has('KeyD')
-   const turn=Number(right)-Number(left),jump=pending
+   const buttons=controller.read()
+   const down=(name,alias)=>held.has(options.bindings[name])||held.has(alias)||heldButton(name)
+   const turn=Number(down('right','ArrowRight'))-Number(down('left','ArrowLeft'))
+   const jump=pending,brake=down('brake','ArrowDown')?1:buttons.brake||0
+   const stunt=trick
+   trick=0
    pending=false
-   return {steer:turn||pointerAxis,pedal:held.has('KeyW')||held.has('ArrowUp')?1:heldButton('pedal'),
-     brake:held.has('KeyS')||held.has('ArrowDown')?1:heldButton('brake'),jump}
+   const rear=down('rear')?1:buttons.rear||0
+   const auto=options.autoPedal&&!brake&&!rear
+   return {
+     steer:clamp((turn||pointerAxis||buttons.steer||0)*options.sensitivity*.01,-1,1),
+     pedal:down('pedal','ArrowUp')||auto?1:buttons.pedal||0,
+     brake,jump,rear,trick:stunt,pump:!!down('pump')||!!buttons.pump,
+     trim:Number(down('back'))-Number(down('forward'))||trim||buttons.trim||0
+   }
  }
- return {stop,read}
+ return {stop,read,rumble:controller.rumble,get connected(){return controller.connected}}
 }

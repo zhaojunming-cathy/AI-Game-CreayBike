@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {random,smooth,noise,TAU,clamp} from '../math.js'
-import {flowerZone,section,crossHeight,trailWidth} from './course.js'
+import {currentCourse,flowerZone,section,crossHeight,trailWidth} from './course.js'
 import {specimen} from './meadow-mesh.js'
 import {cloudShadowGLSL} from './weather.js'
 import {groundCover} from './ground-cover.js'
@@ -74,6 +74,9 @@ const step=8,span=9
 // A fixed ring of small instance buffers keeps the draw footprint constant on
 // long descents. Instances are regenerated only on crossing a tile boundary.
 export function meadow(scene,maps,quality){
+ const trail=currentCourse
+ const marked=trail.route.id!=='windward'
+ const allGates=trail.allGates??trail.gateData
  const riderEye=new T.Vector3(),shadow=quality==='high'?plantDepth(maps,riderEye):null
  const mat=plantPaint(maps),prototypes=Array.from({length:7},(_,i)=>specimen(i))
  const density=quality==='high'?1:quality==='medium'?.73:.42
@@ -107,6 +110,10 @@ export function meadow(scene,maps,quality){
  for(let k=0;k<span;k++)tiles.push(makeTile())
  function* fill(tile,index){
     const start=index*step,r=random(73595+index*1619)
+    // Cut the grass under both ruts, take-off chevrons and gate paint.
+    // Look up features once per tile, independent of the current event.
+    const gate=marked&&allGates.find(g=>g.s>=start-2&&g.s<=start+step+8)
+    const lip=marked&&trail.JUMPS.find(s=>s>=start-2&&s<=start+step+9)
     const cells=tile.cells
     for(let b of cells)b.total=0
     const add=(type,p,u,h,tint)=>{
@@ -126,7 +133,10 @@ export function meadow(scene,maps,quality){
       const s=start+(j+r())/n*step,p=section(s)
       const kind=r()<.71?0:1
       const width=kind===0?Math.min(7.63,p.w*1.42):Math.min(13.88,p.w*1.87)
-      const u=(2*r()-1)*width, a=Math.abs(u-p.trail),inner=trailWidth(s)
+      const u=(2*r()-1)*width, a=p.split?Math.abs(Math.abs(u)-p.split):Math.abs(u-p.trail),inner=trailWidth(s)
+      if(p.bridge || (p.split && a<inner+.23))continue
+      if(gate&&s>gate.s-7.5&&s<gate.s+1.3&&Math.abs(u-gate.u)<1.08)continue
+      if(lip&&s>lip-8.15&&s<lip+1.25&&a<1.68)continue
       if(a<inner*r()*.88)continue
       const group=noise(s*.57,u*.68),patch=noise(s*.17,u*.25)
       const grow=smooth(.01,1.4,a),zone=flowerZone(s)

@@ -210,6 +210,25 @@ export async function createCanopy(scene,quality='high'){
    const tint=clamp(.45+.29*noise(x*.047,z*.047)+.29*hash(id,431))
    crowns.push({x,y,z,r,id,tint,sun,u:0,v:0,zl:0,lit0:1,lit1:1})
  }
+ function patch(parent,points) {
+   const trees=points.map(([x,y,z,r],i)=>{
+     const id=Math.floor((1+hash(638+i,Math.round(x*13+z*29)))*8191)
+     return {x,y,z,r,id,tint:clamp(.45+.29*noise(x*.047,z*.047)+.29*hash(id,431)),
+       sun:1,u:0,v:0,zl:0,lit0:1,lit1:1}
+   })
+   bakeLight(trees)
+   const layer=batch(texture,trees.length,false,quality==='low')
+   const tips=batch(texture,trees.length*7,true,false)
+   for(const c of trees) {
+     layer.push(c.x,c.y,c.z,c.r,c.id,c.lit0,c.lit1,c.tint)
+     if(!levels)continue
+     for(const [x,y,z,r,light,id] of sprays[c.id%24].slice(0,7)){
+       tips.push(c.x+x*c.r,c.y+y*c.r,c.z+z*c.r,c.r*r,c.id+id,c.lit0*light,c.lit1*light,c.tint)
+     }
+   }
+   parent.add(layer.mesh,tips.mesh)
+   return {update({time}){tips.mat.uniforms.clock.value=time}}
+ }
  function finish(){
    if(main)return
    bakeLight(crowns)
@@ -314,5 +333,5 @@ export async function createCanopy(scene,quality='high'){
    for(const layer of [main,detail])if(layer){layer.geo.dispose();layer.mat.dispose()}
    shadow.dispose();texture.dispose()
  }
- return {add,finish,update,shade:shadow.shade,shadeCockpit:shadow.shadeCockpit,bakeShadows,dispose,group,get count(){return main?.geo.instanceCount??crowns.length}}
+ return {add,patch,finish,update,shade:shadow.shade,shadeCockpit:shadow.shadeCockpit,bakeShadows,coastal:shadow.coastal,dispose,group,get count(){return main?.geo.instanceCount??crowns.length}}
 }

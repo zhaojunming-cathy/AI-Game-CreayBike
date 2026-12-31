@@ -1,6 +1,6 @@
 {
   "name": "cloudbreak-downhill",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,22 @@
     "build": "vite build && node scripts/offline.mjs",
     "phone": "node scripts/phone.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:journey": "node scripts/tour-journey.mjs",
+    "test:controls": "node scripts/tour-controls.mjs",
+    "test:keyboard": "node scripts/tour-keyboard.mjs",
+    "test:screens": "node scripts/tour-screens.mjs",
+    "test:offline": "node scripts/tour-play.mjs",
+    "test:clearance": "node scripts/tour-clearance.mjs",
+    "test:seeds": "node scripts/tour-seeds.mjs",
+    "test:handling": "node scripts/tour-handling.mjs",
+    "test:cadence": "node scripts/tour-cadence.mjs",
+    "test:guide": "node scripts/tour-guide-test.mjs",
+    "tour:stills": "node scripts/tour-stills.mjs",
+    "tour:guide": "node scripts/tour-guide.mjs",
+    "tour:media": "node scripts/tour-film.mjs && node scripts/tour-video.mjs",
+    "tour:evidence": "node scripts/tour-evidence.mjs",
+    "tour:package": "npm run build && node scripts/tour-package.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^6.0.1",

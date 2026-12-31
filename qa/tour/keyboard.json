@@ -1,0 +1,71 @@
+{
+  "browser": "159.0.8154.113",
+  "offline": true,
+  "checks": [
+    "Public standalone file, no QA hooks",
+    "First full trail clears and unlocks the next route",
+    "Score from Shift, Space and Z on a separate full trail",
+    "Reload resumes at the second route"
+  ],
+  "rides": [
+    {
+      "title": "初见云海",
+      "actions": 44,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 26.52,
+      "medal": "初见云海 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "00:26.32",
+      "flags": "2 / 2",
+      "penalties": "骑行 00:26.32　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "穿过潮门",
+      "actions": 96,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 32.56,
+      "medal": "穿过潮门 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "00:32.47",
+      "flags": "4 / 4",
+      "penalties": "骑行 00:32.47　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "风岬线",
+      "actions": 216,
+      "jumps": 0,
+      "spins": 0,
+      "whips": 0,
+      "wall": 85.08,
+      "medal": "风岬线 · 完赛",
+      "stars": 3,
+      "timeOrPoints": "01:24.63",
+      "flags": "10 / 10",
+      "penalties": "骑行 01:24.63　罚时 +0 秒　摔车 0 次",
+      "next": "下一关"
+    },
+    {
+      "title": "蜃楼飞台 · 花式赛",
+      "actions": 177,
+      "jumps": 9,
+      "spins": 5,
+      "whips": 4,
+      "wall": 74.01,
+      "medal": "蜃楼飞台 · 花式赛 · 完赛",
+      "stars": 2,
+      "timeOrPoints": "1510 分",
+      "flags": "9 / 9",
+      "penalties": "骑行 01:13.67　罚时 +0 秒　摔车 0 次",
+      "next": "更换路线"
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "passed": true
+}

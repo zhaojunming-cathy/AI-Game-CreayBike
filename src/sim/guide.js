@@ -1,5 +1,5 @@
 import {clamp,smooth,lerp,bell} from '../math.js'
-import {gateData} from './race.js'
+import {gateData,currentCourse} from '../world/course.js'
 import {trackX,dx,ground,metres,FINISH,JUMPS,bend,safeLine,rockData} from '../world/course.js'
 
 // The first jump reprises the reference movement. Later jumps alternate a
@@ -7,6 +7,7 @@ import {trackX,dx,ground,metres,FINISH,JUMPS,bend,safeLine,rockData} from '../wo
 export const styles=['spin','whip','table','reverse','cutback','spin']
 export const guideFlight=at=>at===JUMPS[0]?29.2:22
 function drift(s){
+ if(currentCourse.forkAt(s))return safeLine(s)
  let u=safeLine(s)+.21*Math.sin(s*.176+1.5)
  for(const o of rockData){
    if(Math.abs(s-o.s)>12||Math.abs(o.u)>2.2)continue
@@ -18,6 +19,12 @@ function drift(s){
  return u
 }
 export function leadAt(s){
+ if(currentCourse.route.id!=='windward'){
+   const opening=smooth(0,57,s-currentCourse.START)
+   let ahead=5.52+opening*(4.32+.78*Math.sin(s*.042))
+   for(const at of JUMPS)ahead-=2.84*bell(s,at+1,23)
+   return s+ahead
+ }
  const open=4.25+6.91*smooth(0,42,s)-6.58*smooth(68,145,s)+.69*bell(s,144,14)
  let ahead=open+3.9*smooth(172,193,s)+1.1*Math.sin(s*.041)*smooth(235,273,s)
  for(const at of JUMPS.slice(1))ahead-=4*bell(s,at+5,26)
@@ -39,7 +46,7 @@ export function guidePose(s,time,speed,dt=1/60,d=leadAt(s)){
    const q=clamp((d-at)/run)
    if(d>at&&d<at+run){
      const ya=ground(at,drift(at)),yb=ground(at+run,drift(at+run))
-     trick=styles[JUMPS.indexOf(at)]
+     trick=styles[JUMPS.indexOf(at)%styles.length]
      // The rider pulls the bike in to accelerate the rotation, then
      // opens up to spot the landing. Keep the later whips symmetric.
      spin=q

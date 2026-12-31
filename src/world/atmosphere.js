@@ -15,7 +15,8 @@ const skyVertex = /* glsl */ `
 `;
 const skyFragment = /* glsl */ `
   uniform sampler2D uSky, uBank;
-  uniform vec3 uHorizon;
+  uniform vec3 uHorizon,tint;
+  uniform float night,polar,sunset;
   uniform float uTime,uFar;
   varying vec3 vRay;
   void main() {
@@ -93,6 +94,26 @@ const skyFragment = /* glsl */ `
     farWater+=sunWake*vec3(.137,.067,.016);
     c=mix(farWater,c,smoothstep(-.006,.005,elevation));
     c=mix(uHorizon,c,haze);
+    c*=tint;
+    if(sunset>.5) {
+      float glow=pow(max(0.,dot(ray,normalize(vec3(.36,.072,-1.)))),74.);
+      c+=vec3(2.65,.76,.19)*glow+.26*vec3(1.,.4,.14)*horizonGlow;
+    }
+    if(night>.5) {
+      c=mix(c*.13,vec3(.004,.011,.038),smoothstep(.03,.77,ray.y)*.7);
+      c+=vec3(.006,.016,.043)*(1.-smoothstep(-.05,.28,elevation));
+      vec2 starCell=vec2(azimuth,elevation)*320.;
+      float speck=fract(sin(dot(floor(starCell),vec2(45.151,78.543)))*14362.829);
+      float glow=(1.-smoothstep(.05,.29,length(fract(starCell)-.5)))*step(.989,speck);
+      c+=glow*smoothstep(.06,.34,elevation)*vec3(.7,.9,1.);
+      if(polar>.5) {
+        float fold=.18+.12*sin(azimuth*3.+uTime*.071)+.05*cos(azimuth*11.+uTime*.04);
+        float w=elevation-fold;
+        float silk=smoothstep(-.11,.02,w)*(1.-smoothstep(.02,.39,w));
+        float rayBand=.67+.25*sin(azimuth*73.-w*.71)+.08*cos(azimuth*292.);
+        c+=mix(vec3(.014,.255,.14),vec3(.096,.016,.164),smoothstep(.014,.34,w))*silk*rayBand;
+      }
+    }
     gl_FragColor = vec4(c,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -121,8 +142,9 @@ export async function createAtmosphere(scene,quality='high',hdr=true){
   scene.environment=reflection;
   scene.environmentIntensity=hdr?.4:2.4;
   const horizon=scene.fog?.color ?? new THREE.Color(0xacc1cb);
+  const conditions={tint:{value:new THREE.Color(0xffffff)},polar:{value:0},night:{value:0},sunset:{value:0}}
   const skyMat=new THREE.ShaderMaterial({
-    uniforms:{uSky:{value:sky},uBank:{value:bank},uTime:{value:0},uFar:{value:4500},uHorizon:{value:horizon}},
+    uniforms:{...conditions,uSky:{value:sky},uBank:{value:bank},uTime:{value:0},uFar:{value:4500},uHorizon:{value:horizon}},
     vertexShader:skyVertex,fragmentShader:skyFragment,
     depthWrite:false, side:THREE.BackSide
   });
@@ -146,5 +168,5 @@ export async function createAtmosphere(scene,quality='high',hdr=true){
     if(scene.environment===reflection)scene.environment=null;
     sky.dispose();bank.dispose();reflection.dispose();skyMat.dispose();dome.geometry.dispose();
   }
-  return {update,addMist:mist.addMist,dispose};
+  return {update,addMist:mist.addMist,dispose,conditions,headlands:ranges.cliffs};
 }

@@ -1,0 +1,281 @@
+{
+  "version": "2.0.0",
+  "generated": "2026-12-30T12:03:28.140Z",
+  "node": "v22.22.1",
+  "html": {
+    "bytes": 11688252,
+    "sha256": "79e075def8c8bd2eee6fa36ae44b7cdd2cb0726639b38fed695c28d90fd0ea81"
+  },
+  "content": {
+    "trails": 16,
+    "metres": 29088.863,
+    "drop": 6296.98,
+    "gates": 164,
+    "jumps": 104,
+    "forks": 40,
+    "bridges": 24,
+    "rocks": 239,
+    "career": 48,
+    "challenge": 32,
+    "style": 16,
+    "pursuit": 9
+  },
+  "tests": {
+    "tests": 68,
+    "pass": 68,
+    "fail": 0,
+    "skipped": 0
+  },
+  "journey": {
+    "runs": 130,
+    "checks": 29,
+    "uniqueThreeStarEvents": 96,
+    "maxTextures": 43,
+    "maxModels": 614
+  },
+  "controls": {
+    "modern": 33,
+    "classic": 31,
+    "meanAbsChange": 0.005869476933073424
+  },
+  "screens": {
+    "views": 13,
+    "checks": 221,
+    "guideWidths": 9
+  },
+  "integration": {
+    "engines": [
+      "chrome",
+      "firefox",
+      "webkit"
+    ],
+    "offlineChecks": 54
+  },
+  "handling": {
+    "setups": 540,
+    "runs": 2160,
+    "passes": 2160,
+    "crashes": 0
+  },
+  "seeds": {
+    "size": 8192,
+    "layouts": 4530,
+    "misses": 2469,
+    "crashes": 0,
+    "hits": 0,
+    "minMargin": 18.87
+  },
+  "clearance": {
+    "runs": 84,
+    "rows": 95800,
+    "triangles": 36876925
+  },
+  "cadence": {
+    "routes": 16,
+    "runtime": 1308.096,
+    "samples": 78441,
+    "maxP99": 16.8,
+    "worst": 16.8,
+    "over40": 0,
+    "minFps": 60
+  },
+  "album": {
+    "width": 1920,
+    "height": 1080,
+    "stills": 35
+  },
+  "routes": [
+    {
+      "id": "windward",
+      "title": "风岬线",
+      "region": "翡翠海岸",
+      "metres": 1865.692,
+      "drop": 428.98,
+      "gates": 10,
+      "jumps": 6,
+      "forks": 0,
+      "bridges": 0,
+      "rocks": 31
+    },
+    {
+      "id": "halcyon",
+      "title": "林谷线",
+      "region": "翡翠海岸",
+      "metres": 1821.012,
+      "drop": 388,
+      "gates": 11,
+      "jumps": 6,
+      "forks": 2,
+      "bridges": 2,
+      "rocks": 15
+    },
+    {
+      "id": "spray",
+      "title": "飞瀑线",
+      "region": "翡翠海岸",
+      "metres": 1665.182,
+      "drop": 420,
+      "gates": 8,
+      "jumps": 8,
+      "forks": 2,
+      "bridges": 1,
+      "rocks": 14
+    },
+    {
+      "id": "tide",
+      "title": "潮汐长脊",
+      "region": "翡翠海岸",
+      "metres": 2178.549,
+      "drop": 450,
+      "gates": 13,
+      "jumps": 7,
+      "forks": 3,
+      "bridges": 2,
+      "rocks": 14
+    },
+    {
+      "id": "cedar",
+      "title": "冷杉坡",
+      "region": "雾隐森林",
+      "metres": 1415.944,
+      "drop": 305,
+      "gates": 9,
+      "jumps": 5,
+      "forks": 2,
+      "bridges": 1,
+      "rocks": 12
+    },
+    {
+      "id": "creek",
+      "title": "溪谷木道",
+      "region": "雾隐森林",
+      "metres": 1571.397,
+      "drop": 288,
+      "gates": 11,
+      "jumps": 4,
+      "forks": 2,
+      "bridges": 3,
+      "rocks": 11
+    },
+    {
+      "id": "switch",
+      "title": "回声发卡",
+      "region": "雾隐森林",
+      "metres": 1758.935,
+      "drop": 355,
+      "gates": 13,
+      "jumps": 6,
+      "forks": 3,
+      "bridges": 1,
+      "rocks": 13
+    },
+    {
+      "id": "owls",
+      "title": "夜枭巡林",
+      "region": "雾隐森林",
+      "metres": 2012.109,
+      "drop": 401,
+      "gates": 10,
+      "jumps": 7,
+      "forks": 3,
+      "bridges": 2,
+      "rocks": 17
+    },
+    {
+      "id": "ember",
+      "title": "丹霞台地",
+      "region": "赤岩峡谷",
+      "metres": 1638.985,
+      "drop": 343,
+      "gates": 8,
+      "jumps": 7,
+      "forks": 2,
+      "bridges": 0,
+      "rocks": 13
+    },
+    {
+      "id": "kiln",
+      "title": "旧矿道",
+      "region": "赤岩峡谷",
+      "metres": 1792.722,
+      "drop": 372,
+      "gates": 9,
+      "jumps": 5,
+      "forks": 3,
+      "bridges": 3,
+      "rocks": 14
+    },
+    {
+      "id": "mirage",
+      "title": "蜃楼飞台",
+      "region": "赤岩峡谷",
+      "metres": 1666.882,
+      "drop": 436,
+      "gates": 9,
+      "jumps": 9,
+      "forks": 2,
+      "bridges": 1,
+      "rocks": 13
+    },
+    {
+      "id": "furnace",
+      "title": "赤壁天堑",
+      "region": "赤岩峡谷",
+      "metres": 2193.715,
+      "drop": 473,
+      "gates": 11,
+      "jumps": 8,
+      "forks": 4,
+      "bridges": 1,
+      "rocks": 16
+    },
+    {
+      "id": "rime",
+      "title": "霜原",
+      "region": "极境雪峰",
+      "metres": 1471.81,
+      "drop": 319,
+      "gates": 11,
+      "jumps": 5,
+      "forks": 2,
+      "bridges": 1,
+      "rocks": 9
+    },
+    {
+      "id": "glacial",
+      "title": "裂冰川",
+      "region": "极境雪峰",
+      "metres": 1836.699,
+      "drop": 414,
+      "gates": 11,
+      "jumps": 6,
+      "forks": 3,
+      "bridges": 2,
+      "rocks": 18
+    },
+    {
+      "id": "aurora",
+      "title": "极光山口",
+      "region": "极境雪峰",
+      "metres": 1980.72,
+      "drop": 402,
+      "gates": 10,
+      "jumps": 7,
+      "forks": 3,
+      "bridges": 2,
+      "rocks": 14
+    },
+    {
+      "id": "summit",
+      "title": "天际终章",
+      "region": "极境雪峰",
+      "metres": 2218.511,
+      "drop": 502,
+      "gates": 10,
+      "jumps": 8,
+      "forks": 4,
+      "bridges": 2,
+      "rocks": 15
+    }
+  ]
+}

@@ -75,7 +75,7 @@ function createSolver() {
  * spin spans a full takeoff-to-landing interval. wheel and pedal accumulate
  * positive forward rotation. update is a pure pose solve, safe for seeking.
  */
-export function createRider(shadowOf = null) {
+export function createRider(shadowOf = null, equipment = null, bikeOnly = false) {
   const joints = rig();
   const { turn, bike, crank, steering, slider, swingarm, damper, rearHub, frontHub, hip, chest, head, legs } = joints;
   const root = new THREE.Group();
@@ -99,15 +99,26 @@ export function createRider(shadowOf = null) {
     mesh.name='Chase bike shadow';
     root.name='Chase rider';
   } else {
-    const builder = makeBuilder();
-    buildBike(builder, joints);
-    buildRider(builder, joints);
+    const palette = equipment && new Map([
+      [0x347362,equipment.color], [0xf67524,equipment.kit.helmet],
+      [0xd63839,equipment.kit.jersey], [0xe9453f,equipment.kit.jersey],
+      [0x313c43,equipment.kit.helmet], [0xdcded7,0xfff7db],
+      [0xb31521,equipment.kit.helmet], [0xa83034,equipment.kit.helmet]
+    ]);
+    const builder = makeBuilder(palette);
+    buildBike(builder, joints, equipment);
+    if (!bikeOnly) buildRider(builder, joints);
     mesh = builder.finish();
   }
   root.add(mesh);
   mesh.add(turn);
 
   const solve = createSolver();
+  const frontScale = (equipment?.frontRadius ?? WHEEL_RADIUS) / WHEEL_RADIUS;
+  const rearScale = (equipment?.rearRadius ?? WHEEL_RADIUS) / WHEEL_RADIUS;
+  const width = [1,.87,1.11,1.04][equipment?.fitted.tires ?? 0];
+  frontHub.scale.set(width, frontScale, frontScale);
+  rearHub.scale.set(width, rearScale, rearScale);
   const rearRadius = rearHub.position.length();
   const rearAngle = Math.asin(rearHub.position.y / rearRadius);
   const eyeLocal = SHOCK_EYE.clone().sub(BB);
@@ -117,7 +128,7 @@ export function createRider(shadowOf = null) {
   const a = V(), b = V(), toe = V();
   function update({
     time = 0, speed = 0, steer = 0, lean = 0, pitch = 0, air = 0, compress = 0,
-    brake = 0, spin = 0, trick = null, pedal = 0, wheel = 0
+    brake = 0, spin = 0, trick = null, pedal = 0, wheel = 0, press = 0, balance = 0
   } = {}) {
     const moving = sat(speed / 7);
     const progress = sat(spin), tuck = sin(PI * progress);
@@ -125,7 +136,7 @@ export function createRider(shadowOf = null) {
     const move = tuck * unloaded;
     const whip = sin(TAU * progress);
     const rebound = sin(time * 8.2) * .008 + sin(wheel * .64) * .005;
-    const compression = sat(compress);
+    const compression = sat(compress+.58*press);
     // Hands and shoes stay constrained to the bike throughout each trick.
     // A whip throws the rear to the side, a tabletop rolls the frame under
     // a counter-leaning torso. Both recover before either tyre is loaded.
@@ -149,12 +160,13 @@ export function createRider(shadowOf = null) {
     // along the steering axis and its brake hose follows the lower joint.
     const travel = (.055 * compression + .009 * brake) * (1 - unloaded);
     bike.position.y = -pivotY - travel;
-    swingarm.rotation.x = rearAngle - Math.asin((rearHub.position.y + travel) / rearRadius);
+    const axleDrop = WHEEL_RADIUS * (1-rearScale);
+    swingarm.rotation.x = rearAngle - Math.asin((rearHub.position.y + travel - axleDrop) / rearRadius);
     a.copy(eyeLocal).applyQuaternion(swingarm.quaternion).add(BB).sub(SHOCK_MOUNT);
     damper.scale.y = damper.scale.z = a.length() / eyeLength;
     damper.quaternion.setFromUnitVectors(eyeAxis, a.normalize());
-    rearHub.rotation.x = -wheel - swingarm.rotation.x;
-    frontHub.rotation.x = -wheel;
+    rearHub.rotation.x = -wheel/rearScale - swingarm.rotation.x;
+    frontHub.rotation.x = -wheel/frontScale;
     steering.quaternion.setFromAxisAngle(STEER_AXIS, handle);
     // Caster changes the effective rolling radius in a turn. Compensate
     // along the stanchions, using the crown and shoulders of the tyre.
@@ -163,7 +175,7 @@ export function createRider(shadowOf = null) {
     const sinRoll = sin(roll), cosRoll = cos(roll);
     const axisY = Math.abs(sinRoll * b.x + cosRoll * b.y);
     const radial = sqrt(max(0, 1 - axisY * axisY));
-    const reach = max(WHEEL_RADIUS * radial + .020 * axisY, .360 * radial + .032 * axisY);
+    const reach = max(WHEEL_RADIUS * frontScale * radial + .020 * axisY, .360 * frontScale * radial + .032 * axisY);
     const height = sinRoll * a.x + cosRoll * a.y + turn.position.y - pivotY;
     const correction = (1 - unloaded) * (reach - height) / max(.5, cosRoll);
     slider.position.copy(STEER_AXIS).multiplyScalar((travel + correction) / STEER_AXIS.y);
@@ -173,8 +185,8 @@ export function createRider(shadowOf = null) {
     const sway = stroll + .035 * lean + .065 * hipDrive;
     const bob = moving * (rebound + cos(pedal * 2) * .007) + .003 * sin(time * 2.33);
     const descent = Math.max(0, -pitch);
-    const hipY = 1.023 + bob - .071 * compression - .071 * move - .019 * brake - .026 * descent;
-    const hipZ = .206 + .073 * brake + .036 * compression + .037 * unloaded - pitch * .082;
+    const hipY = 1.023 + bob - .071 * compression - .071 * move - .019 * brake - .026 * descent - .046 * press;
+    const hipZ = .206 + .073 * brake + .036 * compression + .037 * unloaded - pitch * .082 + .043*balance;
     hip.position.set(sway, hipY, hipZ);
     hip.rotation.set(-.36 - .1 * compression, .038 * cos(pedal) + .08 * hipDrive, -.055 * sin(pedal));
     chest.position.copy(hip.position);
@@ -206,5 +218,14 @@ export function createRider(shadowOf = null) {
   }
   update();
   if(!shadowOf)smoothJoints(mesh);
-  return { root, update };
+  function dispose() {
+    mesh.skeleton.dispose();
+    if (!shadowOf) {
+      mesh.geometry.dispose();
+      mesh.material.roughnessMap?.dispose();
+    }
+    mesh.material.dispose();
+    root.removeFromParent();
+  }
+  return { root, update, dispose };
 }

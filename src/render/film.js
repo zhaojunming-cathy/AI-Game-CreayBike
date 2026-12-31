@@ -39,7 +39,7 @@ const gradeFS=`
 uniform sampler2D colorFrame,depthFrame,glow;
 uniform mat4 recycle,leadToLast;
 uniform vec2 pixel;
-uniform float exposureTime,hit,elapsed;
+uniform float exposureTime,hit,elapsed,sceneLight;
 varying vec2 vUv;
 void main(){
  vec2 p=vUv;
@@ -89,7 +89,7 @@ void main(){
  float v=smoothstep(.06,.66,dot(center,center));
  rgb*=1.-.29*v;
  rgb=mix(rgb,vec3(.33,.037,.01),hit*v*.76);
- gl_FragColor=vec4(max(rgb,0.),1.);
+ gl_FragColor=vec4(max(rgb*sceneLight,0.),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  gl_FragColor.rgb+=vec3(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)*.006;
@@ -104,7 +104,7 @@ export function createFilm(renderer,quality){
  const scratch=new T.WebGLRenderTarget(1,1,{type,depthBuffer:false})
  const last=new T.Matrix4(),vp=new T.Matrix4(),recycle=new T.Matrix4()
  const leadToLast=new T.Matrix4(),travel=new T.Matrix4(),prevLead=new T.Vector3()
- const u={colorFrame:{value:screen.texture},depthFrame:{value:screen.depthTexture},glow:{value:glow.texture},pixel:{value:new T.Vector2()},
+ const u={sceneLight:{value:1},colorFrame:{value:screen.texture},depthFrame:{value:screen.depthTexture},glow:{value:glow.texture},pixel:{value:new T.Vector2()},
           exposureTime:{value:0},elapsed:{value:0},recycle:{value:recycle},leadToLast:{value:leadToLast},hit:{value:0}}
  const useGlow=quality!=='low'&&hdr
  const ortho=new T.OrthographicCamera(-1,1,1,-1,0,1)
@@ -144,5 +144,13 @@ export function createFilm(renderer,quality){
    renderer.setRenderTarget(null);renderer.clear();renderer.render(grade,ortho)
    if(fg)renderer.render(fg,eye)
  }
- return {draw,resize,screen,hdr}
+ function releaseBuffers(){
+   for(const target of [screen,glow,scratch])target.dispose()
+   for(const quad of [down,diffuse,grade]){
+     quad.geometry.dispose()
+     quad.material.dispose()
+   }
+   hasPrev=false
+ }
+ return {draw,resize,screen,hdr,light:u.sceneLight,releaseBuffers}
 }

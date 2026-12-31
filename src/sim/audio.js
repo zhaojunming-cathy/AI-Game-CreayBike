@@ -311,6 +311,15 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
   const hubSlow = loop(bank.slow, 560, 6200)
   const hubFast = loop(bank.fast, 560, 6400)
   const brakes = loop(bank.pads, 370, 6700)
+  const scrub = loop(bank.skid, 140, 5200)
+  const weather = loop(bank.cascade, 680, 7400, .64)
+  // Rolling rate, tyre level, low-pass frequency and loose chip response.
+  const tread = {
+    dirt:[1,1,1850,.85],grass:[.86,.98,1480,.24],gravel:[1.09,1.21,2740,1.66],
+    mud:[.69,1.16,920,.36],wood:[.64,1.22,1240,.05],stone:[1.36,.79,2440,.34],
+    snow:[.83,.89,1550,.16],ice:[1.29,.7,3800,.09],sand:[.71,.91,1600,.19]
+  }
+  let nextTie=0
 
   function play(buffer, gain, pan = 0, rate = 1, delay = 0, echo = false) {
     if (gain < .0001 || voices.size >= 32) return
@@ -346,6 +355,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     releaseVoices()
     cooldown.clear()
     nextMix = nextRock = nextChain = nextBrush = 0
+    nextTie=0
     nextBird = ctx.currentTime + 3.7 + random() * 5
     braking = false
   }
@@ -357,6 +367,17 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     cooldown.set(name, t + (name === 'land' || name === 'hit' ? .105 : .18))
     const a = clamp(intensity, 0, 1.5)
     switch (name) {
+      case 'pump':
+        play(bank.impact,.17*a,.03,.85)
+        play(bank.flyby,.19*a,-.15,1.22,.08)
+        break
+      case 'shortcut':
+        play(bank.flyby,.51,-.67,1.32,0,true)
+        play(bank.flyby,.43,.62,1.85,.115,true)
+        break
+      case 'outer':
+        play(bank.flyby,.36,.45,1.16)
+        break
       case 'jump':
         play(bank.metal, .17 * a, -.14, vary() * .83)
         play(bank.skid, .12 * a, .02, vary() * 1.28)
@@ -407,12 +428,21 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     wind(t, rush * (.8 + .2 * grounded), .68 + .59 * v, -.16 * turn, 1100 + 1840 * v * gust)
     const pressure = (.66 + .39 * flow) * (.51 + .49 * grounded)
     buffeting(t, rush * pressure, .55 + .56 * v, -.24 * turn, 115 + 94 * v)
-    surf(t, .071 + .039 * Math.sin(time * .72) + .023 * smooth(s / 1600), .71, -.31, 1120)
+    const rain=p.weather==='rain',powder=p.weather==='snow'
+    const ambient=p.region===1?.044:p.region===2?.012:p.region===3?.024:.071 + .039 * Math.sin(time * .72) + .023 * smooth(s / 1600)
+    surf(t,ambient,.71,-.31,p.region===1?2150:1120)
+    weather(t,rain?.157:powder?.057:0,rain?1.44:.69,.23,rain?7500:3200)
     falls(t, .42 * nearness ** .82, 1.07, .83 * clamp(water, -1, 1), 930 + 3800 * nearness, .17)
 
     const pace = clamp(speed / 16, .21, 1.81)
     const friction = .062 + .127 * v + .17 * rough + .037 * Math.abs(turn)
-    tyres(t, contact * friction, pace, .074 * turn, 1470 + 2700 * rough, .029)
+    const [rate,level,cutoff,chips]=tread[p.surface]||tread.dirt
+    tyres(t, contact * friction * level, pace*rate, .074 * turn, cutoff+2000*rough, .029)
+    scrub(t,contact*clamp(p.skid||0)*.44,.62+.57*v,.38*turn,1900+2200*v,.039)
+    if(contact>.34&&p.surface==='wood'&&t>=nextTie){
+      play(bank.impact,.075+.064*v,turn*.22,1.55+.1*random())
+      nextTie=t+1.47/Math.max(4,speed)
+    }
     const coast = rolling * (1 - .91 * pedal) * (1 - .51 * brake) * (.09 + .099 * (1 - v))
     const fast = smooth((speed - 9.5) / 4)
     hubSlow(t, coast * Math.sqrt(1 - fast), clamp(speed / 7, .14, 2))
@@ -431,7 +461,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     if (contact > .34 && t >= nextRock) {
       const level = contact * (.028 + .086 * v + .13 * rough) * (.48 + .82 * random())
       const side = random() * 1.18 - .59
-      play(pick(), level, side, .67 + .76 * random())
+      play(pick(), level*chips, side, .67 + .76 * random())
       if (random() < .4 * rough) play(bank.metal, .74 * level, -side * .5, .62 + .35 * random(), .026)
       nextRock = t + (.31 + 1.23 * random()) / (.75 + speed * (.085 + .39 * rough))
     }
@@ -444,7 +474,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
       play(bank.metal, pedal * .073, .21, vary() * .94)
       nextChain = t + vary() / (1.7 + 1.2 * pedal)
     }
-    if (t >= nextBird) {
+    if (t >= nextBird && !rain && !powder && p.region!==3 && p.weather!=='night') {
       const side = random() < .5 ? -.68 : .68
       const level = .023 + .011 * random()
       play(bank.bird, level, side, vary(), 0, true)

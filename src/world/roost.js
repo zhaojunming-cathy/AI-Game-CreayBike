@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {clamp,random,lerp,smooth} from '../math.js'
-import {ground,trackX,trailOffset} from './course.js'
+import {ground,trackX,trailOffset,currentCourse} from './course.js'
 
 // Short-lived straw, grit and a translucent powder component. Each emission
 // owns its launch point in the world and keeps travelling after the wheel lifts.
@@ -14,6 +14,7 @@ export function createRoost(scene,quality){
  geo.setAttribute('speck',new T.InterleavedBufferAttribute(attr,4,0))
  geo.setAttribute('trailData',new T.InterleavedBufferAttribute(attr,4,4))
  const mat=new T.ShaderMaterial({
+   uniforms:{region:{value:0}},
    vertexShader:`
     attribute vec4 speck,trailData;
     varying vec3 style;
@@ -30,6 +31,7 @@ export function createRoost(scene,quality){
       gl_Position=projectionMatrix*view;
     }`,
    fragmentShader:`
+    uniform float region;
     varying vec3 style;
     varying vec2 vCorner;
     void main(){
@@ -44,6 +46,13 @@ export function createRoost(scene,quality){
         color=(style.x<1.5?vec3(.22,.31,.038):vec3(.061,.043,.018))*style.y;
         alpha=style.z*edge;
       }
+      if(region>2.5){
+        color=vec3(.58,.73,.88)*style.y;
+        alpha*=style.x<.5?2.1:.73;
+      }else if(region>1.5){
+        color=mix(vec3(.59,.29,.106),vec3(.29,.102,.037),step(.5,style.x))*style.y;
+        alpha*=style.x<.5?1.45:.87;
+      }
       gl_FragColor=vec4(color,alpha);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -56,7 +65,9 @@ export function createRoost(scene,quality){
  const grains=Array.from({length:capacity},()=>({life:0,born:-5}))
  const wheel=new T.Vector3(),last=new T.Vector3()
  let clock=-1,index=0,amount=0,wasAir=false,rand=random(5129)
- function update({time,s,dt,lead,camera}){
+ function update({time,s,dt,lead,camera,visible=true}){
+   if(!visible){mesh.visible=false;clock=-1;return}
+   mat.uniforms.region.value=currentCourse.route.world
    const x=Math.sin(lead.heading),z=-Math.cos(lead.heading)
    wheel.set(lead.x-.61*x,lead.y-.61*Math.sin(lead.pitch),lead.z-.61*z)
    const d=last.distanceTo(wheel)
@@ -67,7 +78,7 @@ export function createRoost(scene,quality){
    }
    const speed=smooth(3,21,lead.speed)
    const contact=lead.air<.054
-   if(contact&&dt>0&&time>clock){
+   if(contact&&dt>0&&time>clock&&!currentCourse.bridgeAt(-wheel.z)){
      const landing=wasAir?16:0
      amount+=(speed*d*5.1+landing)*capacity/96
      const count=Math.floor(amount)
@@ -98,7 +109,7 @@ export function createRoost(scene,quality){
    for(const g of grains){
      const age=time-g.born
      if(age<0||age>=g.life)continue
-     const z=g.z+g.vz*age,near=-s-z
+     const z=g.z+g.vz*age,near=(camera?.position.z??-s)-z
      if(near<.75)continue
      const x=g.x+g.vx*age,y=g.y+age*(g.vy-.5*g.gravity*age)
      const t=age/g.life,alpha=g.opacity*(1-smooth(.36,1,t))*smooth(.75,2.31,near)

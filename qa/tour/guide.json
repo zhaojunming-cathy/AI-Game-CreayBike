@@ -1,0 +1,32 @@
+{
+  "version": "159.0.8154.113",
+  "widths": [
+    320,
+    390,
+    568,
+    660,
+    800,
+    820,
+    1024,
+    1280,
+    1920
+  ],
+  "courses": 16,
+  "links": [
+    {
+      "id": "mirage",
+      "mode": "style"
+    },
+    {
+      "id": "owls",
+      "mode": "free"
+    },
+    {
+      "id": "tide",
+      "mode": "trial"
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "passed": true
+}

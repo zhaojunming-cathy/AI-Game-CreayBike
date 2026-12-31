@@ -28,20 +28,24 @@ float localVisibility(vec2 size, float intensity, float bias, float radius, vec4
 export function installSunFilter(scene,sun){
  const before='getShadow( directionalShadowMap[ i ],'
  const lights=T.ShaderChunk.lights_fragment_begin
- if(!lights.includes(before))return // preserve Three's native fallback if upgraded
+ if(!lights.includes(before))return ()=>{} // preserve Three's native fallback if upgraded
  const patched=lights.replace(before,'localVisibility(')
  const {x:w,y:h}=sun.shadow.mapSize
  const depth=new T.DepthTexture(w,h,T.UnsignedIntType)
  depth.compareFunction=T.LessEqualCompare
  depth.minFilter=depth.magFilter=T.LinearFilter
  sun.shadow.map=new T.WebGLRenderTarget(w,h,{format:T.RedFormat,type:T.UnsignedByteType,depthTexture:depth})
+ const applied=new WeakSet()
+ function apply(root){
  const receivers=new Set()
- scene.traverse(item=>{
+ root.traverse(item=>{
     if(!item.isMesh)return
     if(item.receiveShadow)receivers.add(item.material)
     if(item.customDepthMaterial)item.customDepthMaterial.colorWrite=false
  })
  for(const mat of receivers){
+   if(applied.has(mat))continue
+   applied.add(mat)
    const compile=mat.onBeforeCompile,cacheKey=mat.customProgramCacheKey()
    mat.onBeforeCompile=function(shader,renderer){
      compile.call(this,shader,renderer)
@@ -51,4 +55,7 @@ export function installSunFilter(scene,sun){
    mat.customProgramCacheKey=()=>cacheKey+'-sun-depth'
    mat.needsUpdate=true
  }
+ }
+ apply(scene)
+ return apply
 }

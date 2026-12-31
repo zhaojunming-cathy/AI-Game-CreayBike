@@ -1,22 +1,25 @@
 import * as T from 'three'
 import {noise,random,TAU,clamp,bell} from '../math.js'
-import {rockData,trackX,ground,widthAt,trailOffset} from './course.js'
+import {rockData,trackX,ground,widthAt,trailOffset,currentCourse} from './course.js'
 
 function screeMaterial(maps){
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.91})
  m.onBeforeCompile=shader=>{
    shader.uniforms.lichen=maps.lichen;shader.uniforms.basalt=maps.basalt
+   shader.uniforms.region=maps.region
    shader.vertexShader='varying vec3 vCrag;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
      #include <begin_vertex>
      vCrag=position;
    `)
-   shader.fragmentShader='uniform sampler2D basalt,lichen; varying vec3 vCrag;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+   shader.fragmentShader='uniform sampler2D basalt,lichen; uniform float region; varying vec3 vCrag;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     vec2 p=vec2(vCrag.x+.58*vCrag.y,vCrag.z-.88*vCrag.y);
     vec3 r=texture2D(lichen,p*.73).rgb;
     vec3 d=texture2D(basalt,p*.39).rgb;
     float growth=smoothstep(.70,.83,r.b);
     diffuseColor.rgb*=mix(vec3(1.),vec3(.47,.66,.22),growth*.91)*pow(d.b+r.b,1.5);
+    if(region==2.)diffuseColor.rgb*=vec3(2.45,.9,.41);
+    if(region==3.)diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.9,1.14,1.25),vec3(.68,.77,.89),smoothstep(.46,.92,(vec4(normalize(vNormal),0.)*viewMatrix).y+d.g*.19));
    `).replace('#include <normal_fragment_maps>',`
      vec2 b=(r.xy-.5)*.75+(d.xy-.5)*.68;
      normal=normalize(normal+mat3(viewMatrix)*vec3(b.x,b.y,b.y));
@@ -59,6 +62,7 @@ export function createBoulders(scene,maps,quality,grove){
       }
    }
    function piece(s,u,size,h,d,shade,level=0){
+     if(currentCourse.bridgeAt(s))return
      const x=trackX(s)+u,y=ground(s,u)-.114*h
      chunk(x,y,-s,size,h,d,level,shade)
    }

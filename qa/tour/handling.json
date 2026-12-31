@@ -1,0 +1,476 @@
+{
+  "inputRate": 30,
+  "sets": 540,
+  "runs": 2160,
+  "rows": [
+    {
+      "route": "tide",
+      "rule": "chase",
+      "bike": "trail",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 96.4,
+      "worst": 99.18
+    },
+    {
+      "route": "tide",
+      "rule": "chase",
+      "bike": "enduro",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 96.06,
+      "worst": 98.96
+    },
+    {
+      "route": "tide",
+      "rule": "chase",
+      "bike": "dh",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        12,
+        96
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 12,
+      "best": 93.8,
+      "worst": 98.22
+    },
+    {
+      "route": "tide",
+      "rule": "chase",
+      "bike": "free",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 97.58,
+      "worst": 100.48
+    },
+    {
+      "route": "tide",
+      "rule": "chase",
+      "bike": "jump",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 98.07,
+      "worst": 100.85
+    },
+    {
+      "route": "creek",
+      "rule": "brake",
+      "bike": "trail",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 72.05,
+      "worst": 74.48
+    },
+    {
+      "route": "creek",
+      "rule": "brake",
+      "bike": "enduro",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 71.83,
+      "worst": 74.09
+    },
+    {
+      "route": "creek",
+      "rule": "brake",
+      "bike": "dh",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        18,
+        90
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 18,
+      "best": 70.39,
+      "worst": 74.09
+    },
+    {
+      "route": "creek",
+      "rule": "brake",
+      "bike": "free",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 73.15,
+      "worst": 75.68
+    },
+    {
+      "route": "creek",
+      "rule": "brake",
+      "bike": "jump",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 73.18,
+      "worst": 75.8
+    },
+    {
+      "route": "mirage",
+      "rule": "style",
+      "bike": "trail",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 71.72,
+      "worst": 74.18,
+      "maxPoints": 2320,
+      "minPoints": 2000
+    },
+    {
+      "route": "mirage",
+      "rule": "style",
+      "bike": "enduro",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 71.58,
+      "worst": 74.17,
+      "maxPoints": 2280,
+      "minPoints": 2080
+    },
+    {
+      "route": "mirage",
+      "rule": "style",
+      "bike": "dh",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 69.93,
+      "worst": 72.48,
+      "maxPoints": 2320,
+      "minPoints": 1920
+    },
+    {
+      "route": "mirage",
+      "rule": "style",
+      "bike": "free",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 72.21,
+      "worst": 74.9,
+      "maxPoints": 2480,
+      "minPoints": 2000
+    },
+    {
+      "route": "mirage",
+      "rule": "style",
+      "bike": "jump",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        24,
+        84
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 72.83,
+      "worst": 75.48,
+      "maxPoints": 2320,
+      "minPoints": 1280
+    },
+    {
+      "route": "summit",
+      "rule": "chase",
+      "bike": "trail",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 98.99,
+      "worst": 100.3
+    },
+    {
+      "route": "summit",
+      "rule": "chase",
+      "bike": "enduro",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 98.56,
+      "worst": 100.03
+    },
+    {
+      "route": "summit",
+      "rule": "chase",
+      "bike": "dh",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 96.38,
+      "worst": 97.62
+    },
+    {
+      "route": "summit",
+      "rule": "chase",
+      "bike": "free",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 100.34,
+      "worst": 101.63
+    },
+    {
+      "route": "summit",
+      "rule": "chase",
+      "bike": "jump",
+      "count": 108,
+      "passes": 108,
+      "stars": [
+        0,
+        0,
+        0,
+        108
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "best": 100.73,
+      "worst": 102.17
+    }
+  ],
+  "invalid": [],
+  "controls": {
+    "no-input": {
+      "career": [
+        47,
+        0,
+        1,
+        0
+      ],
+      "challenge": [
+        32,
+        0,
+        0,
+        0
+      ],
+      "style": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "falls": 0,
+      "hits": 63,
+      "misses": 368,
+      "count": 96
+    },
+    "pedal-only": {
+      "career": [
+        46,
+        2,
+        0,
+        0
+      ],
+      "challenge": [
+        32,
+        0,
+        0,
+        0
+      ],
+      "style": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "falls": 145,
+      "hits": 168,
+      "misses": 420,
+      "count": 96
+    },
+    "keys-10Hz": {
+      "career": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "challenge": [
+        0,
+        0,
+        0,
+        32
+      ],
+      "style": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "count": 96
+    },
+    "analog-30Hz": {
+      "career": [
+        0,
+        0,
+        0,
+        48
+      ],
+      "challenge": [
+        0,
+        0,
+        0,
+        32
+      ],
+      "style": [
+        0,
+        0,
+        0,
+        16
+      ],
+      "falls": 0,
+      "hits": 0,
+      "misses": 0,
+      "count": 96
+    }
+  }
+}

@@ -15,7 +15,7 @@ const profiles = {
   glass: [.12, .42], paint: [.30, .24], ink: [.51, .14]
 };
 
-export function makeBuilder() {
+export function makeBuilder(palette = null) {
   const pos = [], rgb = [], tex = [], joints = [], weights = [], indices = [];
   const bones = [], materials = [], paintCache = new Map();
   let bone = -1, jointOrigin = V();
@@ -30,7 +30,7 @@ export function makeBuilder() {
   function paint(color, finish = 'cloth') {
     const key = color * 16 + Object.keys(profiles).indexOf(finish);
     if (!paintCache.has(key)) {
-      const c = new THREE.Color(color);
+      const c = new THREE.Color(palette?.get(color) ?? color);
       let index = materials.indexOf(finish);
       if (index < 0) index = materials.push(finish) - 1;
       paintCache.set(key, { r: c.r, g: c.g, b: c.b, index });

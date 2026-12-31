@@ -5,7 +5,7 @@ import {lerp} from '../math.js'
 // simulation ticks, reuse the integrator on an isolated copy. Interpolation
 // towards this projection doesn't add a full tick of control latency. The
 // prediction is discarded on each new input, including on a 240 Hz display.
-const continuous=['s','u','height','speed','du','lean','steer','air','vy','compress','pedal','brake','rough','fallTime','hit','boost']
+const continuous=['s','u','height','speed','du','lean','steer','air','vy','compress','pedal','brake','rough','fallTime','hit','boost','press','balance','skid','rear','charge']
 export function displayPose(){
  const scratch=new Race()
  const state=Object.keys(scratch).filter(k=>k!=='emit'&&k!=='splits')
@@ -33,6 +33,8 @@ export function displayPose(){
          visible.time=r.time+offset
          visible.grounded=r.grounded
          visible.side=r.side
+         visible.stunt=r.stunt
+         visible.spin=r.stunt===scratch.stunt?lerp(r.spin,scratch.spin,t):r.spin
          for(const k of continuous)visible[k]=lerp(r[k],scratch[k],t)
          // Don't show boosts or vertical impulses before the event fires.
          if(scratch.gate!==r.gate){visible.boost=r.boost;visible.speed=r.speed}

@@ -12,11 +12,13 @@ export const STEER_AXIS = V(0, .902, .43).normalize();
 export const GRIP = V(.335, 1.008, -.36);
 const { cos, sin } = Math;
 
-export function buildBike(g, joints) {
+export function buildBike(g, joints, equipment = null) {
   const { bind, paint, rod, sweep, cable, rim, brick, loft, oval } = g;
   const tire = paint(0x343232, 'tire'), tread = paint(0x393735, 'tire');
   const amber = paint(0xe3b046, 'ink'), brand = paint(0xdcded7, 'ink');
-  const gum = paint(0x977549, 'hide'), ring = paint(0x15191c, 'resin');
+  const fit = equipment?.fitted || {};
+  const compound = fit.tires || 0;
+  const gum = paint([0x977549,0x373b40,0x594338,0x60646c][compound], 'hide'), ring = paint(0x15191c, 'resin');
   const steel = paint(0x9ca7ab, 'metal'), disc = paint(0xc2cccd, 'metal');
   const carbon = paint(0x242932, 'resin'), graphite = paint(0x3a434b, 'anodized');
   const spoke = paint(0x686c72, 'metal'), black = paint(0x11151c, 'tire');
@@ -38,11 +40,18 @@ export function buildBike(g, joints) {
       [-.014, .279, ring], [-.019, .298, carbon], [-.020, .313, graphite],
       [.020, .313, graphite], [.019, .298, carbon], [.014, .279, ring], [-.014, .279, ring]
     ], 56);
-    for (let i = 0; i < 52; i++) {
-      const a = i * TAU / 52, s = i % 2 ? -1 : 1;
-      brick(ringAt(s * .005, .362, a), [.032, .008, .014], tire, a, s * .25);
+    const count = [52,44,38,52][compound];
+    for (let i = 0; i < count; i++) {
+      const a = i * TAU / count, s = i % 2 ? -1 : 1;
+      if(compound===2) {
+        for (const j of [-1,1])brick(ringAt(j*.012,.361,a),[.021,.015,.023],tread,a,-j*.41);
+      } else if(compound!==1)brick(ringAt(s * .005, .362, a), [.032, .008, .014], tire, a, s * .25);
       const b = a + .057;
-      brick(ringAt(s * .025, .354, b), [.015, .013, .020], tread, b, s * -.21);
+      brick(ringAt(s * .025, .354, b), [.015, compound===2?.02:.013, .020], tread, b, s * -.21);
+      if(compound===3){
+        brick(ringAt(s*.025,.362,b),[.007,.004,.008],disc,b);
+        brick(ringAt(-s*.009,.367,a),[.006,.004,.007],disc,a);
+      }
     }
     for (const s of [-1, 1]) {
       for (let i = 0; i < 3; i++) {
@@ -50,7 +59,7 @@ export function buildBike(g, joints) {
         const sideMark = (r, w, start, arc, mat) => rim([
           [s * r[0], r[1] + s * w, mat], [s * r[0], r[1] - s * w, mat]
         ], 4, start, arc);
-        sideMark([.0325, .333], .005, a, .26, amber);
+        sideMark([.0325, .333], .005, a, .26, compound===3?disc:amber);
         sideMark([.0325, .333], .005, a + .29, .052, amber);
         sideMark([.0205, .301], .007, a + .72, .21, brand);
         sideMark([.0205, .301], .007, a + .97, .04, flash);
@@ -79,17 +88,25 @@ export function buildBike(g, joints) {
   }
   bind(bike);
   const seat = [0, .724, .271];
+  const topRise = ({trail:0,enduro:-.024,dh:-.068,free:-.086,jump:-.12})[equipment?.id] ?? 0;
   // Moulded front triangle and rocker. Shapes deliberately taper at welds.
   sweep([
     [0, .796, -.432], [0, .741, -.407], [0, .394, .011], [0, .341, .122], BB
   ], [[.047, .037], [.038, .05], [.032, .045], [.033, .039], [.036, .032]], frame, 12, true, .62);
-  sweep([seat, [0, .717, .227], [0, .806, -.261], [0, .866, -.405]],
+  sweep([seat, [0, .717 + topRise, .227], [0, .806 + topRise*.55, -.261], [0, .866, -.405]],
     [[.027, .026], [.023, .023], [.022, .028], [.033, .038]], frame, 10, true, .65);
   sweep([BB, [0, .427, .215], [0, .63, .236], seat],
     [[.033, .04], [.031, .032], [.026, .024], [.024, .022]], frame, 10, true, .63);
   rod([0, .758, -.451], [0, .928, -.369], [.047, .035], frame, 12);
   rod([0, .889, -.387], [0, .910, -.377], .037, flash, 12);
   rod([-.064, BB.y, BB.z], [.064, BB.y, BB.z], .047, clamp, 14);
+  if (equipment?.id === 'dh' || equipment?.id === 'enduro') {
+    sweep([[0,.737,-.361],[0,.671,-.226],[0,.625,-.109]], [.025,.029,.016], frame, 10);
+    rod([0,.622,-.111],SHOCK_MOUNT,.018,steel,9);
+  }
+  if (equipment?.id === 'free' || equipment?.id === 'jump') {
+    rod([0,.574,.232],[0,.387,.05],.021,frame,10);
+  }
   for (const s of [-1, 1]) {
     bind(swingarm, BB);
     const dropout = [.075 * s, WHEEL_RADIUS, HALF_BASE];
@@ -111,6 +128,17 @@ export function buildBike(g, joints) {
   rod(SHOCK_EYE, SHOCK_MOUNT, .016, stanchion, 10);
   rod([0, .562, -.113], [0, .58, .062], .037, clamp, 10);
   rod([0, .57, -.024], [0, .575, .026], .038, flash, 10);
+  if (equipment?.id==='dh' || equipment?.id==='free' || fit.suspension===2) {
+    const coil = [];
+    for(let k=0;k<=80;k++){
+      const t=k/80, a=t*TAU*6.5;
+      coil.push([.043*cos(a),.564+t*.018+.043*sin(a),-.087+.159*t]);
+    }
+    sweep(coil,.0065,fit.suspension===2?paint(0xeb603a,'anodized'):stanchion,6);
+  } else if (fit.suspension===1) {
+    rod([0,.561,-.108],[0,.575,.038],.046,graphite,16);
+    rod([0,.573,.014],[0,.574,.029],.047,stanchion,16);
+  }
   bind(bike);
   rod([0, .714, .27], [0, .817, .298], .016, graphite, 10);
   rod([0, .71, .268], [0, .741, .277], .025, carbon, 10);
@@ -143,6 +171,7 @@ export function buildBike(g, joints) {
   }
   bind(swingarm, BB);
   sweep([[-.064, .448, .52], [-.055, .445, .545], [-.047, .418, .532]], [.015, .025, .019], clamp, 8);
+  if(fit.brakes===1)brick([-.059,.441,.544],[.039,.041,.058],stanchion,.67);
   rod([-.071, .441, .54], [-.033, .441, .54], .01, graphite, 8);
   cable([[-.04, .447, .554], [-.055, .566, .387], [-.03, .679, .247], [-.03, .783, -.22], [-.046, .827, -.35]], .0038, black, 12, 5, { from: 6, joint: bike });
   bind(steering, HEAD);
@@ -161,8 +190,13 @@ export function buildBike(g, joints) {
   sweep([[-.062, .452, -.585], [-.05, .428, -.532], [-.049, .406, -.51]], [.014, .024, .019], clamp, 8);
   rod([-.065, .448, -.544], [-.033, .448, -.544], .011, graphite, 8);
   rod([-.063, .424, -.517], [-.033, .424, -.517], .009, graphite, 8);
+  if(fit.brakes===1)brick([-.055,.435,-.534],[.037,.041,.064],stanchion,-.63);
   bind(steering, HEAD);
   rod([-.079, .855, -.419], [.079, .855, -.419], .032, graphite, 10);
+  if (equipment?.id === 'dh') {
+    rod([-.084,.925,-.382],[.084,.925,-.382],.025,carbon,12);
+    for (const side of [-1,1]) rod([.063*side,.843,-.426],[.063*side,.944,-.376],.02,stanchion,12);
+  }
   rod([0, .915, -.373], [0, 1.004, -.331], .019, carbon, 10);
   rod([0, .992, -.338], [0, .986, -.396], .027, graphite, 9);
   sweep([[-.39, 1.008, -.352], [-.205, 1.007, -.38], [-.101, .986, -.396],

@@ -112,5 +112,5 @@ export function makeHeadlands(scene,quality,horizon,field){
   cliffs.name='Windward • distant capes';
   cliffs.renderOrder=1000;
   scene.add(cliffs);
-  return {dispose(){scene.remove(cliffs);terrain.dispose();material.dispose();}};
+  return {cliffs,dispose(){scene.remove(cliffs);terrain.dispose();material.dispose();}};
 }

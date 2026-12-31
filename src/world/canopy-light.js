@@ -24,8 +24,10 @@ const vertexProjection=/* glsl */`
 const shadowCode=/* glsl */`
   uniform highp sampler2DShadow uIslandDepth;
   uniform vec3 uIslandPixel;
+  uniform float uCoastal;
   varying vec3 vIslandShadow;
   float islandVisibility(){
+    if(uCoastal<.5)return 1.;
     vec3 q=vIslandShadow;
     // Account for the slope in shadow texels. A fixed offset makes narrow
     // pillars stripe at glancing angles, and lifts trees off flatter ground.
@@ -80,7 +82,7 @@ export function islandShadows(scene,quality){
     .5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1
   ).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse)
   const bound=new WeakSet()
-  const uniforms={uIslandShadow:{value:matrix},uIslandDepth:{value:null},uIslandPixel:{value:new T.Vector3()}}
+  const uniforms={uIslandShadow:{value:matrix},uIslandDepth:{value:null},uIslandPixel:{value:new T.Vector3()},uCoastal:{value:1}}
   let target
   function shade(material,foliage=false,playerPosition=null,weather=null){
     if(Array.isArray(material)){for(const m of material)shade(m,foliage,playerPosition,weather);return}
@@ -167,5 +169,5 @@ export function islandShadows(scene,quality){
   function shadeCockpit(material,playerPosition,weather){
     shade(material,false,playerPosition,weather)
   }
-  return {shade,shadeCockpit,bake,dispose(){target?.dispose()}}
+  return {shade,shadeCockpit,bake,coastal:uniforms.uCoastal,dispose(){target?.dispose()}}
 }

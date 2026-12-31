@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>四山骑行手册 · 云脊速降</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 56 36"><path fill="currentColor" stroke="none" d="M0 33 24 3h9L9 33zm14 0L38 3l17 30H34l5-6h5l-7-12-14 18z"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6h12v12"/></symbol>
+  <symbol id="flip" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip" href="#photoTitle">跳到路线介绍</a>
+<header>
+  <div class="wrap bar">
+    <div class="title"><svg><use href="#brand"/></svg><b>CLOUDBREAK</b><span>骑行手册</span></div>
+    <button id="learn">操作指南</button>
+    <a class="camp" href="./Cloudbreak.html">进入营地 <svg><use href="#link"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <nav id="regions" aria-label="选择山地"></nav>
+  <div class="index">
+    <section class="hero" aria-label="当前路线">
+      <img id="scene" alt="">
+      <button id="zoom" aria-label="看大图"><svg><use href="#expand"/></svg></button>
+      <div class="cap">
+        <p id="number"></p>
+        <h1 id="photoTitle" tabindex="-1"></h1>
+        <p id="feature"></p>
+      </div>
+    </section>
+    <aside>
+      <nav id="trails" aria-label="选择路线"></nav>
+      <div class="go">
+        <label for="mode">出发方式</label>
+        <select id="mode"><option value="trial">个人计时</option><option value="style">花式赛</option><option value="free">自由骑行</option></select>
+        <a id="ride" href="./Cloudbreak.html">前往赛前准备 <svg><use href="#link"/></svg></a>
+      </div>
+    </aside>
+  </div>
+  <div id="stats"></div>
+  <div class="plan">
+    <section aria-labelledby="profileTitle" class="profile">
+      <h2 id="profileTitle">沿途路标</h2>
+      <div id="filters" role="group" aria-label="筛选路标"></div>
+      <figure id="chart" aria-label="路线剖面，纵轴为距离终点的相对高度">
+        <svg id="profile" aria-hidden="true"></svg>
+        <input id="position" type="range" min="0" max="100" value="0" aria-label="沿路线选择路标">
+      </figure>
+      <div class="scale"><span id="start"></span><span id="end"></span></div>
+      <div class="point">
+        <button id="prev" aria-label="上一处路标"><svg><use href="#flip"/></svg></button>
+        <output id="description" for="position"></output>
+        <button id="next" aria-label="下一处路标"><svg><use href="#flip"/></svg></button>
+      </div>
+      <p id="surface"></p>
+    </section>
+    <section class="bike">
+      <h2>推荐配车</h2>
+      <div class="model"></div>
+      <div id="parts"></div>
+      <div id="bars"></div>
+      <p id="tip"></p>
+    </section>
+  </div>
+  <section class="events">
+    <h2>赛事目标</h2>
+    <p>达到目标并完赛即可得一星。计时项目争二星要在限时内不摔车，三星还要全门零罚时。</p>
+    <div id="races"></div>
+    <div class="freestyle">
+      <div><h3>花式赛</h3><p>在黄箭头处起跳。甩尾 100 分，转体 240 分。平稳落地加 40 分，相邻坡换招加 50 分。每坡仅计一次。</p></div>
+      <div id="scores"></div>
+      <a id="style" href="./Cloudbreak.html">挑战花式赛 <svg><use href="#link"/></svg></a>
+    </div>
+  </section>
+  <div class="paging">
+    <button id="before"><svg><use href="#flip"/></svg><span></span></button>
+    <span id="current"></span>
+    <button id="after"><span></span><svg><use href="#flip"/></svg></button>
+  </div>
+</main>
+<footer class="wrap">
+  <p>云脊速降　/　四山巡回　·　2.0</p>
+  <p>手册与 Cloudbreak.html 放在同一目录即可离线使用。跳转只预选路线和玩法，配件请在车库调整。</p>
+  <p>浏览器可能按路径分别保存进度。换设备或移动文件前，请在「档案」导出存档。</p>
+  <details><summary>第三方许可</summary><pre><!--LICENSE--></pre></details>
+</footer>
+<dialog id="controls" aria-labelledby="helpTitle">
+  <div><h2 id="helpTitle">骑行操作</h2><button aria-label="关闭操作指南"><svg><use href="#close"/></svg></button></div>
+  <p>进入营地后按 Enter 开始。轻点方向键校正，瞄准两面橙旗之间的空隙。第一关只需骑到终点。</p>
+  <table>
+    <thead><tr><th>动作</th><th>键盘默认</th><th>手柄</th></tr></thead>
+    <tbody>
+      <tr><td>转向</td><td>A / D</td><td>左摇杆</td></tr>
+      <tr><td>踩踏 / 刹车</td><td>W / S</td><td>RT / LT</td></tr>
+      <tr><td>后刹</td><td>X</td><td>RB</td></tr>
+      <tr><td>压车 / 起跳</td><td>左 Shift / 空格</td><td>B / A</td></tr>
+      <tr><td>低头 / 抬头</td><td>Q / E</td><td>右摇杆前后</td></tr>
+      <tr><td>甩尾</td><td>Z</td><td>LB</td></tr>
+      <tr><td>360° 转体</td><td>左 Shift + Z</td><td>B + LB</td></tr>
+      <tr><td>切视角</td><td>V</td><td>X</td></tr>
+      <tr><td>暂停 / 重试</td><td>P / R</td><td>菜单 / Y</td></tr>
+    </tbody>
+  </table>
+  <h3>起跳与落地</h3>
+  <p>接近坡顶时按住压车蓄力，黄箭头处按起跳，离地后出招。短跳用甩尾，转体需要更长的腾空时间。着地前收招，调整车头顺着落坡方向。H 可隐藏比赛信息。</p>
+  <p>遇到「主动起跳并平稳落地」时要亲自按下起跳键，尽量顺坡落地。自然腾空不计入这项目标。</p>
+  <h3>精准过门</h3>
+  <p>瞄准绿色菱形，从两条绿线之间通过。擦着旗杆过门只计普通门数。在「反向入弯」中，四次过门里要有两次精准命中。分段表会用 ◆ 标出来，点门号可以单练。</p>
+  <h3>鼠标与触屏</h3>
+  <p>鼠标左键拖动转向，轻点起跳，中键踩踏，右键刹车。手机横屏时，左手拖动转向，右手在踩踏和制动间滑动。在制动键上滑可以后刹。按压车再滑到起跳，离地后上下滑动调姿，左划甩尾、右划转体。</p>
+  <h3>选线与复盘</h3>
+  <p>橙线较窄，成功通过会加速。蓝线更宽。漏门罚 2 秒，撞石罚 1 秒，摔车罚 3 秒。结算时查看分段成绩，点选要练习的旗门。按 V 或在设置里减弱晃动，可缓解镜头不适。</p>
+</dialog>
+<dialog id="full" aria-label="路线实机截图">
+  <button aria-label="关闭大图"><svg><use href="#close"/></svg></button>
+  <img alt="">
+</dialog>
+<noscript>请用已启用 JavaScript 的浏览器打开。</noscript>
+<script>
+'use strict'
+const data=/*DATA*/
+/*JS*/
+</script>
+</body>
+</html>

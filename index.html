@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
- <meta name="theme-color" content="#142024"><meta name="description" content="骑过云海、瀑布和天然石拱。第一人称山脊自行车速降计时赛。">
- <title>云脊速降 · Cloudbreak</title>
+ <meta name="theme-color" content="#142024"><meta name="description" content="从海岸花坡到冰川山口，骑过四座山。山地车速降、生涯、计时、花式和远征。">
+ <title>云脊速降 · 四山巡回 | Cloudbreak</title>
  <style>@layer boot{html{background:#182f37}body{visibility:hidden}}</style>
  <link rel="icon" type="image/svg+xml" href="./mark.svg">
  <script type="module">
@@ -22,6 +22,7 @@
    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l1-2h6l1 2h4q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" stroke-width="2" fill="currentColor"/></symbol>
    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h7m4 0h5"/><circle cx="11" cy="7" r="2.4"/><circle cx="13" cy="17" r="2.4"/></symbol>
    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.1 8.1 0 1 1 1.6 6"/></symbol>
@@ -30,6 +31,20 @@
    <symbol id="i-up" viewBox="0 0 24 24"><path d="M4 19h16M6 10l6-6 6 6m-6-6v11"/></symbol>
    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-5 9 4 15-1v9c-6 5-10-4-15 1"/></symbol>
+   <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="M5 16l4-8h7l-5 8H5m6 0L8 6H6m13 10L15 4h3"/></symbol>
+   <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M1 20L10 4l4 7 3-5 6 14zM7 9l3 2 2-1m2 1 3 5"/></symbol>
+   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 3v5m-4 1h8"/></symbol>
+   <symbol id="i-rider" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/></symbol>
+   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+   <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></symbol>
+   <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 9v5l3 1m-6-13h6m-3 0v4m6 1 2-2"/></symbol>
+   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></symbol>
+   <symbol id="i-compress" viewBox="0 0 24 24"><path d="M5 6l7 6 7-6M5 12l7 6 7-6M4 22h16"/></symbol>
+   <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 20v-8a5 5 0 015-5h10m-5-5 5 5-5 5"/></symbol>
+   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1.2 7L12 18l-6.2 3L7 14 2 9l7-1z" fill="currentColor"/></symbol>
+   <symbol id="i-replay" viewBox="0 0 24 24"><path d="M2 10a10 10 0 111 7M2 4v6h6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+   <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M8 17c-4-1-6-3-6-5 0-3 4-5 10-5s10 2 10 5c0 2-3 4-8 5m3-4-4 4 4 3"/></symbol>
  </svg>
  <main id="app">
    <canvas id="game" aria-label="第一人称山地自行车赛道"></canvas>
@@ -37,60 +52,94 @@
    <div id="loading"><svg><use href="#logo"/></svg><span id="loadingTitle">正在加载风岬线</span><progress value="0" max="1" id="loadingProgress"></progress><button hidden id="retry">重新加载</button></div>
    <div id="identity"><svg><use href="#logo"/></svg><div><b>CLOUDBREAK</b><span>云脊速降</span></div></div>
    <nav id="actions" aria-label="游戏设置">
+     <button class="round" id="switchView" aria-label="切换到跟车视角"><svg><use href="#i-camera"/></svg></button>
      <button class="round" id="sound" title="声音 M" aria-label="关闭声音"><svg><use href="#i-volume"/></svg></button>
      <button class="round" id="expand" title="全屏 F" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
      <button class="round" id="settings" title="操作与画质" aria-label="操作与画质"><svg><use href="#i-settings"/></svg></button>
      <button class="round" id="pause" title="暂停 P" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
    </nav>
-   <section id="start" aria-label="出发">
-     <div class="start-caption"><span>风岬线</span><i></i><span class="latin" id="length">1.87 KM</span><i></i><span>10 道旗门</span></div>
-     <button class="primary" id="go"><svg><use href="#i-play"/></svg><span>开始骑行</span><kbd id="enter">Enter</kbd></button>
-     <div class="guide desktop"><span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 踩踏</span><span><kbd>S</kbd> 刹车</span><span><kbd>空格</kbd> 起跳</span></div>
-     <div class="guide mobile">左侧滑动转向，右侧踩踏、刹车和起跳</div>
+   <section id="start" aria-label="营地">
+     <div class="mountain-intro">
+       <div id="startChapter"></div>
+       <h1 id="startName">初见云海</h1>
+       <div class="start-caption"><span id="routeName">风岬线</span><i></i><span class="latin" id="length"></span><i></i><span id="startFlags"></span></div>
+       <button class="primary" id="go"><svg><use href="#i-play"/></svg><span id="goText">开始生涯</span><kbd id="enter">Enter</kbd></button>
+       <div class="guide desktop" id="shortcuts"></div>
+       <div class="guide mobile">左侧滑动转向，右手控制踏板和起跳</div>
+     </div>
+     <nav id="campNav" aria-label="骑行菜单"></nav>
    </section>
+   <section id="hub" hidden aria-label="巡回菜单">
+     <header class="hub-head"><button class="round" id="leaveHub" aria-label="返回营地"><svg><use href="#i-back"/></svg></button><nav id="hubNav" aria-label="比赛和装备"></nav><div id="totalStars"></div></header>
+     <div id="hubContent"></div>
+   </section>
+   <div id="toast" hidden role="status"></div>
+   <input type="file" id="loadProfile" accept=".json,application/json" hidden>
    <section id="hud" aria-label="骑行信息">
      <div id="velocity"><strong id="speed">0</strong><span>KM/H</span></div>
      <div id="course">
        <div class="track-text"><div class="checkpoint"><svg><use href="#i-flag"/></svg><span id="checked">0 / 10</span></div><span id="timer">00:00.00</span><span id="meters"></span></div>
-       <div class="line"><i id="trail"></i><div id="ticks"></div></div>
+       <div class="line"><i id="trail"></i><div id="ticks"></div><i id="opponent" aria-hidden="true" hidden></i></div>
      </div>
+     <div id="rideContext"><strong id="rideName"></strong><span id="rideGoal"></span><span id="rideSecondary"></span></div>
+     <div id="contact"><span id="surface"></span><span id="handling"></span><div id="preload"><i></i></div></div>
+     <div id="instruction"></div><div id="paceNote"></div>
      <div id="alert" role="status"></div>
      <div id="edgeWarning">回到脊线</div>
    </section>
    <div id="mobileControls" class="mobile">
      <div id="stick" aria-label="左右滑动转向"><span>‹</span><b></b><span>›</span></div>
      <div class="buttons">
+      <button data-action="pump" aria-label="压车"><svg><use href="#i-compress"/></svg>压车</button>
       <button data-action="brake" aria-label="刹车"><svg><use href="#i-brake"/></svg>刹车</button>
       <button data-action="jump" aria-label="起跳"><svg><use href="#i-up"/></svg>起跳</button>
       <button data-action="pedal" aria-label="踩踏"><svg><use href="#i-skip"/></svg>踩踏</button>
      </div>
    </div>
+   <div id="replayControls" hidden>
+     <div class="replay-header"><button class="round" id="exitReplay" aria-label="退出回放"><svg><use href="#i-back"/></svg></button><span id="replayName"></span></div>
+     <div class="replay-bar"><button id="playReplay">暂停</button><span class="latin" id="replayClock"></span><input type="range" min="0" value="0" step="0.01" id="scrub" aria-label="回放进度">
+       <button id="rateReplay">1×</button><button id="cameraReplay">跟拍</button><button id="highlight">精彩腾空</button></div>
+   </div>
    <div id="panelWrap" hidden>
     <section class="panel" id="pausePanel" hidden>
-      <div class="overline">RIDE PAUSED</div><h1>已暂停</h1>
+      <div class="overline" id="pauseTitle"></div><h1>已暂停</h1>
       <div class="stats"><div><b id="atDistance"></b><span>已骑行</span></div><div><b id="atGate"></b><span>通过旗门</span></div><div><b id="atTime"></b><span>当前计时</span></div></div>
       <button class="primary" id="continue"><svg><use href="#i-play"/></svg>继续骑行</button>
-      <div class="extras"><button id="again">重新开始</button><button id="help">操作设置</button><button id="home">回到起点</button></div>
+      <div class="extras"><button id="again">重新开始</button><button id="help">操作设置</button><button id="home">返回营地</button></div>
     </section>
     <section class="panel" id="finishPanel" hidden>
+      <div id="ceremony"></div>
       <div class="overline" id="medal">风岬线 · 完赛</div><h1 id="result">00:00.00</h1>
       <p class="best" id="record"></p>
-      <div class="stats"><div><b id="finalGate"></b><span>通过旗门</span></div><div><b id="top"></b><span>极速 km/h</span></div><div><b id="longest"></b><span>最远飞跃 m</span></div></div>
+      <div class="stats"><button id="openSplits"><b id="finalGate"></b><span>分段成绩 <svg><use href="#i-chevron"/></svg></span></button><div><b id="top"></b><span>极速 km/h</span></div><div><b id="longest"></b><span>最远飞跃 m</span></div></div>
       <p class="breakdown" id="penalties"></p>
-      <button class="primary" id="restart"><svg><use href="#i-reset"/></svg>再骑一次</button><button id="toStart" class="link">回到起点</button>
+      <div id="lesson"></div>
+      <div class="result-buttons"><button class="primary" id="restart"><svg><use href="#i-reset"/></svg>再骑一次</button><button class="primary" id="advance">下一关</button></div>
+      <div class="extras"><button id="watch"><svg><use href="#i-replay"/></svg>回放</button><button id="practice">分段练习</button><button id="toStart">返回营地</button></div>
+    </section>
+    <section class="panel" id="splitPanel" hidden aria-label="分段成绩">
+      <header><button class="round" id="closeSplits" aria-label="返回成绩"><svg><use href="#i-back"/></svg></button>
+        <h1>分段成绩</h1><span id="splitTotal"></span></header>
+      <p id="splitHint"></p>
+      <div class="split-row split-heading"><span>旗门</span><span>本段用时</span><span>对比纪录</span><span>累计</span><span></span></div>
+      <div id="splitRows"></div>
+      <div id="rideDetails"></div>
     </section>
     <section class="panel" id="helpPanel" hidden>
       <button id="closeHelp" class="round" aria-label="返回"><svg><use href="#i-close"/></svg></button>
       <div class="overline">CLOUDBREAK</div><h1>操作设置</h1>
-      <p>跟随红衣骑手，穿过橙色旗门，以最短时间抵达终点。过门会短暂加速。漏门加 2 秒，撞石加 1 秒，滑落加 3 秒并自动复位。</p>
-      <p>90 秒内零罚时夺金，105 秒内获银牌，120 秒内获铜牌。</p>
-      <dl class="desktop">
-       <dt>转向</dt><dd>A / D 或左右键，也可按住鼠标左右拖动</dd>
-       <dt>踩踏 / 刹车</dt><dd>W / S 或上下键，鼠标中键 / 右键</dd>
-       <dt>跳跃</dt><dd>空格或轻点画面，快速越坡自动起跳</dd>
-       <dt>快捷键</dt><dd>P 暂停　R 重来　H 隐藏信息　M 声音　F 全屏</dd>
-      </dl>
-      <p class="mobile">用左拇指左右滑动转向，右手按住踩踏或刹车，点击起跳。快速越坡时会自动起跳。</p>
+      <p id="instructions">穿过橙色旗门获得加速。漏门加 2 秒，撞石加 1 秒，滑落加 3 秒。橙色岔路有额外加速，蓝色岔路较稳。</p>
+      <div id="controlsHelp"></div>
+      <p>手柄用左摇杆转向，右摇杆前后移重心。RT 踩踏，LT 制动，RB 后刹，A 起跳，B 压车，X 切换视角，Y 重试，菜单键暂停。空中按 LB 甩尾，按住 B 再按 LB 转体。</p>
+      <p class="mobile">左手滑动转向，右手可在踩踏和刹车之间滑动。按住压车，向右滑到起跳。起跳后上下滑动调姿，左滑甩尾，右滑转体。按住刹车上滑切换后刹。</p>
+      <label id="assistLabel">转向与落地辅助<select id="assist"><option value="easy">轻松</option><option value="standard">标准</option><option value="pro">进阶</option></select></label>
+      <label>自动踩踏<input type="checkbox" id="autoPedal"></label>
+      <label>骑行视角<select id="viewMode"><option value="first">第一人称</option><option value="chase">跟车</option></select></label>
+      <label>显示红衣领骑员<input type="checkbox" id="showGuide"></label>
+      <label>显示个人最佳幽灵<input type="checkbox" id="showGhost"></label>
+      <label>转向灵敏度<input type="range" min="60" max="130" value="100" id="sensitivity"><output id="gain"></output></label>
+      <label>手柄震动<input type="checkbox" id="rumble"></label>
       <label id="qualityLabel">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="medium">均衡</option><option value="low">省电</option></select></label>
       <label><span>方形画幅 1∶1　<kbd class="desktop">C</kbd></span><input type="checkbox" id="square"></label>
       <label>减弱镜头晃动和拖影<input type="checkbox" id="steady"></label>

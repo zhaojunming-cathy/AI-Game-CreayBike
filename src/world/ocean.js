@@ -145,7 +145,7 @@ export async function createOcean(scene, quality = 'high') {
   const contours = [], falls = [], meshes = [];
   let coast, heights;
 
-  function pass(name, geometry, vertexShader, fragmentShader, order) {
+  function pass(name, geometry, vertexShader, fragmentShader, order, target=scene) {
     const transparent = order > 0;
     const material = new THREE.ShaderMaterial({
       name,
@@ -165,8 +165,8 @@ export async function createOcean(scene, quality = 'high') {
     // Draw opaque water after terrain, then composite foam and spray before
     // volumetric mist. The depth test rejects most sea pixels behind land.
     mesh.renderOrder = transparent ? order - 4 : 100;
-    scene.add(mesh);
-    meshes.push(mesh);
+    target.add(mesh);
+    if(target===scene)meshes.push(mesh);
   }
 
   function addContour(points, height = 125) {
@@ -199,6 +199,29 @@ export async function createOcean(scene, quality = 'high') {
 
   function update({ time }) { clock.value = time; }
 
+  // Other coastal stages own their shoreline raster and waterfall geometry.
+  // Reuse the spectrum and the sea bed, restoring the original uniforms
+  // before freeing the temporary maps.
+  function coastline(group,contours,falls) {
+    const sea=meshes[0].material.uniforms;
+    const assets=bakeCoasts(contours,quality);
+    sea.coast.value=assets.coast;
+    sea.heights.value=assets.heights;
+    if(falls.length) {
+      const batches={ribbons:new Batch(),pools:new Batch(),spray:new Batch()};
+      for(const fall of falls) buildFall(fall,batches,quality);
+      pass('Tide pools',batches.pools.geometry(),poolVertex,poolFragment,1,group);
+      pass('Falls',batches.ribbons.geometry(),cascadeVertex,cascadeFragment,2,group);
+      pass('Spray',batches.spray.geometry(),sprayVertex,sprayFragment,3,group);
+    }
+    return ()=>{
+      sea.coast.value=coast;
+      sea.heights.value=heights;
+      assets.coast.dispose();
+      assets.heights?.dispose();
+    };
+  }
+
   function dispose() {
     for (const mesh of meshes) {
       scene.remove(mesh);
@@ -211,5 +234,5 @@ export async function createOcean(scene, quality = 'high') {
     texture.dispose();
   }
 
-  return { addContour, addFall, addShore, finish, update, dispose };
+  return { addContour, addFall, addShore, finish, update, dispose, coastline };
 }

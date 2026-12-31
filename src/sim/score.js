@@ -1,5 +1,6 @@
 import {prefs} from './preferences.js'
-import {gateData} from './race.js'
+import {classic} from '../world/trail-model.js'
+const {gateData}=classic
 
 const key='windward-v2'
 export function record(){
