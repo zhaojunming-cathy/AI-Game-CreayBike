@@ -128,7 +128,7 @@ async function inspect(p){
   assert.equal(inventory.keys.length,1)
   assert.ok(inventory.files.every(path=>path.startsWith(root)))
   for(const path of ['index.html','assets/sky/bank.webp','assets/sky/bank-mobile.webp','assets/sky/valley.hdr',
-    'manifest.webmanifest','install/coast.jpg','install/mirage.jpg','install/apple-touch-icon.png']){
+    'manifest.webmanifest','install/coast.jpg','install/mirage.jpg','install/summit-apple-180.png']){
     assert.ok(inventory.files.includes(root+path),path)
   }
   report.cache=inventory.keys[0]

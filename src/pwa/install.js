@@ -149,7 +149,7 @@ function applyUpdate(){
 }
 
 if(isSecureContext&&typeof panel.showModal==='function'&&window===window.top){
-  panel.querySelector('img').src='./install/rider-192.png'
+  panel.querySelector('img').src='./install/summit-192.png'
   panel.style.setProperty('--coast','url("'+new URL('./install/coast.jpg',location.href).href+'")')
   camp.onclick=install
   settings.onclick=show

@@ -76,7 +76,7 @@ try{
   await archive('.','Cloudbreak-source.zip',entries)
   const web=await list('dist')
   for(const key of ['index.html','THIRD_PARTY_LICENSES.txt','mark.svg','sw.js','manifest.webmanifest',
-    'install/apple-touch-icon.png','Cloudbreak.html','deliverables/Cloudbreak.html'])assert.ok(web.includes(key),key)
+    'install/summit-apple-180.png','Cloudbreak.html','deliverables/Cloudbreak.html'])assert.ok(web.includes(key),key)
   for(const file of web)assert.match(file,/^(?:index\.html|(?:deliverables\/)?Cloudbreak\.html|sw\.js|manifest\.webmanifest|install\/[\w-]+\.(?:jpg|png)|THIRD_PARTY_LICENSES\.txt|mark\.svg|assets\/[\w./-]+\.(?:js|css|hdr|webp|woff2|bin))$/)
   await archive('dist','Cloudbreak-web.zip',web)
   await copyFile(join(root,'Cloudbreak.html'),join(tmp,'Cloudbreak.html'))

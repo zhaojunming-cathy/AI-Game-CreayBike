@@ -148,7 +148,7 @@ try{
   assert.ok(!await p.isVisible('#recordList'))
   pass('record list supports arrow navigation, cancel and confirmation')
   await p.context().close()
-  for(const [file,size,alpha] of [['apple-touch-icon',180,false],['rider-192',192,true],['rider-512',512,true],['rider-maskable-512',512,false]]){
+  for(const [file,size,alpha] of [['summit-apple-180',180,false],['summit-192',192,true],['summit-512',512,true],['summit-maskable-512',512,false]]){
     const res=await fetch(new URL('install/'+file+'.png',site))
     const png=sharp(Buffer.from(await res.arrayBuffer()))
     const meta=await png.metadata()
