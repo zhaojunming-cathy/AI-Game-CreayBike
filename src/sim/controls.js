@@ -16,7 +16,7 @@ export function controls(canvas,actions,options){
  }
  function keydown(e){
    const screen=actions.screen()
-   if(e.ctrlKey||e.metaKey||e.altKey||screen==='load')return
+   if(e.ctrlKey||e.metaKey||e.altKey||screen==='load'||screen==='install')return
    if(screen==='help'&&actions.binding(e)){e.preventDefault();return}
    const native=e.target.closest?.('input,select,button,summary')
    if(e.code==='Escape'){e.preventDefault();if(!e.repeat)actions.pause();return}

@@ -14,7 +14,7 @@ const tmp=await mkdtemp(join(root,'.tour-'))
 const media=process.argv.includes('--media')
 const approved=new Map([
   ['src',/^[\w/-]+\.(?:js|css|bin)$/],
-  ['public',/^[\w/-]+\.(?:hdr|webp|svg)$/],
+  ['public',/^(?:[\w/-]+\.(?:hdr|webp|svg)|manifest\.webmanifest|install\/(?:coast|coast-touch|mirage|mirage-wide)\.jpg)$/],
   ['scripts',/^[\w/-]+\.(?:js|mjs|md|css|html|py|cpp|sh)$/],
   ['tests',/^[\w./-]+\.mjs$/],
   ['docs',/^(?:(?:CLASSIC|ARCHITECTURE|CREDITS|GAME-DESIGN|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
@@ -46,7 +46,8 @@ async function archive(base,name,members) {
   assert.ok(paths.length)
   for(const file of paths){
     assert.match(file,/^[\w.][\w./-]+$/)
-    assert.doesNotMatch(file,/(?:^|\/)(?:\.\.|node_modules|\.git|originals|analysis|work|deliverables|dist)(?:\/|$)/)
+    const legacyEntry=base==='dist'&&file==='deliverables/Cloudbreak.html'
+    if(!legacyEntry)assert.doesNotMatch(file,/(?:^|\/)(?:\.\.|node_modules|\.git|originals|analysis|work|deliverables|dist)(?:\/|$)/)
     const path=resolve(base,file)
     assert.ok((await stat(path)).isFile())
     if(/\.(?:js|mjs|md|css|cpp|html|txt|json|sh|py)$/.test(file)){
@@ -73,8 +74,9 @@ try{
   }
   await archive('.','Cloudbreak-source.zip',entries)
   const web=await list('dist')
-  assert.ok(web.includes('index.html')&&web.includes('THIRD_PARTY_LICENSES.txt')&&web.includes('mark.svg'))
-  for(const file of web)assert.match(file,/^(?:index\.html|THIRD_PARTY_LICENSES\.txt|mark\.svg|assets\/[\w./-]+\.(?:js|css|hdr|webp|woff2|bin))$/)
+  for(const key of ['index.html','THIRD_PARTY_LICENSES.txt','mark.svg','sw.js','manifest.webmanifest',
+    'install/apple-touch-icon.png','Cloudbreak.html','deliverables/Cloudbreak.html'])assert.ok(web.includes(key),key)
+  for(const file of web)assert.match(file,/^(?:index\.html|(?:deliverables\/)?Cloudbreak\.html|sw\.js|manifest\.webmanifest|install\/[\w-]+\.(?:jpg|png)|THIRD_PARTY_LICENSES\.txt|mark\.svg|assets\/[\w./-]+\.(?:js|css|hdr|webp|woff2|bin))$/)
   await archive('dist','Cloudbreak-web.zip',web)
   await copyFile(join(root,'Cloudbreak.html'),join(tmp,'Cloudbreak.html'))
   await copyFile('THIRD_PARTY_LICENSES.txt',join(tmp,'THIRD_PARTY_LICENSES.txt'))

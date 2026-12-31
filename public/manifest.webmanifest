@@ -1,0 +1,27 @@
+{
+  "name": "云脊速降 · Cloudbreak",
+  "short_name": "云脊速降",
+  "lang": "zh-CN",
+  "description": "从海岸飞跃到冰川山口。骑遍四座山的 16 条路线，挑战计时、空中花式和山野远征。支持离线骑行。",
+  "categories": ["games", "sports"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#142024",
+  "background_color": "#182f37",
+  "icons": [
+    {"src": "./install/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./install/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./install/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "./install/coast.jpg", "type": "image/jpeg", "sizes": "1280x720", "form_factor": "wide", "label": "翡翠海岸，第一人称飞跃山脊"},
+    {"src": "./install/mirage-wide.jpg", "type": "image/jpeg", "sizes": "1280x720", "form_factor": "wide", "label": "蜃楼飞台，跟车视角空中转体"},
+    {"src": "./install/mirage.jpg", "type": "image/jpeg", "sizes": "540x960", "form_factor": "narrow", "label": "蜃楼飞台，跟车视角空中转体"},
+    {"src": "./install/coast-touch.jpg", "type": "image/jpeg", "sizes": "540x960", "form_factor": "narrow", "label": "翡翠海岸，第一人称触控骑行"}
+  ],
+  "shortcuts": [
+    {"name": "蜃楼飞台 · 花式赛", "short_name": "花式赛", "url": "./?trail=mirage&mode=style", "icons": [{"src": "./install/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "经典风岬线", "short_name": "经典速降", "url": "./?classic", "icons": [{"src": "./install/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}

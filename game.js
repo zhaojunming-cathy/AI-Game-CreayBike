@@ -47,6 +47,7 @@ const options={setting,square:params.has('square')||getFlag('square'),mute:getFl
   rumble:getFlag('rumble',true),sensitivity:clamp(Number(prefs.read('sensitivity','100'))||100,60,130),
   assist:Object.hasOwn(assistance,assist)?assist:'standard',bindings:readKeys()}
 const canvas=document.getElementById('game')
+const installPanel=document.getElementById('installPanel')
 const audio=createAudio(),view=followCamera(),race=new Race(onEvent)
 const resolution=resolutionController(),display=displayPose()
 function temporaryStorage(){
@@ -61,6 +62,7 @@ const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 
 function screen(){
   if(!ready||lost||busy)return 'load'
+  if(installPanel.open)return 'install'
   if(hud.isHelp)return 'help'
   if(hud.isSplits)return 'splits'
   if(hub.page)return 'menu'
@@ -181,6 +183,7 @@ function advance(){
 function pause(){
   switch(screen()){
     case 'load':return
+    case 'install':return installPanel.close()
     case 'menu':return hub.back()
     case 'help':return hud.help(false)
     case 'splits':return hud.splits(false)
@@ -197,7 +200,7 @@ function pause(){
 }
 function confirmRun(){
   switch(screen()){
-    case 'help':case 'paused':return pause()
+    case 'install':case 'help':case 'paused':return pause()
     case 'replay':return replay.play()
     case 'finish':return hud.result.primary?advance():restart()
     case 'ready':return restart()
