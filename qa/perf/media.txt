@@ -1,8 +1,0 @@
-ride
-n_samples: 1445888
-mean_volume: -24.9 dB
-max_volume: -9.5 dB
-course
-n_samples: 7849984
-mean_volume: -23.7 dB
-max_volume: -4.5 dB

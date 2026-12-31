@@ -1,2 +1,0 @@
-stream|codec_name=h264|width=1440|height=900|avg_frame_rate=60/1|duration=85.033333|nb_frames=5102
-stream|codec_name=aac|sample_rate=48000|channels=2|avg_frame_rate=0/0|duration=85.033000|nb_frames=3987

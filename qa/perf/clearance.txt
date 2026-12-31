@@ -1,3 +1,0 @@
-high closest 35.84 746 m; blocked zones {} crown clipping 0
-medium closest 35.27 746.5 m; blocked zones {} crown clipping 0
-low closest 35.26 744.5 m; blocked zones {} crown clipping 0
