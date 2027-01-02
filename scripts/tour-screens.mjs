@@ -60,6 +60,16 @@ async function inspect(size){
         const dy=Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)
         if(dx>3&&dy>3)problems.push('overlap '+a+' '+b+' '+Math.round(dx)+'x'+Math.round(dy))
       }
+      const sprint=box('#sprint'),brake=box('[data-action=brake]'),trick=box('[data-action=trick]')
+      if(sprint&&brake&&trick){
+        const icon=box('#sprint svg'),label=box('#sprintText')
+        const x=sprint.left+sprint.width/2,y=sprint.top+sprint.height/2
+        if(Math.abs(x-brake.left-brake.width/2)>1||Math.abs(y-trick.top-trick.height/2)>1)
+          problems.push('sprint misaligned with brake column or trick row')
+        if(!icon||!label||label.top-icon.bottom>2||icon.top-sprint.top<7||sprint.bottom-label.bottom<7)
+          problems.push('sprint icon or label too close to ring')
+        if(!document.elementFromPoint(x,y)?.closest('#sprint'))problems.push('sprint touch target blocked')
+      }
       for(const e of document.querySelectorAll('#hubContent,.race-card,.event-list,.mission,.segmented,.panel,.replay-bar,.gear-list,.outfits,.part,#rideGoal,#rideSecondary,#campNav,#hubNav,button')){
         if(e.clientWidth>0&&e.scrollWidth>e.clientWidth+3 && e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))
           problems.push('wide '+(e.id||e.dataset.do||e.className)+' by '+(e.scrollWidth-e.clientWidth))
@@ -157,6 +167,7 @@ async function inspect(size){
     await p.waitForSelector('body[data-screen="ride"]')
     await advance(2.8)
     assert.ok(await p.evaluate(()=>ridge.race.elapsed>2&&ridge.event.mode==='style'))
+    assert.ok(await p.locator('#sprint').isHidden(),'solo rides do not have a sprint control')
     await inspectScreen('trick',ride)
     report.sizes.push({w,h,touch,checks:screens.length})
     console.log(size,screens.length,'screens',JSON.stringify(report.failures.filter(f=>f.size===size)))

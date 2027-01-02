@@ -43,7 +43,8 @@ kbd{display:inline-grid;place-content:center;min-width:21px;height:21px;border:1
 .guide{margin-top:20px;gap:18px;font-weight:600;font-size:12px}
 .guide span{gap:4px}.guide kbd{background:#0c1b1a52;margin-right:3px}
 .guide kbd+kbd{margin-left:-3px}
-[data-screen=ride] #hud,[data-screen=fall] #hud,[data-screen=paused] #hud{display:block!important}
+[data-screen=ride] #hud,[data-screen=fall] #hud,[data-screen=paused] #hud,[data-screen=ride] #mobileControls{display:block!important}
+#stick,.buttons button{display:none}
 [data-screen=ride] #pause,[data-screen=fall] #pause{display:inline-flex!important}
 body:not([data-screen=ready]) #settings,body[data-screen=finish] #actions,body[data-screen=paused] #actions{display:none}
 #hud{contain:strict;text-shadow:0 1px 2px #071722}
@@ -97,7 +98,7 @@ select{background:#2d4141;padding:6px 9px;border-radius:6px;font-size:13px}
 input{width:18px;height:18px;accent-color:var(--acid)}
 @media (pointer:coarse),(max-width:660px){
  .desktop,#enter{display:none!important}
- .guide.mobile,.mobile:not(#mobileControls){display:block!important}
+ .mobile{display:block!important}
  #actions{gap:7px}.round{width:37px;height:37px}
  #course{top:calc(var(--safeTop) + 55px);width:calc(100% - var(--edge)*2)}
  #velocity{top:calc(var(--safeTop) - 1px)}#speed{font-size:42px}
@@ -106,12 +107,11 @@ input{width:18px;height:18px;accent-color:var(--acid)}
  #identity{gap:8px}
  #start{bottom:calc(var(--safeBottom) + 30px)}
  #go{min-width:177px}.guide{margin-top:15px}
- [data-screen=ride] #mobileControls{display:block!important}
  #stick,.buttons{position:absolute;bottom:calc(17px + env(safe-area-inset-bottom));pointer-events:auto}
  #stick{left:max(18px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;width:132px;height:66px;background:#10252786;border:1px solid #fff6;border-radius:40px;padding:0 13px;font:400 27px var(--latin)}
  #stick b{width:48px;height:48px;background:#ffffffc2;border-radius:50%;position:absolute;left:41px;top:8px}
  .buttons{display:flex;gap:14px;align-items:flex-end;right:max(18px,env(safe-area-inset-right))}
- .buttons button{flex-direction:column;width:60px;height:60px;color:white;gap:1px;font-size:10px;letter-spacing:1px;background:#0d242796;border:1px solid #fffa;border-radius:50%}
+ .buttons button{display:flex;flex-direction:column;width:60px;height:60px;color:white;gap:1px;font-size:10px;letter-spacing:1px;background:#0d242796;border:1px solid #fffa;border-radius:50%}
  .buttons :is(svg){width:23px;height:23px}
  .buttons [data-action=jump]{position:absolute;bottom:85px;right:10px}
  .buttons [data-action=pedal]{width:72px;height:72px;background:#dcfa73db;color:#0f2319;border-color:#e9ff8d}

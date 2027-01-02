@@ -249,7 +249,6 @@ html,body{margin:0;background:#081d27;color:#fff}
          <div class="gauge" id="stamina"><svg><use href="#i-pulse"/></svg><span>体力</span><i></i><b></b></div>
          <div class="gauge" id="energy"><svg><use href="#i-bolt"/></svg><span>爆发</span><i></i><b></b></div>
        </div>
-       <button id="sprint" data-action="sprint" aria-label="爆发冲刺"><svg><use href="#i-bolt"/></svg><span id="sprintText"></span></button>
        <div id="gridStart" hidden><small></small><b></b><div><i></i><i></i><i></i></div></div>
      </div>
      <div id="velocity"><strong id="speed">0</strong><span>KM/H</span><div class="speed-band" aria-hidden="true"><i></i></div></div>
@@ -263,13 +262,14 @@ html,body{margin:0;background:#081d27;color:#fff}
      <div id="alert" role="status"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="alertText"></span></div>
      <div id="edgeWarning">回到脊线</div>
    </section>
-   <div id="mobileControls" class="mobile">
+   <div id="mobileControls">
      <div id="stick" aria-label="左右滑动转向"><svg aria-hidden="true"><use href="#i-chevron"/></svg><b></b><svg aria-hidden="true"><use href="#i-chevron"/></svg></div>
      <div class="buttons">
       <button data-action="pump" aria-label="压车"><svg><use href="#i-compress"/></svg>压车</button>
       <button data-action="brake" aria-label="刹车"><svg><use href="#i-brake"/></svg>刹车</button>
       <button data-action="jump" aria-label="起跳"><svg><use href="#i-up"/></svg>起跳</button>
       <button data-action="pedal" aria-label="踩踏"><svg><use href="#i-skip"/></svg>踩踏</button>
+      <button id="sprint" data-action="sprint" aria-label="爆发冲刺"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span id="sprintText"></span></button>
       <button data-action="trick" aria-label="特技"><svg><use href="#i-whip"/></svg>特技</button>
      </div>
    </div>

@@ -1,6 +1,7 @@
 /* Rider bib, gaps to neighbours and the two power gauges stay clear of
    the approaching trail. Match the cut-corner plates on the mountain. */
-#raceHud{--gold:#ffcf54;--water:#6de2ff;--plate-bg:#061c29d9;position:absolute;inset:0;font-family:var(--latin);font-weight:700}
+#raceHud,#sprint{--gold:#ffcf54}
+#raceHud{--water:#6de2ff;--plate-bg:#061c29d9;position:absolute;inset:0;font-family:var(--latin);font-weight:700}
 #racePlace,#raceCoins,#power,#ribbon,#sprint{position:absolute}
 #racePlace{display:flex;align-items:baseline;left:calc(var(--edge) + 146px);top:var(--safeTop);padding:1px 17px 5px 14px;gap:6px;
   background:var(--plate-bg);color:#fff;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
@@ -25,15 +26,17 @@
 #energy{--bar:var(--gold);margin-top:4px}
 #energy i{mask:linear-gradient(90deg,#000 49%,transparent 49% 51%,#000 51%)}
 #slipstream{font-size:12px;text-align:center;color:var(--acid);padding-bottom:5px}
-#sprint{--accent:var(--gold);border:2px solid #fff7;pointer-events:auto;right:var(--edge);bottom:var(--safeBottom);width:69px;height:69px;isolation:isolate;
-  border-radius:50%;background:conic-gradient(var(--accent) var(--ring),#0c1d2b75 var(--ring));color:#fff;
-  display:flex;flex-direction:column;font-size:11px;font-weight:750;line-height:1.3;text-shadow:none;box-shadow:0 2px 6px #05192866}
-#sprint::before{position:absolute;inset:4px;background:#133244;border-radius:50%;content:'';z-index:-1}
+#sprint{display:none;pointer-events:auto;right:var(--edge);bottom:var(--safeBottom);width:69px;height:69px;isolation:isolate;
+  border:1px solid #e0f1f5a8;border-radius:50%;background:conic-gradient(var(--gold) var(--ring,0%),#0c1d2bc9 0);color:#fff;
+  flex-direction:column;gap:1px;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pack:not(.clean) #sprint{display:flex}
+#sprint::before{position:absolute;inset:3px;background:#133244;border-radius:50%;content:'';z-index:-1}
 #sprint svg{width:25px;height:25px}
 #sprint.available{color:#2e220c;border-color:#fff5be}
-#sprint.available::before{background:#ffda5d;box-shadow:inset 0 0 0 2px #4c300283}
+#sprint.available:not(.running){background:#ffda5d}
+#sprint.available:not(.running)::before{content:none}
 #sprint.running::before{background:white}
-#sprint.down{transform:scale(.93)}
+#sprint.down{transform:scale(.93);box-shadow:0 0 0 4px #ffffff52}
 #sprint::after{content:attr(data-key);position:absolute;right:-1px;top:-3px;font-size:12px;padding:2px 6px;
   border:1px solid #fff9;border-radius:4px;background:#081d27;color:white}
 #raceHud.charging::before{position:absolute;content:'';inset:0;background:radial-gradient(ellipse at center,transparent 58%,#ffbc3b30)}
@@ -62,10 +65,10 @@
   #raceCoins{top:calc(var(--safeTop) + 48px)}
 }
 @media(pointer:coarse),(max-width:660px){
-  #sprint{width:55px;height:55px;right:calc(max(18px,env(safe-area-inset-right)) + 86px);bottom:calc(15px + env(safe-area-inset-bottom));font-size:10px}
+  /* Anchor to the brake column and trick row without resizing either track. */
+  #sprint{grid-area:3/1/4/2;place-self:center;inset:auto;width:55px;height:55px;font-size:10px}
   #sprint::after{content:none}
   #sprint svg{width:21px;height:21px}
-  /* The power control occupies the otherwise blank sixth slot. */
   .pack .buttons{pointer-events:none}
   .pack .buttons button{pointer-events:auto}
   #power{left:max(18px,env(safe-area-inset-left));right:auto;bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -98,7 +101,7 @@
   #gridStart b{font-size:50px}
   #gridStart small{font-size:11px}
   @media(pointer:coarse),(max-width:660px){
-    #sprint{width:52px;height:52px;right:calc(max(18px,env(safe-area-inset-right)) + 72px)}
+    #sprint{width:52px;height:52px}
   }
   .pack #rideName{display:none}
 }
@@ -109,7 +112,7 @@
   .pack :is(#alert,#paceNote){top:auto;bottom:50px}
 }
 @media(max-width:350px){
-  #sprint{right:71px;width:50px;height:50px}
+  #sprint{width:50px;height:50px}
   #racePlace{left:calc(var(--edge) + 81px)}
   #racePlace #currentRank{font-size:27px}
   .pack #actions .round{width:32px;height:32px}
