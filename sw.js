@@ -1,4 +1,4 @@
-const revision='cbbfcbc66b37d025', assets={
+const revision='8efacb09226c97d4', assets={
   "THIRD_PARTY_LICENSES.txt": "sha256-5ZOYTTY09rhyAhuveL+QyeFIgiBVBHa41hWggItVRnE=",
   "assets/barlow-condensed-latin-800-italic-BR5gTf96.woff2": "sha256-Kj6O0c1q4/LAdfh6A9OZ4fvduJSX3evuH2naK6b6lwo=",
   "assets/barlow-latin-600-normal-DFH1XzM5.woff2": "sha256-h76iPqqutp7SpodzTNtU6N03+avQKxlQHXRKIOFU53o=",
@@ -22,11 +22,11 @@ const revision='cbbfcbc66b37d025', assets={
   "assets/sky/stratus.webp": "sha256-oTv9ZJFZdq/qH+bN/jmTPyyy5HoEPc2fzuFuIqYUROU=",
   "assets/sky/valley-ldr.webp": "sha256-Ml0wc++GY4zxTd8zRfQbAOqNV/OvyvUd3am6492wHk8=",
   "assets/sky/valley.hdr": "sha256-RVu2EOf/Ho8ciNt6l/CQ5YSh0rEN8+3h7ezx5vvmim4=",
-  "assets/style-OlK6-zLO.css": "sha256-FiIm1qanuTW6NcBK9NGGPFeofLk2GPuNv/BsGaAGb4Q=",
+  "assets/style-BEdKmijn.css": "sha256-ZDmNjRvswvrUFEeYYyPGfMkQj8juzL14OiDBOvnzmHM=",
   "assets/ui/regions.webp": "sha256-e1zmzvVWIHhuooPopYVDmaGehJkNrKk6Gkgkrle2dHg=",
   "assets/ui/ridge.webp": "sha256-VmmHO4pHz233Pj78BJAQeIe5rRbkuY9HVbcCOq5XrUY=",
   "deliverables/Cloudbreak.html": "sha256-sC6KtkJ6mZqFnsVnrog/50jO7LLODlLhqeXavmLlq7c=",
-  "index.html": "sha256-eWlPoduRcoAG/MeUtKyIjIkXJsUuvTlBq6p9rdq03JM=",
+  "index.html": "sha256-qb2bG5pXUs8/WB6vYnaWO9VKOUgY/b16JwNUcrx1dpk=",
   "install/coast-touch.jpg": "sha256-MQdrQwnqO5PYtNuVw4QVyyZgjizsh/waxJMsus7EgkQ=",
   "install/coast.jpg": "sha256-34K4AXdmx7NY2QpvPIUx5fiR+6HEfSYBJLIc8BsnQjY=",
   "install/mirage-wide.jpg": "sha256-HlraDzrJyBhjbNRAhldMfYh2FaqrzhModL267yaPm9w=",
