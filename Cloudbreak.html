@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
- <meta name="theme-color" content="#081d27"><meta name="description" content="从海岸花坡到冰川山口，骑过四座山。山地车速降、生涯、计时、花式和远征。">
+ <meta name="theme-color" content="#081d27"><meta name="description" content="从海岸到冰川，和七名电脑骑手竞逐山地车速降冠军。挑战八人竞速、淘汰赛、车王对决和四站地区杯。">
  <title>云脊速降 · 四山巡回 | Cloudbreak</title>
  <style>
 /* This sheet paints before the engine, theme or network fonts arrive. */
@@ -80,16 +80,16 @@ html,body{margin:0;background:#081d27;color:#fff}
      if(event.target.matches?.('script[type=module],link[data-theme]'))retryBoot()
    },true)
  </script>
-  <script type="module" crossorigin src="./assets/index-D3h5H8ct.js"></script>
-  <link data-theme rel="stylesheet" media="print" fetchpriority="high" onload="this.media='all'" crossorigin href="./assets/style-D2HNU7Fr.css">
+  <script type="module" crossorigin src="./assets/index-Ckg92k4l.js"></script>
+  <link data-theme rel="stylesheet" media="print" fetchpriority="high" onload="this.media='all'" crossorigin href="./assets/style-OlK6-zLO.css">
  <link rel="manifest" href="./manifest.webmanifest">
  <link rel="apple-touch-icon" sizes="180x180" href="./install/summit-apple-180.png">
  <meta name="mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-title" content="云脊速降">
  <meta name="apple-mobile-web-app-status-bar-style" content="black">
- <link rel="modulepreload" crossorigin href="./assets/engine-iWQLK2Vp.js">
- <link rel="modulepreload" crossorigin href="./assets/game-BCRY18Hn.js">
+ <link rel="modulepreload" crossorigin href="./assets/engine-nHWlKs2h.js">
+ <link rel="modulepreload" crossorigin href="./assets/game-CwfSnn-9.js">
  <link rel="modulepreload" crossorigin href="./assets/grip-DYIcw4qf.js">
 </head>
 <body data-screen="load">
@@ -169,6 +169,9 @@ html,body{margin:0;background:#081d27;color:#fff}
    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-8 7L6 21l-3-3 7-7a6 6 0 0 1 7-8l-4 4 4 4Z"/></symbol>
    <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 20 12 4l10 16zM7 20l5-8 5 8M10 7l-3-5m7 5 3-5"/></symbol>
    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h9q5-1 3-4t-5 0M1 12h18q4 0 3-3t-4 0M3 16h11q4 0 3 3t-5 0"/></symbol>
+   <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.3" d="M13 2H19L14 10H20L8 22L10.5 13H4Z"/></symbol>
+   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M5.8 15.5L12 6.5L18.2 15.5H14L12 13"/></symbol>
+   <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12H7L10 4L14 20L17 12H22"/></symbol>
    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5"/></symbol>
  </svg>
  <main id="app">
@@ -211,7 +214,9 @@ html,body{margin:0;background:#081d27;color:#fff}
        <div class="chapter-line"><span id="startChapter"></span><span id="startRegion"></span></div>
        <h1 id="startName">初见云海</h1>
        <div class="start-caption"><span id="routeName">风岬线</span><span><svg aria-hidden="true"><use href="#i-route"/></svg><span class="latin" id="length"></span></span><span><svg aria-hidden="true"><use href="#i-gates"/></svg><span id="startFlags"></span></span></div>
-       <button class="primary" id="go"><svg><use href="#i-play"/></svg><span id="goText">开始生涯</span><kbd id="enter">Enter</kbd><i aria-hidden="true"></i></button>
+       <div class="launch-row"><button class="primary" id="go"><svg><use href="#i-play"/></svg><span id="goText">开始生涯</span><kbd id="enter">Enter</kbd><i aria-hidden="true"></i></button>
+         <button id="raceNow"><svg><use href="#i-cup"/></svg>竞速大厅</button>
+       </div>
        <div class="guide desktop" id="shortcuts"></div>
        <div class="guide mobile">左侧滑动转向，右手控制踏板和起跳</div>
      </div>
@@ -224,10 +229,22 @@ html,body{margin:0;background:#081d27;color:#fff}
    <div id="toast" hidden role="status"></div>
    <input type="file" id="loadProfile" accept=".json,application/json" hidden>
    <section id="hud" aria-label="骑行信息">
+     <div id="raceHud" hidden>
+       <div id="racePlace"><b id="currentRank"></b><span id="totalRiders"></span></div>
+       <div id="ribbon"><div id="frontGap"></div><div id="backGap"></div><div id="clockPenalty"></div></div>
+       <div id="raceCoins"><svg><use href="#i-coin"/></svg><b id="coinCount">0</b><span id="pickup"></span></div>
+       <div id="power">
+         <div id="slipstream"></div>
+         <div class="gauge" id="stamina"><svg><use href="#i-pulse"/></svg><span>体力</span><i></i><b></b></div>
+         <div class="gauge" id="energy"><svg><use href="#i-bolt"/></svg><span>爆发</span><i></i><b></b></div>
+       </div>
+       <button id="sprint" data-action="sprint" aria-label="爆发冲刺"><svg><use href="#i-bolt"/></svg><span id="sprintText"></span></button>
+       <div id="gridStart" hidden><small></small><b></b><div><i></i><i></i><i></i></div></div>
+     </div>
      <div id="velocity"><strong id="speed">0</strong><span>KM/H</span><div class="speed-band" aria-hidden="true"><i></i></div></div>
      <div id="course">
        <div class="track-text"><div class="checkpoint"><svg><use href="#i-flag"/></svg><span id="checked">0 / 10</span></div><span id="timer">00:00.00</span><span id="meters"></span></div>
-       <div class="line"><i id="trail"></i><div id="ticks"></div><i id="opponent" aria-hidden="true" hidden></i></div>
+       <div class="line"><i id="trail"></i><div id="ticks"></div><div id="raceDots" aria-hidden="true" hidden></div><i id="opponent" aria-hidden="true" hidden></i></div>
      </div>
      <div id="rideContext"><strong id="rideName"></strong><span id="rideGoal"></span><span id="rideSecondary"></span></div>
      <div id="contact"><span id="surface"></span><span id="handling"></span><div id="preload"><i></i></div></div>
@@ -248,7 +265,7 @@ html,body{margin:0;background:#081d27;color:#fff}
    <div id="replayControls" hidden>
      <div class="replay-header"><button class="round" id="exitReplay" aria-label="退出回放"><svg><use href="#i-back"/></svg></button><span id="replayName"></span></div>
      <div class="replay-bar"><button id="playReplay"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>暂停</span></button><span class="latin" id="replayClock"></span><input type="range" min="0" value="0" step="0.01" id="scrub" aria-label="回放进度">
-       <button id="rateReplay" title="播放速度">1×</button><button id="cameraReplay"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>跟拍</span></button><button id="highlight"><svg aria-hidden="true"><use href="#i-up"/></svg>精彩腾空</button></div>
+       <button id="rateReplay" title="播放速度">1×</button><button id="cameraReplay"><svg aria-hidden="true"><use href="#i-camera"/></svg><span>跟拍</span></button><button id="highlight"><svg aria-hidden="true"><use href="#i-up"/></svg><span>精彩腾空</span></button></div>
    </div>
    <div id="panelWrap" hidden>
     <section class="panel" id="pausePanel" hidden>
@@ -258,14 +275,25 @@ html,body{margin:0;background:#081d27;color:#fff}
       <div class="extras"><button id="again"><svg><use href="#i-reset"/></svg>重新开始</button><button id="help"><svg><use href="#i-settings"/></svg>操作设置</button><button id="home"><svg><use href="#i-home"/></svg><span id="homeText">返回营地</span></button></div>
     </section>
     <section class="panel" id="finishPanel" hidden>
+      <div class="finish-copy">
+      <div id="placement" hidden><b></b><span></span></div>
       <div id="ceremony"></div>
       <div class="overline" id="medal">风岬线 · 完赛</div><h1 id="result">00:00.00</h1>
       <p class="best" id="record"></p>
-      <div class="stats"><button id="openSplits"><b id="finalGate"></b><span>分段成绩 <svg><use href="#i-chevron"/></svg></span></button><div><b id="top"></b><span>极速 km/h</span></div><div><b id="longest"></b><span>最远飞跃 m</span></div></div>
+      <div class="stats"><button id="openSplits"><b id="finalGate"></b><span>分段成绩 <svg><use href="#i-chevron"/></svg></span></button><div><b id="average"></b><span>均速 km/h</span></div><div><b id="top"></b><span>极速 km/h</span></div><div><b id="longest"></b><span>最远飞跃 m</span></div></div>
       <p class="breakdown" id="penalties"></p>
+      <div id="purse" hidden></div>
       <div id="lesson"></div>
       <div class="result-buttons"><button class="primary" id="restart"><svg><use href="#i-reset"/></svg>再骑一次</button><button class="primary" id="advance"><span id="advanceText">下一关</span><svg><use href="#i-chevron"/></svg></button></div>
-      <div class="extras"><button id="watch"><svg><use href="#i-replay"/></svg>回放</button><button id="practice"><svg><use href="#i-gates"/></svg><span id="practiceText">分段练习</span></button><button id="toStart"><svg><use href="#i-home"/></svg>返回营地</button></div>
+      <div class="extras"><button id="watch"><svg><use href="#i-replay"/></svg>回放</button><button id="souvenir" hidden title="保存本场成绩卡" aria-label="保存本场成绩卡"><svg><use href="#i-camera"/></svg>成绩卡</button><button id="practice"><svg><use href="#i-gates"/></svg><span id="practiceText">分段练习</span></button><button id="toStart"><svg><use href="#i-home"/></svg>返回营地</button></div>
+      </div>
+      <section id="fieldReport" hidden>
+        <canvas width="840" height="360" id="podiumArt" aria-label="本场领奖台"></canvas>
+        <div id="podiumNames"></div>
+        <h2 id="boardTitle">本场排名</h2>
+        <ol id="classRows"></ol>
+        <div id="achievementLine"></div>
+      </section>
     </section>
     <section class="panel" id="splitPanel" hidden aria-label="分段成绩">
       <header><button class="round" id="closeSplits" aria-label="返回成绩"><svg><use href="#i-back"/></svg></button>
@@ -293,7 +321,7 @@ html,body{margin:0;background:#081d27;color:#fff}
           <small id="assistHint"></small>
           <label class="sensitivity"><span>转向灵敏度</span><input type="range" min="60" max="130" value="100" id="sensitivity"><output for="sensitivity" id="gain"></output></label>
           <label>自动踩踏<input type="checkbox" role="switch" id="autoPedal"></label>
-          <label>显示红衣领骑员<input type="checkbox" role="switch" id="showGuide"></label>
+          <label>单人模式显示领骑员<input type="checkbox" role="switch" id="showGuide"></label>
           <label>显示个人最佳幽灵<input type="checkbox" role="switch" id="showGhost"></label>
           <label>手柄震动<input type="checkbox" role="switch" id="rumble"></label>
         </section>
@@ -317,6 +345,13 @@ html,body{margin:0;background:#081d27;color:#fff}
         </section>
       </div>
       <div class="handbook">
+        <details id="raceHelp">
+          <summary><svg><use href="#i-bolt"/></svg>竞速、补给和爆发</summary>
+          <dl><dt>体力</dt><dd>跟在对手身后 1.3 至 10 米内破风，降低风阻，体力消耗减半。松开踩踏可恢复。车库的「骑手」页可更换竞赛骑法。</dd>
+          <dt>爆发</dt><dd>破风、超车、精准过门和落地都能充能。攒够 50 点且体力至少 10 点，按 <span id="boostKey">B</span>、点闪电或按手柄左摇杆冲刺。</dd>
+          <dt>补给</dt><dd>补给站三选一，左侧水壶补 38 点体力，中间闪电补 45 点爆发，右侧车徽值 25 金币。橙色能量胶持续恢复 7 秒。倒木可绕行或起跳越过。</dd>
+          <dt>名次</dt><dd>途中按位置排名，终点加上漏门、撞石和摔车罚时。途中冲刺前三另得 25、15、8 金币。淘汰赛只看过线顺序，最后两人按总成绩决胜。</dd></dl>
+        </details>
         <details id="touchHelp">
           <summary><svg><use href="#i-touch"/></svg>触控与手势</summary>
           <dl><dt>转向与刹车</dt><dd>左手左右滑动控制方向，右手在踩踏和刹车间滑动。按住刹车上滑切换后刹。</dd>
@@ -333,7 +368,10 @@ html,body{margin:0;background:#081d27;color:#fff}
         </details>
         <details>
           <summary><svg><use href="#i-gates"/></svg>路线与计时规则</summary>
-          <dl id="instructions"><dt>旗门</dt><dd>穿过两面橙旗之间的空隙可加速。精准赛需要对准门中央的绿色菱形。</dd>
+          <dl id="instructions"><dt>同场竞速</dt><dd>实时名次按路上位置，完赛按含罚时用时排名。途中冲刺线按先后奖励前三名 25、15、8 金币。跟在对手身后 1.3 至 10 米可破风，省力并积攒爆发。</dd>
+          <dt>爆发</dt><dd>消耗 50 点爆发，全力踩踏 3.2 秒。体力低于 10 时需先滑行或补给。轻点闪电按钮，键盘默认 B，手柄按下左摇杆。精准过门、超越和稳稳落地都能充能。</dd>
+          <dt>补给</dt><dd>碰到即拾取。水壶补 38 体力，能量胶持续恢复 7 秒，闪电补 45 爆发。补给站左侧水壶、中间闪电、右侧 25 金币，三选一。倒木可绕过或起跳越过。</dd>
+          <dt>旗门</dt><dd>穿过两面橙旗之间的空隙可加速。精准赛需要对准门中央的绿色菱形。</dd>
           <dt>岔路</dt><dd>橙色快线有额外加速，蓝色稳线更容易通过。</dd>
           <dt>罚时</dt><dd>漏门加 2 秒，撞石加 1 秒，滑出山脊加 3 秒。自由骑行不计罚时。</dd></dl>
         </details>
