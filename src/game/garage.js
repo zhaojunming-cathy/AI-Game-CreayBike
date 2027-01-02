@@ -60,7 +60,10 @@ export const paints = [
   {name:'原厂',color:null,stars:0},{name:'霜白',color:'#e5eff2',stars:0},
   {name:'石榴',color:'#f44438',stars:3},{name:'珊瑚',color:'#ff7857',stars:9},
   {name:'冰蓝',color:'#65c9ff',stars:18},{name:'紫霞',color:'#bf8eff',stars:36},
-  {name:'冠军金',color:'#ffc64f',stars:72}
+  {name:'冠军金',color:'#ffc64f',stars:72},
+  {name:'湾流蓝',color:'#126cff',stars:0,sku:'bay',price:120},
+  {name:'电光紫',color:'#ba3dff',stars:0,sku:'neon',price:480},
+  {name:'山火橙',color:'#ff6616',stars:0,sku:'lava',price:900}
 ]
 
 export const kits = [
@@ -68,18 +71,21 @@ export const kits = [
   {name:'海雾',glove:'#253947',jersey:'#387b9c',helmet:'#deeff2',stars:0},
   {name:'林风',glove:'#87bf66',jersey:'#69af8c',helmet:'#204b43',stars:6},
   {name:'赤焰',glove:'#eb6743',jersey:'#dd5d39',helmet:'#ffc669',stars:24},
-  {name:'冰川',glove:'#d5edff',jersey:'#7eb3eb',helmet:'#5496e6',stars:48}
+  {name:'冰川',glove:'#d5edff',jersey:'#7eb3eb',helmet:'#5496e6',stars:48},
+  {name:'日出领骑',glove:'#ffcc24',jersey:'#ffc514',helmet:'#101827',stars:0,sku:'sun',price:320},
+  {name:'蓝莓冰沙',glove:'#ebf4ff',jersey:'#6e54e3',helmet:'#d6f4ff',stars:0,sku:'berry',price:780},
+  {name:'荧光巡回',glove:'#bfe72a',jersey:'#c1fa32',helmet:'#f3fa8c',stars:0,sku:'tour',price:1500}
 ]
 
 export const stock = {tires:0,suspension:0,wheels:0,brakes:0,paint:0,kit:0,decal:0,grips:0}
 
-export function normalizeSetup(value={},stars=0) {
+export function normalizeSetup(value={},stars=0,owned=[]) {
   const out = {...stock}
   const choices = {...Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,v.options])),
     ...Object.fromEntries(Object.entries(cosmetics).map(([k,v])=>[k,v.options])),paint:paints,kit:kits}
   for (const [key,options] of Object.entries(choices)) {
     const i = value?.[key]
-    if (Number.isInteger(i) && options[i] && (options[i].stars||0)<=stars) out[key]=i
+    if (Number.isInteger(i) && options[i] && (options[i].stars||0)<=stars && (stars===Infinity||!options[i].price||owned.includes(options[i].sku))) out[key]=i
   }
   return out
 }

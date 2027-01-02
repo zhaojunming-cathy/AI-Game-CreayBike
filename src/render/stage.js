@@ -1,3 +1,7 @@
+import {podiumShot} from './podium.js'
+import {racePickups} from '../world/race-items.js'
+import {paddock} from '../world/paddock.js'
+import {makePeloton} from './peloton.js'
 import * as T from 'three'
 import {loadSurfaces} from '../world/surfaces.js'
 import {createBoulders} from '../world/boulders.js'
@@ -70,6 +74,8 @@ export async function createStage(canvas,quality='high',progress=()=>{},paint=()
     film.releaseBuffers()
   })
   const updates=[sky,trails]
+  const pickups=racePickups(scene),venue=paddock(scene)
+  const peloton=makePeloton(scene,mountainBike)
   const ghost=createRider(mountainBike)
   const silhouette=ghost.root.getObjectByName('Chase bike shadow')
   silhouette.material.dispose()
@@ -115,7 +121,10 @@ export async function createStage(canvas,quality='high',progress=()=>{},paint=()
   }
   function draw(p){
     const {s,dt,time,speed}=p
-    const lead=p.lead||guidePose(s,time,speed,dt)
+    pickups.update(p,currentCourse)
+    venue.update(p,currentCourse)
+    const front=peloton.update(p,currentCourse)
+    const lead=front||p.lead||guidePose(s,time,speed,dt)
     camera.position.set(p.camX,p.camY,p.camZ??-s)
     camera.rotation.set(p.camPitch,-p.camYaw,p.camRoll,'YXZ')
     eye.quaternion.copy(camera.quaternion)
@@ -128,22 +137,22 @@ export async function createStage(canvas,quality='high',progress=()=>{},paint=()
     const target=currentCourse.precision&&currentCourse.gateData.find(g=>g.s>=s-6)
     maps.gateCue.value.set(target?.s??-1000,target?.u??0,PRECISION_RADIUS)
     maps.riderAxis.value.set(lead.x,lead.z,Math.sin(lead.heading),-Math.cos(lead.heading))
-    mountainBike.root.visible=p.showGuide!==false
-    maps.riderLoad.value=mountainBike.root.visible?clamp(1-lead.air*3.2):0
+    mountainBike.root.visible=!p.field&&p.showGuide!==false
+    maps.riderLoad.value=front||mountainBike.root.visible?clamp(1-lead.air*3.2):0
     if(p.external) {
       maps.riderAxis.value.set(p.playerX,-s,Math.sin(p.heading),-Math.cos(p.heading))
       maps.riderLoad.value=clamp(1-p.air*3.2)
     }
     mountainBike.root.position.set(lead.x,lead.y,lead.z)
     mountainBike.root.rotation.set(lead.pitch,-lead.heading,0,'YXZ')
-    mountainBike.update(lead)
+    if(mountainBike.root.visible)mountainBike.update(lead)
     drawGhost(p)
     chase.root.visible=p.cockpit!==false&&!p.fallen
     player.root.visible=!!p.external
     if(chase.root.visible||player.root.visible){
        if(time<last||last<0){wheel=0;crank=0}
        wheel+=speed*dt/.366
-       if(!p.air)crank+=speed*dt*.448*(p.pedal||0)
+       if(!p.air)crank+=speed*dt*.448*Math.max(p.pedal||0,(p.sprint||0)*1.32)
        last=time
        const rider=player.root.visible?player:chase
        rider.root.position.set(p.playerX??trackX(s),p.playerY??ground(s),-s)
@@ -152,9 +161,10 @@ export async function createStage(canvas,quality='high',progress=()=>{},paint=()
     }
     cockpit.update({...p,aspect:camera.aspect})
     const wheelSource=p.external?{x:p.playerX,y:p.playerY,z:-s,pitch:p.pitch,air:p.air,heading:p.heading,speed}:lead
-    for(let sys of updates)sys.update({s,time,camera,dt,speed,lead,wheelSource,visible:p.external?!p.fallen:mountainBike.root.visible})
+    for(let sys of updates)sys.update({s,time,camera,dt,speed,lead,wheelSource,visible:p.external?!p.fallen:!!front||mountainBike.root.visible})
     film.draw(scene,camera,p.cockpit===false?null:fg,eye,p)
   }
-  return {draw,resize,setCourse,scene,camera,eye,renderer,sky,islands,grove,film,fg,light,updates,maps,mountainBike,chase,
+  const podium=(rows,canvas)=>podiumShot(renderer,rows,canvas,player,peloton.team)
+  return {draw,resize,setCourse,podium,scene,camera,eye,renderer,sky,islands,grove,film,fg,light,updates,maps,mountainBike,chase,peloton,
     get falls(){return trails.falls??islands.falls}}
 }

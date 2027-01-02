@@ -2,11 +2,11 @@ import {prefs} from './preferences.js'
 
 export const defaultKeys={
   left:'KeyA', right:'KeyD', pedal:'KeyW', brake:'KeyS',
-  jump:'Space', pump:'ShiftLeft', rear:'KeyX', forward:'KeyQ', back:'KeyE', trick:'KeyZ'
+  jump:'Space', pump:'ShiftLeft', rear:'KeyX', forward:'KeyQ', back:'KeyE', trick:'KeyZ', sprint:'KeyB'
 }
 const captions={
   left:'左转',right:'右转',pedal:'踩踏',brake:'刹车',jump:'起跳',
-  pump:'压车',rear:'后刹',forward:'压车头',back:'抬车头',trick:'空中特技'
+  pump:'压车',rear:'后刹',forward:'压车头',back:'抬车头',trick:'空中特技',sprint:'爆发'
 }
 export const arrows={ArrowUp:'pedal',ArrowDown:'brake',ArrowLeft:'left',ArrowRight:'right'}
 export const shortcuts={KeyH:'hide',KeyC:'square',KeyM:'mute',KeyV:'switchView',KeyF:'full',KeyR:'restart',Escape:'pause',KeyP:'pause',Enter:'confirm'}
@@ -18,6 +18,7 @@ export function readKeys(){
   try {
     const bindings=JSON.parse(prefs.read('keys','{}'))
     if(bindings && !bindings.trick)bindings.trick=['KeyZ','KeyT','KeyB'].find(code=>!Object.values(bindings).includes(code))
+    if(bindings&&!bindings.sprint)bindings.sprint=['KeyB','KeyT','KeyG','KeyJ','KeyK','KeyL','KeyO','KeyU','KeyI','KeyY','KeyN'].find(code=>!Object.values(bindings).includes(code))
     const values=Object.keys(defaultKeys).map(key=>bindings[key])
     if(values.every(allowed)&&new Set(values).size===values.length)
       return Object.fromEntries(Object.keys(defaultKeys).map((key,i)=>[key,values[i]]))

@@ -1,3 +1,4 @@
+import {racingHud,raceAdvice} from './ui/racing.js'
 import {clockText} from './sim/race.js'
 import {prefs} from './sim/preferences.js'
 import {deltaText} from './sim/score.js'
@@ -103,7 +104,7 @@ export function createHud(r,actions,options,profile) {
   }
   const handlers={go:actions.begin,pause:actions.pause,continue:actions.pause,restart:actions.restart,
     again:actions.restart,home:actions.home,toStart:actions.home,advance:actions.advance,watch:actions.watch,
-    practice:()=>actions.practice(),openSplits:()=>splits(true),closeSplits:()=>splits(false),
+    souvenir:actions.souvenir,practice:()=>actions.practice(),openSplits:()=>splits(true),closeSplits:()=>splits(false),
     settings:()=>help(true),help:()=>help(true),ok:()=>help(false),
     closeHelp:()=>help(false),expand:actions.full,sound:actions.mute,switchView:actions.switchView,retry:()=>location.reload(),
     reduced:()=>{const url=new URL(location.href);url.searchParams.set('q','low');location.replace(url.href)}}
@@ -141,8 +142,9 @@ export function createHud(r,actions,options,profile) {
   $('viewMode').onchange=actions.switchView
   function shortcuts(){
     names=keyNames(options)
+    set('boostKey',names.sprint)
     const key=kind=>'<kbd>'+names[kind]+'</kbd>'
-    $('shortcuts').innerHTML=`<span>${key('left')}${key('right')}转向</span><span>${key('pedal')}踩踏</span><span>${key('brake')}刹车</span><span>${key('jump')}起跳</span><span><kbd>V</kbd>视角</span>`
+    $('shortcuts').innerHTML=`<span>${key('left')}${key('right')}转向</span><span>${key('pedal')}踩踏</span><span>${key('brake')}刹车</span><span>${key('jump')}起跳</span><span>${key('sprint')}爆发</span><span><kbd>V</kbd>视角</span>`
   }
   shortcuts()
   function configure(e){
@@ -152,7 +154,7 @@ export function createHud(r,actions,options,profile) {
     const region=worlds[event.route.world].name
     $('panelWrap').style.setProperty('--frame',event.route.world*100/3+'%')
     set('startChapter',event.mode==='career'?'生涯  '+String(e.order+1).padStart(2,'0')+' / 48':modeNames[e.mode])
-    set('startRegion',region)
+    set('startRegion',region+(r.pack?'　'+r.pack.size+' 人竞速':''))
     set('startName',e.title)
     set('routeName',e.title===e.route.name?weatherNames[e.weather]:e.route.name)
     set('length',lengthText(c.LENGTH))
@@ -169,6 +171,8 @@ export function createHud(r,actions,options,profile) {
     })
     $('ticks').replaceChildren(...ticks)
     $('opponent').hidden=e.rule!=='chase'
+    $('meters').classList.remove('finalMetres')
+    $('raceHud').hidden=!r.pack
     result=null
   }
   const checks=['steady','showGuide','showGhost','autoPedal','rumble']
@@ -281,7 +285,8 @@ export function createHud(r,actions,options,profile) {
     set('surface',!r.grounded?'腾空 '+r.air.toFixed(1)+' m':surfaces[r.bike?r.surface:r.course.surfaceAt(r.s,r.u)].name)
     const state=r.charge>.9?'蓄力完成':r.press>.3?'压车':r.rear>.3?'后刹':r.brake>.3?'制动':r.pedal>.3?'踩踏':'滑行'
     set('handling',r.grounded?state:(r.balance>.12?'抬高车头':r.balance<-.12?'压低车头':'保持平衡'))
-    set('instruction',instructions(event,r,names,actions.pad()))
+    racingHud(r,names,actions.pad())
+    set('instruction',raceAdvice(r,names,mobile.matches,actions.pad())||instructions(event,r,names,actions.pad()))
     set('paceNote',until>r.elapsed?'':paceNote())
     if(r.stunt)set('handling',trickName(r.stunt)+(r.spin===1?'　✓':''))
     $('contact').classList.toggle('in-air',!r.grounded)
@@ -330,6 +335,12 @@ export function createHud(r,actions,options,profile) {
         ticks[r.gate-1].className=pass?'pass':'miss'
         break
       }
+      case 'cut':info(data+' 被淘汰　·　剩余 '+(r.pack.size-r.pack.out.size)+' 人',false,1.3,'flag');break
+      case 'splitRace':info('途中冲刺　第 '+data+' 名'+(r.pack.lines.at(-1).bonus?'　+'+r.pack.lines.at(-1).bonus+' 金币':''),false,1.6,'flag');break
+      case 'pass':if(until<r.elapsed||!$('alert').classList.contains('warn'))info(r.pack.chain>1?'连续超越 ×'+r.pack.chain:'超越 '+data,false,.88,'wind');break
+      case 'log':info('撞上倒木　·　体力 −8',true);break
+      case 'depleted':info(data,true,1.2);break
+      case 'burst':info('爆发冲刺',false,.9,'bolt');lastStamp=-1;break
       case 'hit':info('撞到岩石'+penalty(1),true);break
       case 'fall':info('滑出山脊'+penalty(3),true);break
       case 'recover':info(r.free?'已复位':event.mode==='expedition'?'已复位　剩余救援 '+(event.lives-r.crashes):'已复位　摔车罚时 3 秒',true);break

@@ -32,6 +32,7 @@ function calculate(event,c) {
       table[index++]=lerp(elapsed,driver.elapsed,ratio)
     }
   }
+  const raw=table.slice()
   const lead=.57
   const reference=table[span]
   const delta=event.limit+lead-reference
@@ -42,7 +43,7 @@ function calculate(event,c) {
     table[i]=t-lead
   }
   table[span]=event.limit
-  const value={table,limit:event.limit,weather:event.weather,crashes:driver.crashes,reference}
+  const value={raw,table,limit:event.limit,weather:event.weather,crashes:driver.crashes,reference}
   cache.set(c,value)
   return value
 }
@@ -60,7 +61,10 @@ export function rivalTime(event,c,at) {
 }
 
 export function rivalPosition(event,c,elapsed) {
-  const {table}=rivalPace(event,c)
+  return positionAt(c,rivalPace(event,c).table,elapsed)
+}
+
+export function positionAt(c,table,elapsed){
   let lo=0,hi=table.length-1
   while(hi-lo>1) {
     const mid=(lo+hi)>>>1

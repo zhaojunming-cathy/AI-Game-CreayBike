@@ -226,12 +226,17 @@ async function lifecycle(p,stored){
   assert.equal(await p.getAttribute('html','data-build'),null)
   await waitState(p)
   pass('A stale HTTP 200 blocks the new worker. The previous build still opens.')
-  host.broken=false
+  // Let the second tab register the current release before publishing
+  // another one. A navigation also checks for updates and may install the
+  // replacement before the explicit updatefound listener is attached.
+  host.next=host.broken=false
   const other=await ctx.newPage()
   await visit(other)
+  await waitState(other)
   await other.click('#go')
   await other.waitForFunction(()=>parseInt(document.querySelector('#meters').textContent)>5)
   const origin=await other.evaluate(()=>performance.timeOrigin)
+  host.next=true
   assert.equal(await update(),'installed')
   await p.waitForSelector('#installGame[data-update=true]')
   assert.ok(['ride','paused','fall'].includes(await other.getAttribute('body','data-screen')))

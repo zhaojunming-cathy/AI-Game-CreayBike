@@ -1,3 +1,4 @@
+import {showClassification} from './classification.js'
 import {clockText} from '../sim/race.js'
 import {award,deltaText} from '../sim/score.js'
 import {goal,career,challenges} from '../game/events.js'
@@ -42,6 +43,12 @@ const tips={
 }
 
 function coaching(event,r,weak,grade) {
+  if(['duel','cup','race','knockout'].includes(event.mode)){
+    if(r.penalty)return '下次先保住旗门，减少 '+r.penalty+' 秒罚时。'
+    if(grade===3)return '夺得第一名　·　试试挑战地区杯。'
+    if(event.mode==='race'&&grade===1)return '离前三还有距离，跟车充能，在直道完成超越。'
+    return '跟在对手侧后方省体力，最后一段留 50 点爆发。'
+  }
   if(event.mode==='style'){
     if(!grade)return '从黄箭头处起跳，腾空后立刻做动作。甩尾更容易及时收车。'
     const next=grade===1?event.silver:event.gold
@@ -88,7 +95,7 @@ export function splitTable(r,previous) {
 }
 
 function buildSplits(event,r,previous) {
-  const canTrain=!['expedition','practice'].includes(event.mode)
+  const canTrain=!['expedition','cup','practice'].includes(event.mode)
   set('splitTotal',clockText(r.total))
   const note=previous?'按上一份个人最佳逐段比较，已计罚时。':'每段从上一道旗门开始计时，含罚时。'
   set('splitHint',note+(r.course.precision?'◆ 为精准过门。':'')+(canTrain?'选择旗门可单独练习。':''))
@@ -116,34 +123,45 @@ export function showResults(event,r,profile,result) {
   const scored=!['classic','free','practice','expedition'].includes(mode)
   const target=goal(event,r.course), weak=weakest(r,previous)
   let label=event.title+' · '+(grade?'完赛':'目标未达成')
+  if(mode==='knockout'&&r.eliminated)label='第 '+r.pack.out.size+' 道淘汰线出局'
   if(expedition)label=r.eliminated?'远征结束':run?'第 '+run.leg+' 程 · 抵达营地':'本程已在其他窗口结束'
   if(mode==='classic')label=award(r)
   byId('ceremony').innerHTML=podium(event,grade)
   byId('finishPanel').classList.toggle('unplaced',!grade&&scored)
-  byId('medal').innerHTML=label+(scored?stars(grade):'')
-  set('result',mode==='style'?r.points+' 分':clockText(r.total))
+  const graded=scored&&!['cup','race','knockout','duel'].includes(mode)
+  byId('medal').innerHTML=label+(graded?stars(grade):'')
+  set('result',mode==='style'?r.points+' 分':clockText(mode==='knockout'&&r.eliminated?r.elapsed:r.total))
   let summary=target.description
   if(!grade && target.field && target.count)summary=target.label+'　'+r[target.field]+' / '+target.count
   if(!grade && target.secondary)summary=summary.split(' · ')[0]+'　·　旗门 '+r.cleared+' / '+target.secondary.count
   if(grade && best)summary=previous?'个人纪录提升 '+(previous.time-r.total).toFixed(2)+' 秒':'首次完赛纪录'
   else if(grade && previous)summary='最佳 '+clockText(previous.time)+'　'+deltaText(r.total-previous.time)
+  if(mode==='knockout'&&r.eliminated)summary='通过 '+(r.pack.out.size-1)+' / 6 道淘汰线　·　已骑行 '+Math.round(r.distance)+' m'
   if(mode==='style'&&grade)summary=(best?'个人新纪录':'个人最佳 '+previous.points+' 分')+'　·　用时 '+clockText(r.total)
   if(mode==='career'&&grade)summary+='　·　生涯 '+careerDone(profile.data)+' / 48'
   if(expedition && run)summary='完成 '+run.leg+' 程　·　'+run.score+' 分　·　剩余救援 '+run.lives
   set('record',summary)
+  set('average',(r.distance*3.6/Math.max(.001,r.elapsed)).toFixed(1))
   set('top',Math.round(r.peak*3.6))
   set('longest',r.bestJump.toFixed(1))
   set('finalGate',r.cleared+' / '+r.course.GATES.length)
   buildSplits(event,r,previous)
-  set('penalties','骑行 '+clockText(r.elapsed)+'　罚时 +'+r.penalty+' 秒　摔车 '+r.crashes+' 次')
-  const hint=coaching(event,r,weak,grade)
+  set('penalties',mode==='knockout'&&r.eliminated?'淘汰线按通过顺序判定　·　摔车 '+r.crashes+' 次':
+    '骑行 '+clockText(r.elapsed)+'　罚时 +'+r.penalty+' 秒　摔车 '+r.crashes+' 次')
+  showClassification(event,r,profile.data,result)
+  byId('souvenir').hidden=!result.classification||r.eliminated
+  const hint=result.cup?'地区杯第 '+result.cup.leg+' / 4 站　·　累计 '+result.cup.points+' 分　·　总排名第 '+result.cup.rank+' 名':
+    mode==='cup'?'本场杯赛已在其他窗口结束或切换，未重复计分。':
+    r.eliminated&&mode==='knockout'?'下一场试试提前用爆发抢过淘汰线。':coaching(event,r,weak,grade)
   byId('lesson').innerHTML=`<span class="${grade?'':'improve'}">${hint}</span>`+
     (rewards.length?`<b>${icon('cup')}已解锁　${rewards.join('　·　')}</b>`:'')+
     (!profile.saved?'<b>未能写入存储，请到档案页导出存档。</b>':'')
   const next=mode==='career'?career[event.order+1]:mode==='challenge'?challenges[event.index*2+event.slot+1]:null
   const forward=grade&&next
-  const primary=expedition||practice||!!forward||!!event.fitting||mode==='career'&&grade>0&&!next
+  const primary=mode==='cup'||expedition||practice||!!forward||!!event.fitting||mode==='career'&&grade>0&&!next
   let title=forward?'下一关':mode==='career'?'生涯地图':mode==='daily'||mode==='challenge'?'选择挑战':'更换路线'
+  if(['race','duel','knockout'].includes(mode))title='竞速大厅'
+  if(mode==='cup')title=result.cup?.leg<4?'下一站':'杯赛总榜'
   if(expedition)title=r.eliminated?'远征营地':'选择补给'
   if(event.fitting)title='返回车库'
   if(practice)title='回到正赛'
@@ -151,10 +169,10 @@ export function showResults(event,r,profile,result) {
   set('advanceText',title)
   byId('advance').classList.toggle('secondary',!primary)
   byId('restart').classList.toggle('secondary',primary)
-  byId('restart').hidden=expedition
+  byId('restart').hidden=expedition||mode==='cup'
   byId('toStart').hidden=!!event.fitting
-  byId('practice').hidden=expedition||practice||!r.splits.length||mode==='style'
+  byId('practice').hidden=mode==='cup'||expedition||practice||!r.splits.length||mode==='style'
   set('practiceText','练第 '+(weak.index+1)+' 门')
   byId('finishPanel').scrollTop=0
-  return {weak:weak.index,next:forward||null,primary}
+  return {weak:weak.index,next:forward||null,primary,classification:result.classification}
 }

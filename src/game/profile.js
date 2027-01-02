@@ -1,6 +1,8 @@
+import {readLeague,mergeLeague,newCup,settleRace,owned,wallet} from './league.js'
 import {career,challenges,styleEvents,recordKey,grade} from './events.js'
 import {bikes,normalizeSetup,paints,kits} from './garage.js'
 import {Replay} from './replay.js'
+import {tactics} from '../sim/field.js'
 
 const key='cloudbreak.tour.v1'
 const tapePrefix='cloudbreak.ghost.v1.'
@@ -8,8 +10,10 @@ const events=[...career,...challenges,...styleEvents]
 const validBike=id=>bikes.some(b=>b.id===id)
 const count=n=>Number.isSafeInteger(n)&&n>=0?n:0
 const validTime=n=>Number.isFinite(n)&&n>0&&n<86400
-const validKey=id=>/^(career|challenge|daily|trial|classic|style)-[a-z0-9.-]{3,80}$/.test(id)
+const validKey=id=>/^(career|challenge|daily|trial|classic|style|race|cup|knockout|duel)-[a-z0-9.-]{3,80}$/.test(id)
 const rank=(a,b)=>(b.points||0)-(a.points||0)||a.time-b.time
+const raceStats=r=>count(r.place)>0&&r.place<=8&&
+  Number.isFinite(r.average)&&r.average>=0&&r.average<=200?{place:r.place,average:r.average}:{}
 
 export const starCount=p=>career.reduce((sum,e)=>sum+(p.stars[e.key]||0),0)
 export const careerDone=p=>career.filter(e=>p.stars[e.key]).length
@@ -40,7 +44,7 @@ function validResult(row) {
 
 function profile(data={}) {
   const p={
-    version:1,stars:{},boards:{},bike:validBike(data.bike)?data.bike:bikes[0].id,setups:{},
+    version:1,league:readLeague(data.league),stars:{},boards:{},bike:validBike(data.bike)?data.bike:bikes[0].id,setups:{},
     stats:{metres:count(data.stats?.metres),air:count(data.stats?.air),lines:count(data.stats?.lines),
       rides:count(data.stats?.rides),speed:Math.min(160,count(data.stats?.speed))},
     ridden:bikes.filter(b=>Array.isArray(data.ridden)&&data.ridden.includes(b.id)).map(b=>b.id),
@@ -51,12 +55,12 @@ function profile(data={}) {
     if (value && unlocked(p,e)) p.stars[e.key]=Math.min(3,value)
   }
   const stars=starCount(p)
-  for (const bike of bikes) p.setups[bike.id]=normalizeSetup(data.setups?.[bike.id],stars)
+  for (const bike of bikes) p.setups[bike.id]=normalizeSetup(data.setups?.[bike.id],stars,p.league.owned)
   for (const [id,results] of Object.entries(data.boards||{})) {
     if (!validKey(id) || !Array.isArray(results)) continue
     const style=id.startsWith('style-')
     const rows=results.filter(r=>validResult(r)&&(!style||count(r.points)>0)).map(r=>({time:r.time,bike:r.bike,splits:r.splits,
-      date:count(r.date),penalty:count(r.penalty),...(style?{points:r.points}:{})})).sort(rank).slice(0,5)
+      date:count(r.date),penalty:count(r.penalty),...raceStats(r),...(style?{points:r.points}:{})})).sort(rank).slice(0,5)
     if (rows.length) p.boards[id]=rows
   }
   const run=data.expedition
@@ -112,7 +116,7 @@ export function createProfile(storage) {
       const order=ghostOrder().filter(k=>k!==id)
       const removeOldest=()=>storage.removeItem(tapePrefix+order.shift())
       while(order.length>=14) removeOldest()
-      const value=JSON.stringify({time:result.time,points:result.points,date:result.date,bike:result.bike,setup,frames:tape.encode()})
+      const value=JSON.stringify({time:result.time,points:result.points,date:result.date,bike:result.bike,setup,variant:tape.variant,field:tape.field,frames:tape.encode()})
       for(;;) {
         try {
           storage.setItem(tapePrefix+'index',JSON.stringify([...order,id]))
@@ -132,6 +136,10 @@ export function createProfile(storage) {
       if(!entry||!winner||winner.time!==entry.time||winner.points!==entry.points||
          (entry.date!=null&&(entry.date!==winner.date||entry.bike!==winner.bike)))return null
       const tape=Replay.decode(entry.frames)
+      if(tape){
+        tape.variant=count(entry.variant)
+        tape.attach(entry.field)
+      }
       return tape?{tape,bike:winner.bike,setup:normalizeSetup(entry.setup,Infinity)}:null
     } catch {return null}
   }
@@ -139,8 +147,27 @@ export function createProfile(storage) {
   function equip(id,changes={}) {
     if (!validBike(id)) return
     state.bike=id
-    state.setups[id]=normalizeSetup({...state.setups[id],...changes},starCount(state))
+    state.setups[id]=normalizeSetup({...state.setups[id],...changes},starCount(state),state.league.owned)
     write()
+  }
+  function purchase(kind,index) {
+    const item=(kind==='paint'?paints:kind==='kit'?kits:[])[index]
+    if(!item?.price||owned(state,item)||wallet(state)<item.price)return false
+    state.league.owned.push(item.sku)
+    equip(state.bike,{[kind]:index})
+    return true
+  }
+  function tactic(index){
+    if(!Number.isInteger(index)||!tactics[index])return
+    state.league.tactic=index
+    write()
+  }
+  function beginCup(world){
+    const cup=newCup(world)
+    if(!cup)return
+    state.league.cup=cup
+    write()
+    return cup
   }
   function embark(seed) {
     if(!state.expedition) {
@@ -188,9 +215,12 @@ export function createProfile(storage) {
     const id=recordKey(event,r.assist)
     const previous=state.boards[id]?.[0]
     const result={stars:target,previous,best:false,rewards:[],run:null}
-    if (!r.finished || !tape || typeof tape!=='object' || settled.has(tape) || !unlocked(state,event)) return result
+    if (!r.finished || !tape || typeof tape!=='object' || settled.has(tape) || settled.has(r.pack) || !unlocked(state,event)) return result
     settled.add(tape)
+    if(r.pack)settled.add(r.pack)
     if(event.mode==='practice') return result
+    if(r.pack)settleRace(state,event,r,result)
+    if(event.mode==='cup'&&!result.cup)return result
     const medals=starCount(state)
     const earned=achievements(state)
     const stats=state.stats
@@ -214,6 +244,7 @@ export function createProfile(storage) {
     })
     const row={time:r.total,splits:r.splits.map(s=>s.time),penalty:r.penalty,bike,date:Date.now()}
     if(event.mode==='style')row.points=r.points
+    if(result.classification)Object.assign(row,raceStats(result.classification))
     if (target && validKey(id) && validResult(row)) {
       result.best=!previous || rank(row,previous)<0
       state.boards[id]=[...(state.boards[id]||[]),row].sort(rank).slice(0,5)
@@ -237,11 +268,12 @@ export function createProfile(storage) {
     copy.expedition=state.expedition||copy.expedition
     copy.longest=Math.max(copy.longest,state.longest)
     copy.high=Math.max(copy.high,state.high)
+    copy.league=mergeLeague(state.league,copy.league)
     state=copy
     write()
   }
   function refresh() {
     if(saved)state=read(state)
   }
-  return {get data(){return state},get saved(){return saved},ghost,recording,equip,finish,embark,supply,retire,rescue,importData,refresh}
+  return {get data(){return state},get saved(){return saved},ghost,recording,equip,tactic,purchase,beginCup,finish,embark,supply,retire,rescue,importData,refresh}
 }

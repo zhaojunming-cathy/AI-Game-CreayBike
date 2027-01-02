@@ -1,3 +1,5 @@
+import {countdown} from './src/ui/racing.js'
+import {resultCard} from './src/ui/race-card.js'
 import './style.css'
 import './src/ui/tour.css'
 import './src/ui/adaptive.css'
@@ -5,6 +7,7 @@ import './src/ui/race-ui.css'
 import './src/ui/options.css'
 import './src/ui/tour-art.css'
 import './src/ui/feedback.css'
+import './src/ui/competition.css'
 import {DefaultLoadingManager} from 'three'
 import {Race} from './src/sim/race.js'
 import {createStage} from './src/render/stage.js'
@@ -13,7 +16,7 @@ import {createAudio} from './src/sim/audio.js'
 import {followCamera} from './src/sim/camera.js'
 import {chaseView} from './src/sim/chase.js'
 import {displayPose} from './src/sim/display-pose.js'
-import {guidePose} from './src/sim/guide.js'
+import {planRace} from './src/sim/field.js'
 import {controls} from './src/sim/controls.js'
 import {readKeys} from './src/sim/bindings.js'
 import {createHud,assistance} from './src/hud.js'
@@ -21,7 +24,7 @@ import {createHub} from './src/ui/hub.js'
 import {playback} from './src/ui/playback.js'
 import {prefs} from './src/sim/preferences.js'
 import {record,saveRecord} from './src/sim/score.js'
-import {singleEvent,practiceEvent,rivalPosition,trailFor,recordKey,publicSelection} from './src/game/events.js'
+import {cupEvent,singleEvent,practiceEvent,trailFor,recordKey,publicSelection} from './src/game/events.js'
 import {createProfile,nextEvent,starCount} from './src/game/profile.js'
 import {buildBike} from './src/game/garage.js'
 import {recorder} from './src/game/replay.js'
@@ -61,6 +64,7 @@ function temporaryStorage(){
 const profile=createProfile(qa&&!params.has('persist')?temporaryStorage():undefined)
 const featured=()=>classic?singleEvent(0,'classic'):nextEvent(profile.data)
 let event=featured(),practiceOf=null,attempt,ghost,tape,previous,lastRun
+let grid=0
 let hud,keys,stage,hub,replay,ready=false,lost=false,busy=false,raf=0,prev=0,finishAudio=0,lastFrame
 const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 
@@ -80,7 +84,8 @@ function prepare(e){
   const p=profile.data,course=trailFor(e)
   const bike=e.mode==='classic'?null:e.recordedBuild?buildBike(e.recordedBuild.bike,e.recordedBuild.setup):
     buildBike(p.bike,p.setups[p.bike],e.boon)
-  race.configure({course,bike,weather:e.weather,assist:e.rideAssist||options.assist,free:e.mode==='free',lives:e.lives})
+  const plan=planRace(e,course,e.variant??e.cupId??p.stats.rides,p.league.tactic)
+  race.configure({course,bike,plan,weather:e.weather,assist:e.rideAssist||options.assist,free:e.mode==='free',lives:e.lives})
   view.reset()
   display.reset()
   tape=ghost=attempt=lastRun=null
@@ -88,6 +93,8 @@ function prepare(e){
   hud.configure(e)
 }
 function stop(){
+  grid=0
+  countdown(-1)
   clearTimeout(finishAudio)
   keys.stop()
   document.activeElement?.blur()
@@ -97,6 +104,7 @@ function stop(){
 }
 function restart(){
   if(['load','help','menu','replay','splits'].includes(screen()))return
+  if(event.mode==='cup'&&race.finished)return advance()
   if(event.mode==='expedition'&&race.mode!=='ready'){
     if(race.finished)advance()
     else hub.toast('远征途中不能重试，可暂停后返回营地。')
@@ -105,6 +113,9 @@ function restart(){
   stop()
   view.reset()
   display.reset()
+  if(race.plan&&race.mode!=='ready'&&!['cup','daily'].includes(event.mode)){
+    race.plan=planRace(event,race.course,race.plan.seed+1,profile.data.league.tactic)
+  }
   attempt=recorder()
   tape=lastRun=null
   const key=recordKey(event,race.assist)
@@ -115,6 +126,11 @@ function restart(){
   audio.pause(false)
   if(!options.mute)audio.unlock()
   race.start()
+  if(race.pack&&!manual){
+    grid=2.4
+    countdown(3,event.title+'　·　'+race.pack.size+' 人竞速')
+    audio.event('count')
+  }
   attempt.add(race)
   redraw()
   prev=performance.now()
@@ -166,7 +182,7 @@ function showPage(page,eventToShow){
   return transition(featured(),false,()=>hub.open(page,eventToShow))
 }
 function practice(index=hud.result?.weak){
-  if(screen()!=='finish'||!race.splits[index]||['expedition','practice'].includes(event.mode))return
+  if(screen()!=='finish'||!race.splits[index]||['expedition','cup','practice'].includes(event.mode))return
   practiceOf=event
   return launch(practiceEvent(event,race.course,index))
 }
@@ -175,6 +191,10 @@ function advance(){
   if(event.mode==='practice'&&practiceOf)return launch(practiceOf)
   if(event.fitting)return showPage('garage',event)
   if(hud.result.next)return launch(hud.result.next)
+  if(event.mode==='cup'){
+    const next=cupEvent(profile.data.league.cup)
+    return next&&next.cupId===event.cupId?launch(next):showPage('trial',event)
+  }
   if(event.mode==='expedition')return showPage('expedition')
   if(event.mode==='career'&&starCount(profile.data)===144)return showPage('profile')
   if(event.mode==='career')return showPage('career',event)
@@ -212,9 +232,25 @@ function watch(){
   stop()
   replay.open(tape,race.course,event.title)
 }
+function souvenir(){
+  if(screen()!=='finish'||!tape||!race.pack||race.eliminated)return
+  const at=tape.hasAir?tape.highlight+2.5:Math.min(tape.duration*.4,1.4)
+  const state=tape.sample(at)
+  const aspect=stage.camera.aspect
+  const photo=chaseView(followCamera().frame(state,0,aspect,true),state,race.course,aspect)
+  competition(photo,state.elapsed,tape)
+  try{
+    stage.draw(photo)
+    resultCard(canvas,event,race,hud.result.classification)
+  }catch{
+    hub.toast('此浏览器无法保存图片，可以截屏保留成绩。')
+  }finally{
+    redraw()
+  }
+}
 function archive(e,recording){
   const {tape,bike,setup}=recording
-  return transition({...e,recordedBuild:{bike,setup}},false,()=>{
+  return transition({...e,variant:tape.variant,soloTape:!tape.field,recordedBuild:{bike,setup}},false,()=>{
     viewingArchive=true
     replay.open(tape,race.course,e.title+'　·　个人最佳')
   })
@@ -267,6 +303,7 @@ function onEvent(name,amount=1){
     finishAudio=setTimeout(()=>audio.pause(true),1350)
     attempt.add(race,true)
     tape=attempt.finish()
+    if(race.plan)tape.variant=race.plan.seed
     data=profile.finish(event,race,tape)
     if(event.mode==='classic'){
       data.previous=previous
@@ -282,10 +319,17 @@ function onEvent(name,amount=1){
   if(name==='bailed')keys.rumble(.62,140)
   if(name==='fall'||name==='hit')keys.rumble(.93,163)
   if(name==='gate'||name==='shortcut')keys.rumble(.17,60)
-  hud.react(name,name==='bank'?amount:data)
+  if(['pass','pickup','burst','splitRace','log','cut'].includes(name)){
+    audio.event(name==='log'?'hit':name==='pickup'?amount==='coin'?'coin':'supply':name)
+    if(name==='burst')keys.rumble(.58,180)
+  }
+  hud.react(name,['bank','pass','cut','splitRace','depleted'].includes(name)?amount:data)
+  if(name==='finish'&&data.classification&&!race.eliminated){
+    stage.podium(data.classification.rows.filter(row=>!row.out),document.getElementById('podiumArt'))
+  }
 }
 const actions={screen,square,restart,confirm:confirmRun,begin:restart,pause,full,mute,home,redraw,changeAssist,switchView,
-  launch,watch,archive,advance,practice,hide:()=>hud.hide(),ready:()=>screen()==='ready',
+  launch,watch,souvenir,archive,advance,practice,hide:()=>hud.hide(),ready:()=>screen()==='ready',
   inRun:()=>screen()==='ride',pad:()=>keys?.connected,binding:e=>hud.binding(e),
   menu(value){
     keys.stop()
@@ -298,9 +342,9 @@ audio.setMuted(options.mute)
 replay=playback({
   aspect:()=>stage.camera.aspect,
   start(){prev=performance.now();requestFrame()},
-  render(p,state){
+  render(p,state,source){
     if(!stage||lost)return
-    if(!p.external)rival(p,state.elapsed)
+    competition(p,state.elapsed,source)
     stage.draw(p)
     lastFrame=p
   },
@@ -331,26 +375,27 @@ function resize(){
   else if(hub?.page&&['career','challenge','trial','garage'].includes(hub.page))hub.resize()
   else redraw()
 }
-function rival(p,elapsed){
-  if(event.rule!=='chase')return
-  const course=race.course
-  const at=rivalPosition(event,course,elapsed)
-  const next=rivalPosition(event,course,elapsed+.05)
-  const velocity=(course.metres(next)-course.metres(at))/.05
-  p.lead=guidePose(p.s,p.time,velocity,p.dt,at)
-  p.showGuide=at>p.s+1.15
+function competition(p,elapsed,source){
+  const b=race.pack
+  if(!b)return
+  p.showGuide=false
+  p.field={plan:b.plan,elapsed,out:source?.out??b.out,taken:source?.taken??b.taken,
+    stationChoice:b.stationChoice,replay:!!source}
+  p.sprint=source?source.effort(elapsed):b.effort
+  if(!options.steady)p.fov+=p.sprint*6
 }
 function compose(pose,delta){
   const p=view.frame(pose,delta,stage.camera.aspect,options.steady)
   p.showGuide=options.showGuide
-  rival(p,race.elapsed)
   if(ghost&&options.showGhost&&race.elapsed<ghost.duration)p.ghost=ghost.sample(race.elapsed)
   lastFrame=options.chase&&race.mode!=='ready'?chaseView(p,pose,race.course,stage.camera.aspect,true):p
+  competition(lastFrame,race.elapsed)
   return lastFrame
 }
 function redraw(){
   if(!stage||lost)return
   stage.draw(compose(display.current(race),0))
+  if(race.active)hud.refresh(true)
 }
 function audible(p){
   let water=0
@@ -359,7 +404,7 @@ function audible(p){
     const gain=Math.sign(x)*clamp((198-d)/160)**2
     if(Math.abs(gain)>Math.abs(water))water=gain
   }
-  audio.update({...p,pedal:race.pedal,brake:Math.max(race.brake,race.rear*.8),water,wind:clamp(p.speed/28),
+  audio.update({...p,neighbour:race.pack?.back,pedal:Math.max(race.pedal,p.sprint||0),brake:Math.max(race.brake,race.rear*.8),water,wind:clamp(p.speed/28),
     surface:race.surface,weather:event.weather,region:event.route.world})
 }
 function step(dt,input,render=true){
@@ -373,13 +418,24 @@ function step(dt,input,render=true){
     if(race.active)audible(p)
   }
 }
+function gridTick(dt){
+  const n=Math.ceil(grid/.8)
+  grid=Math.max(0,grid-dt)
+  const next=Math.ceil(grid/.8)
+  if(next!==n){
+    countdown(next,event.title+'　·　'+race.pack.size+' 人竞速')
+    audio.event(next?'count':'go')
+  }
+}
 function animate(now){
   raf=0
   if(document.hidden||lost||busy)return
   const dt=clamp((now-prev)*.001,0,.24)
   prev=now
   if(replay.playing)replay.draw(dt)
+  else if(grid&&race.active)gridTick(dt)
   else if(race.active){
+    if(race.elapsed<.58&&race.elapsed+dt>=.58)countdown(-1)
     step(dt,keys.read())
     if(setting==='auto'&&race.mode==='ride'&&resolution.sample(dt))resize()
   }

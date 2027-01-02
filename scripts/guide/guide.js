@@ -2,8 +2,8 @@
 // the interface. URL fragments are resolved against the route index.
 const $=id=>document.getElementById(id)
 const {worlds,trails}=data
-const colors={gate:'#ffae72',jump:'#dcfa76',fork:'#63dfed',bridge:'#e2b196'}
-const categories={all:'全部',gate:'旗门',jump:'跳台',fork:'分岔',bridge:'木桥'}
+const colors={gate:'#ffae72',jump:'#dcfa76',fork:'#63dfed',bridge:'#e2b196',feed:'#58b1ff',log:'#ff6b56',sprint:'#ffdc57'}
+const categories={all:'全部',gate:'旗门',jump:'跳台',fork:'分岔',bridge:'木桥',feed:'补给站',log:'倒木',sprint:'途中冲刺'}
 const km=m=>(m/1000).toFixed(2)+' km'
 const wrap=i=>(i+trails.length)%trails.length
 const link=(route,mode)=>'./Cloudbreak.html?trail='+route.id+'&mode='+mode

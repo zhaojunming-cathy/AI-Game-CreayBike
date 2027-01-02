@@ -66,6 +66,7 @@ export function checkForks(r,prevS) {
   const across=r.u*fork.side
   if (across>1.74 && across<4.66 && r.lastObstacle!==fork.rockId) {
     r.fastLines++
+    r.pack?.skill(12,r,'快线')
     r.speed=Math.min(r.bike.top,r.speed+2.7)
     r.boost=1
     r.emit('shortcut')

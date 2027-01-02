@@ -17,6 +17,10 @@ const overlapPairs=[
   ['#checked','#timer'],['#timer','#meters'],['#rideContext','#stick'],['#rideContext','.buttons'],
   ['#instruction','.buttons'],['#instruction','#stick'],['#instruction','#course'],
   ['#paceNote','#instruction'],['#stick','.buttons'],['#course','#rideContext'],
+  ['#velocity','#racePlace'],['#racePlace','#course'],['#racePlace','#actions'],
+  ['#sprint','#power'],['#power','#stick'],['#power','.buttons'],['#power','#ribbon'],
+  ['#sprint','[data-action=brake]'],['#sprint','[data-action=trick]'],['#sprint','[data-action=pedal]'],
+  ['#raceNow','#campNav'],['#raceNow','#go'],['#raceCoins','#course'],
   ['.garage-tabs','.garage-tools'],['.garage-tabs','.gear-list'],['.gear-list','[data-do=fitted]'],
   ['.replay-header','.replay-bar'],['#watch','#toStart'],['#restart','#advance'],
   ['[data-action=pump]','[data-action=jump]'],['[data-action=brake]','[data-action=pedal]']
@@ -80,7 +84,12 @@ async function inspect(size){
     await p.goto(site.href)
     await p.waitForSelector('#go')
     await click('#sound')
-    await inspectScreen('camp',['#go','#actions','#campNav'])
+    await inspectScreen('camp',['#go','#actions','#campNav','#raceNow'])
+    await click('#raceNow')
+    await inspectScreen('arena',['[data-do=series-knockout]','[data-do=series-cup]'])
+    await button('series-cup')
+    await inspectScreen('cup',['[data-do=series-cup]'])
+    await click('#leaveHub')
     await button('career')
     const menu=['#hubNav','#leaveHub']
     const launch=[...menu,'.race-foot .primary','.camera-choice']
@@ -117,7 +126,7 @@ async function inspect(size){
     const ride=['#course','#velocity','#pause','#switchView']
     if(touch)ride.push('#stick','[data-action="jump"]','[data-action="pedal"]')
     await advance(2)
-    await inspectScreen('ride',ride)
+    await inspectScreen('ride',[...ride,'#racePlace','#power','#sprint'])
     await click('#pause')
     await inspectScreen('pause')
     await click('#continue')
@@ -125,7 +134,7 @@ async function inspect(size){
     await inspectScreen('jump',ride)
     await advance(60)
     await p.waitForSelector('#advance')
-    await inspectScreen('result')
+    await inspectScreen('result',['#placement','#restart','#advance'])
     await click('#openSplits')
     await inspectScreen('splits')
     await click('#closeSplits')

@@ -5,13 +5,13 @@ export function controls(canvas,actions,options){
  const held=new Set(),actionsDown=new Map()
  const pad=document.getElementById('stick'),knob=pad.querySelector('b')
  const actionButtons=Object.fromEntries([...document.querySelectorAll('[data-action]')].map(b=>[b.dataset.action,b]))
- let drive=null,pending=false,pointerAxis=0,mouseId=-1,buttons=0
+ let drive=null,sprint=false,pending=false,pointerAxis=0,mouseId=-1,buttons=0
  let trim=0,posePointer=-1,poseBase=0,poseX=0,trick=0,swiped=false,gestureKind=''
  const controller=gamepad(actions,options,()=>pending=true,value=>trick=value)
  function start(){if(actions.ready())actions.begin()}
  function updateKnob(v){knob.style.transform='translateX('+v*32+'px)'}
  function stop(){
-   trim=0;posePointer=-1;trick=0;swiped=false;gestureKind='';held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
+   sprint=false;trim=0;posePointer=-1;trick=0;swiped=false;gestureKind='';held.clear();actionsDown.clear();mouseId=-1;buttons=0;pending=false;pointerAxis=0;drive=null;updateKnob(0)
   for(const b of document.querySelectorAll('[data-action]'))b.classList.remove('down')
  }
  function keydown(e){
@@ -36,6 +36,7 @@ export function controls(canvas,actions,options){
    if(!key)return
    e.preventDefault()
    if(e.repeat)return
+   if(key==='sprint'){if(actions.inRun())sprint=true;return}
    if(key==='trick'){
      if(actions.inRun()) {
        // The modifier is sampled when the trick is requested. This keeps the
@@ -57,6 +58,7 @@ export function controls(canvas,actions,options){
  window.addEventListener('keyup',e=>held.delete(e.code))
  window.addEventListener('blur',stop)
  function setAction(e,kind){
+   if(kind==='sprint')sprint=true
    const sliding=actionsDown.has(e.pointerId)
    actionsDown.set(e.pointerId,kind)
    for(const [key,button] of Object.entries(actionButtons))
@@ -101,7 +103,9 @@ export function controls(canvas,actions,options){
    const action=actionsDown.get(e.pointerId)
    if(action && action!=='jump' && e.pointerType!=='mouse'){
      const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-action]')?.dataset.action
-     if((action==='pump'||action==='pedal')&&hit==='jump')setAction(e,'jump')
+     if(action==='pedal'&&hit==='sprint')setAction(e,'sprint')
+     else if(action==='sprint'&&hit==='pedal')setAction(e,'pedal')
+     else if((action==='pump'||action==='pedal')&&hit==='jump')setAction(e,'jump')
      else if(action==='pedal'&&hit==='pump')setAction(e,'pump')
      else if(action==='pedal'&&hit==='brake')setAction(e,'brake')
      else if(action==='brake'||action==='rear'){
@@ -173,7 +177,8 @@ export function controls(canvas,actions,options){
    const down=(name,alias)=>held.has(options.bindings[name])||held.has(alias)||heldButton(name)
    const turn=Number(down('right','ArrowRight'))-Number(down('left','ArrowLeft'))
    const jump=pending,brake=down('brake','ArrowDown')?1:buttons.brake||0
-   const stunt=trick
+   const stunt=trick,burst=sprint
+   sprint=false
    trick=0
    pending=false
    const rear=down('rear')?1:buttons.rear||0
@@ -181,7 +186,7 @@ export function controls(canvas,actions,options){
    return {
      steer:clamp((turn||pointerAxis||buttons.steer||0)*options.sensitivity*.01,-1,1),
      pedal:down('pedal','ArrowUp')||auto?1:buttons.pedal||0,
-     brake,jump,rear,trick:stunt,pump:!!down('pump')||!!buttons.pump,
+     brake,jump,rear,sprint:burst||!!buttons.sprint,trick:stunt,pump:!!down('pump')||!!buttons.pump,
      trim:Number(down('back'))-Number(down('forward'))||trim||buttons.trim||0
    }
  }

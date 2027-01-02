@@ -3,6 +3,7 @@ import {makeTrail,segment} from '../world/trail-model.js'
 export {rivalPosition} from '../sim/rival.js'
 
 export const modeNames = {
+  race:'八人竞速', cup:'地区杯', knockout:'淘汰赛', duel:'车王对决',
   career:'生涯', challenge:'专项挑战', trial:'个人计时', style:'花式赛', free:'自由骑行',
   daily:'每日赛道', expedition:'山野远征', classic:'经典风岬', practice:'分段练习'
 }
@@ -88,6 +89,7 @@ for (const [i,e] of career.entries()) e.order=i
 export function singleEvent(index, mode='trial', weather=routes[index].weather) {
   const route=routes[index]
   const event=createEvent(route,index,mode,0,'finish',route.name,0,route.length,weather)
+  if(['race','cup','knockout','duel'].includes(mode))event.title=route.name+' · '+modeNames[mode]
   if(mode==='classic') Object.assign(event,{gold:90,limit:120,weather:'clear'})
   if(mode==='style') {
     const n=makeTrail(route).JUMPS.length
@@ -95,6 +97,12 @@ export function singleEvent(index, mode='trial', weather=routes[index].weather) 
       bronze:100+route.world*50,silver:n*100,gold:Math.floor(n*(17+.5*route.world))*10})
   }
   return event
+}
+
+export function cupEvent(cup){
+  if(!cup||cup.leg>=4)return null
+  const event=singleEvent(cup.world*4+cup.leg,'cup')
+  return {...event,cupId:cup.id,title:event.route.name+' · 第 '+(cup.leg+1)+' 站'}
 }
 
 export const styleEvents=routes.map((_,i)=>singleEvent(i,'style'))
@@ -105,7 +113,7 @@ export function publicSelection(params){
   const index=routes.findIndex(route=>route.id===params.get('trail'))
   if(index<0)return null
   const mode=params.get('mode')
-  return singleEvent(index,['free','style'].includes(mode)?mode:'trial')
+  return singleEvent(index,['free','style','race','duel','knockout'].includes(mode)?mode:'trial')
 }
 
 export function practiceEvent(event,trail,gateIndex) {
@@ -159,6 +167,10 @@ export function trailFor(event) {
 }
 
 function objective(event,course) {
+  if(event.mode==='race')return {label:'争夺前三名'}
+  if(event.mode==='knockout')return {label:'通过 6 道淘汰线'}
+  if(event.mode==='cup')return {label:'四站累计积分'}
+  if(event.mode==='duel')return {label:'击败地区车王'}
   const gates=course.GATES.length
   const forks=course.forks.filter(f=>f.s>course.START && f.s<course.FINISH).length
   const special=event.mode==='challenge'
@@ -234,6 +246,10 @@ export function goalMet(goal,r) {
 export function grade(event,r) {
   const target=goal(event,r.course)
   if (!r.finished || r.eliminated || !goalMet(target,r)) return 0
+  if(['duel','race','cup','knockout'].includes(event.mode)&&r.pack){
+    const place=1+r.pack.plan.entries.filter(e=>!r.pack.out.has(e.id)&&e.finish<r.total).length
+    return place===1?3:event.mode==='duel'?0:place<=3?2:1
+  }
   if (['free','practice'].includes(event.mode)) return 1
   if (event.mode==='style') return r.points>=event.gold?3:r.points>=event.silver?2:1
   if (r.total<=event.gold && !r.penalty && r.cleared===r.course.gateData.length) return 3

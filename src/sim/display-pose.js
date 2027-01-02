@@ -8,7 +8,7 @@ import {lerp} from '../math.js'
 const continuous=['s','u','height','speed','du','lean','steer','air','vy','compress','pedal','brake','rough','fallTime','hit','boost','press','balance','skid','rear','charge']
 export function displayPose(){
  const scratch=new Race()
- const state=Object.keys(scratch).filter(k=>k!=='emit'&&k!=='splits')
+ const state=Object.keys(scratch).filter(k=>!['emit','splits','pack'].includes(k))
  const visible={}
  let offset=0,dt=0
  function reset(){offset=dt=0}

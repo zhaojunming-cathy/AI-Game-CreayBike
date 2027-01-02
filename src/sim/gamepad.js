@@ -3,7 +3,7 @@ import {clamp} from '../math.js'
 const axis=n=>Math.sign(n)*clamp((Math.abs(n)-.14)/.84)
 const button=(pad,i)=>pad.buttons[i]?.value||Number(!!pad.buttons[i]?.pressed)
 export function analog(pad) {
-  return {steer:axis(pad.axes[0]||0),pedal:button(pad,7),brake:button(pad,6),
+  return {sprint:button(pad,10)>.5,steer:axis(pad.axes[0]||0),pedal:button(pad,7),brake:button(pad,6),
     rear:button(pad,5),pump:button(pad,1)>.3,trim:axis(pad.axes[3]||0)}
 }
 

@@ -147,7 +147,7 @@ export function createRider(shadowOf = null, equipment = null, bikeOnly = false,
   const a = V(), b = V(), toe = V();
   function update({
     time = 0, speed = 0, steer = 0, lean = 0, pitch = 0, air = 0, compress = 0,
-    brake = 0, spin = 0, trick = null, pedal = 0, wheel = 0, press = 0, balance = 0
+    brake = 0, spin = 0, trick = null, pedal = 0, wheel = 0, press = 0, balance = 0, sprint = 0
   } = {}) {
     const moving = sat(speed / 7);
     const progress = sat(spin), tuck = sin(PI * progress);
@@ -202,15 +202,16 @@ export function createRider(shadowOf = null, equipment = null, bikeOnly = false,
     crank.rotation.x = -pedal;
 
     const stroll = sin(pedal) * (.014 - .01 * unloaded);
-    const sway = stroll + .035 * lean + .065 * hipDrive;
+    const drive = sprint * (1 - sat(air * 3));
+    const sway = stroll + .046 * drive * sin(pedal) + .035 * lean + .065 * hipDrive;
     const bob = moving * (rebound + cos(pedal * 2) * .007) + .003 * sin(time * 2.33);
     const descent = Math.max(0, -pitch);
-    const hipY = 1.023 + bob - .071 * compression - .071 * move - .019 * brake - .026 * descent - .046 * press;
-    const hipZ = .206 + .073 * brake + .036 * compression + .037 * unloaded - pitch * .082 + .043*balance;
+    const hipY = 1.023 + drive * (.087 + .02 * cos(pedal * 2)) + bob - .071 * compression - .071 * move - .019 * brake - .026 * descent - .046 * press;
+    const hipZ = .206 - drive * .099 + .073 * brake + .036 * compression + .037 * unloaded - pitch * .082 + .043*balance;
     hip.position.set(sway, hipY, hipZ);
     hip.rotation.set(-.36 - .1 * compression, .038 * cos(pedal) + .08 * hipDrive, -.055 * sin(pedal));
     chest.position.copy(hip.position);
-    const fold = -.78 - .063 * moving - .116 * compression - .15 * move + descent * .337;
+    const fold = -.78 - .135 * drive - .063 * moving - .116 * compression - .15 * move + descent * .337;
     const twist = .057 * cos(pedal) + .051 * steer + (tail ? -.12 : .23) * hipDrive;
     const bank = .54 * lean - .04 * sin(pedal) + (table ? .50 : .26) * hipDrive;
     chest.rotation.set(fold, twist, bank, 'ZYX');

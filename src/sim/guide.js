@@ -6,7 +6,7 @@ import {trackX,dx,ground,metres,FINISH,JUMPS,bend,safeLine,rockData} from '../wo
 // reverse rotation with a hip-led whip or a flatter tabletop over the crest.
 export const styles=['spin','whip','table','reverse','cutback','spin']
 export const guideFlight=at=>at===JUMPS[0]?29.2:22
-function drift(s){
+function line(s){
  if(currentCourse.forkAt(s))return safeLine(s)
  let u=safeLine(s)+.21*Math.sin(s*.176+1.5)
  for(const o of rockData){
@@ -30,7 +30,7 @@ export function leadAt(s){
  for(const at of JUMPS.slice(1))ahead-=4*bell(s,at+5,26)
  return s+ahead
 }
-export function guidePose(s,time,speed,dt=1/60,d=leadAt(s)){
+export function guidePose(s,time,speed,dt=1/60,d=leadAt(s),drift=line,style=0){
  const u=drift(d),x=trackX(d)+u
  const h=.614/Math.hypot(1,dx(d),(ground(d+1)-ground(d-1))*.5)
  const left=ground(d-h,drift(d-h)),right=ground(d+h,drift(d+h))
@@ -46,7 +46,7 @@ export function guidePose(s,time,speed,dt=1/60,d=leadAt(s)){
    const q=clamp((d-at)/run)
    if(d>at&&d<at+run){
      const ya=ground(at,drift(at)),yb=ground(at+run,drift(at+run))
-     trick=styles[JUMPS.indexOf(at)%styles.length]
+     trick=styles[(JUMPS.indexOf(at)+style)%styles.length]
      // The rider pulls the bike in to accelerate the rotation, then
      // opens up to spot the landing. Keep the later whips symmetric.
      spin=q

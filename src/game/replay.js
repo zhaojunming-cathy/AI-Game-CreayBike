@@ -14,7 +14,7 @@ const timeAt=(data,i)=>(data[i] & 65535)+(data[i+1] & 65535)*65536
 // Keep the original record stride and ground / air / fall codes. The
 // unused upper range stores rotation phase plus direction for tricks.
 function poseCode(r){
-  if(r.mode==='fall'||r.eliminated)return r.side*2
+  if(r.mode==='fall'||r.eliminated&&!r.pack)return r.side*2
   if(r.grounded)return 0
   if(!r.stunt)return 1
   return Math.sign(r.stunt)*(3+(Math.abs(r.stunt)-1)*8192+Math.round(clamp(r.spin)*8191))
@@ -30,6 +30,7 @@ function writeTime(data,i,seconds) {
 
 export function recorder() {
   let data=new Int16Array(2048*stride), used=0, last=-1, interval=1/15
+  let field=null
   function add(r,end=false) {
     if (!end && r.elapsed-last<interval-.0001) return
     const same=Math.round(r.elapsed*1000)===Math.round(last*1000)
@@ -53,8 +54,23 @@ export function recorder() {
     }
     last=r.elapsed
     used+=stride
+    if(end&&r.pack){
+      const b=r.pack
+      field={seed:b.plan.seed,taken:[...b.taken],out:[...b.out],lastPass:b.highlight,
+        bursts:b.burstTimes.slice(),efforts:power,eliminated:r.eliminated}
+    }
   }
-  return {add,finish:()=>new Replay(data.slice(0,used))}
+  // Only record changes in sprint effort. 0..32 is enough for the
+  // camera and jersey animation without changing the legacy tape stride.
+  const power=[]
+  function record(r,end=false){
+    if(r.pack){
+      const sample=Math.round(r.pack.effort*32)
+      if(sample!==(power.at(-1)?.[1]??0)&&power.length<4096)power.push([Math.round(r.elapsed*1000),sample])
+    }
+    add(r,end)
+  }
+  return {add:record,finish:()=>new Replay(data.slice(0,used)).attach(field)}
 }
 
 export class Replay {
@@ -71,6 +87,45 @@ export class Replay {
       }
     }
     this.hasAir=peak>65
+    this.moments=[]
+  }
+  attach(field){
+    if(!field||!Number.isSafeInteger(field.seed)||!Array.isArray(field.taken)||field.taken.length>512||
+      !Array.isArray(field.out)||field.out.length>7||!Array.isArray(field.efforts)||field.efforts.length>4096||
+      !Array.isArray(field.bursts)||!field.bursts.every(t=>Number.isFinite(t)&&t>=0&&t<=this.duration))return this
+    const pair=(p,cap)=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[1])&&p[1]>=0&&p[1]<=cap
+    if(!field.taken.every(v=>pair(v,this.duration+.001)&&(Number.isInteger(v[0])||/^station[0-9]$/.test(v[0])))||
+      !field.out.every(v=>pair(v,86400)&&Number.isInteger(v[0]))||
+      !field.efforts.every(v=>pair(v,32)&&Number.isInteger(v[0])))return this
+    this.field=field
+    this.variant=field.seed
+    this.taken=new Map(field.taken)
+    this.out=new Map(field.out)
+    const moments=this.moments=[]
+    const clip=(from,to,label)=>{
+      const start=Math.max(0,from),end=Math.min(this.duration,to)
+      if(end-start>.35&&!moments.some(m=>start<m.end+.4&&end>m.start-.4))moments.push({start,end,label})
+    }
+    clip(this.duration-3.7,this.duration,field.eliminated?'淘汰线':'终点冲刺')
+    if(Number.isFinite(field.lastPass))clip(field.lastPass-2,field.lastPass+1.3,'超越对手')
+    if(this.hasAir)clip(this.highlight+.75,this.highlight+3.9,'精彩腾空')
+    for(const t of field.bursts.slice().reverse()){
+      if(moments.length>=3)break
+      clip(t-.4,t+2.4,'爆发提速')
+    }
+    moments.sort((a,b)=>a.start-b.start)
+    return this
+  }
+  effort(elapsed){
+    const samples=this.field?.efforts
+    if(!samples?.length)return 0
+    let lo=0,hi=samples.length
+    while(lo<hi){
+      const i=(lo+hi)>>>1
+      if(samples[i][0]<=elapsed*1000)lo=i+1
+      else hi=i
+    }
+    return lo?samples[lo-1][1]/32:0
   }
   sample(elapsed) {
     const data=this.data, t=clamp(elapsed,0,this.duration)*1000

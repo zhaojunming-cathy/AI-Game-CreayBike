@@ -40,7 +40,7 @@
       <nav id="trails" aria-label="选择路线"></nav>
       <div class="go">
         <label for="mode">出发方式</label>
-        <select id="mode"><option value="trial">个人计时</option><option value="style">花式赛</option><option value="free">自由骑行</option></select>
+        <select id="mode"><option value="race">八人竞速</option><option value="knockout">淘汰赛</option><option value="duel">车王对决</option><option value="trial">个人计时</option><option value="style">花式赛</option><option value="free">自由骑行</option></select>
         <a id="ride" href="./Cloudbreak.html">前往赛前准备 <svg><use href="#link"/></svg></a>
       </div>
     </aside>
@@ -72,6 +72,7 @@
   </div>
   <section class="events">
     <h2>赛事目标</h2>
+    <p>八人竞速有 7 名电脑对手，途中冲刺前三额外赢取金币。淘汰赛改设 6 道淘汰线，最后两名骑手决胜。地区杯从营地「竞速大厅」进入，四站积分相同看累计用时。补给站、倒木和冲刺点标注对应完整竞速路线。</p>
     <p>达到目标并完赛即可得一星。计时项目争二星要在限时内不摔车，三星还要全门零罚时。</p>
     <div id="races"></div>
     <div class="freestyle">
@@ -87,7 +88,7 @@
   </div>
 </main>
 <footer class="wrap">
-  <p>云脊速降　/　四山巡回　·　2.0</p>
+  <p>云脊速降　/　四山竞速</p>
   <p>手册与 Cloudbreak.html 放在同一目录即可离线使用。跳转只预选路线和玩法，配件请在车库调整。</p>
   <p>浏览器可能按路径分别保存进度。换设备或移动文件前，请在「档案」导出存档。</p>
   <details><summary>第三方许可</summary><pre><!--LICENSE--></pre></details>
@@ -100,6 +101,7 @@
     <tbody>
       <tr><td>转向</td><td>A / D</td><td>左摇杆</td></tr>
       <tr><td>踩踏 / 刹车</td><td>W / S</td><td>RT / LT</td></tr>
+      <tr><td>爆发冲刺</td><td>B</td><td>按下左摇杆</td></tr>
       <tr><td>后刹</td><td>X</td><td>RB</td></tr>
       <tr><td>压车 / 起跳</td><td>左 Shift / 空格</td><td>B / A</td></tr>
       <tr><td>低头 / 抬头</td><td>Q / E</td><td>右摇杆前后</td></tr>
@@ -109,6 +111,8 @@
       <tr><td>暂停 / 重试</td><td>P / R</td><td>菜单 / Y</td></tr>
     </tbody>
   </table>
+  <h3>破风与冲刺</h3>
+  <p>紧跟对手破风省力，松开踩踏恢复体力。补给站每次只能拿一件，靠左拿水壶补体力，居中取闪电补爆发，靠右取 25 金币。跑过能量胶可持续恢复。爆发攒到 50 点、体力至少 10 点时按 B 或轻点闪电。连续冲刺会耗尽体力，记得为终点留一段加速。</p>
   <h3>起跳与落地</h3>
   <p>接近坡顶时按住压车蓄力，黄箭头处按起跳，离地后出招。短跳用甩尾，转体需要更长的腾空时间。着地前收招，调整车头顺着落坡方向。H 可隐藏比赛信息。</p>
   <p>遇到「主动起跳并平稳落地」时要亲自按下起跳键，尽量顺坡落地。自然腾空不计入这项目标。</p>

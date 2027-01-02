@@ -8,6 +8,7 @@ import {worlds,weatherNames,routes} from '../src/world/routes.js'
 import {makeTrail,surfaces} from '../src/world/trail-model.js'
 import {career,challenges,styleEvents,trailFor,goal} from '../src/game/events.js'
 import {buildBike,parts,handlingBars} from '../src/game/garage.js'
+import {itemsFor} from '../src/sim/course-items.js'
 
 const here=dirname(fileURLToPath(import.meta.url))
 const root=join(here,'..')
@@ -56,6 +57,10 @@ function terrain(r,t) {
     marks.push([...sample(s),kind,label])
   }
   const dir=side=>side>0?'右':'左'
+  const {stations,hurdles,sprints}=itemsFor(t)
+  for(const zone of stations)add(zone.s,'feed','补给 · 左水壶 / 中闪电 / 右金币')
+  for(const log of hurdles)add(log.s,'log','倒木 · 靠'+dir(-log.side)+'绕行或起跳')
+  for(const [i,line] of sprints.entries())add(line.s,'sprint','途中冲刺 '+(i+1)+' · 争取前三')
   for(const g of t.gateData)add(g.s,'gate','第 '+(g.index+1)+' 门 · 靠'+dir(g.u))
   for(const [i,s] of t.JUMPS.entries())add(s,'jump','跳台 '+(i+1)+' · 坡顶')
   for(const f of t.forks)add(f.s,'fork','分岔 · '+dir(f.side)+'侧快线')
@@ -64,7 +69,8 @@ function terrain(r,t) {
   const terrain=new Set()
   for(let s=0;s<t.FINISH;s+=2)terrain.add(surfaces[t.surfaceAt(s)].name)
   return {profile,marks,terrain:[...terrain],length:profile.at(-1)[0],drop:profile[0][1],
-    gate:t.GATES.length,jump:t.JUMPS.length,fork:t.forks.length,bridge:t.bridges.length}
+    gate:t.GATES.length,jump:t.JUMPS.length,fork:t.forks.length,bridge:t.bridges.length,
+    feed:stations.length,log:hurdles.length,sprint:sprints.length}
 }
 async function entry(r,index) {
   const id=pad(index+1)

@@ -6,6 +6,7 @@ import {strict as assert} from 'node:assert'
 import {launch,prep} from './browser.mjs'
 import {routes} from '../src/world/routes.js'
 import {makeTrail} from '../src/world/trail-model.js'
+import {itemsFor} from '../src/sim/course-items.js'
 const root=process.env.OUTPUT||'deliverables/Tour'
 const url=pathToFileURL(resolve(root,'Cloudbreak-Guide.html')).href
 const dir=process.env.TRACE_DIR||'work/tour/guide'
@@ -46,7 +47,12 @@ try{
     await check()
     assert.equal(await p.locator('h1').textContent(),t.name)
     assert.equal(await p.locator('.race').count(),5)
-    assert.equal(await p.locator('#profile circle').count(),c.GATES.length+c.JUMPS.length+c.bridges.length+c.forks.length+1)
+    const {stations,hurdles,sprints}=itemsFor(c)
+    assert.equal(await p.locator('#profile circle').count(),c.GATES.length+c.JUMPS.length+c.bridges.length+c.forks.length+stations.length+hurdles.length+sprints.length+1)
+    await btn('kind','feed')
+    assert.match(await p.locator('#description').textContent(),/补给/)
+    await btn('kind','log')
+    assert.match(await p.locator('#description').textContent(),/倒木/)
     assert.equal((await p.locator('#stats dd').allTextContents())[1],Math.round(c.baseY(0)-c.baseY(c.FINISH))+'m')
     await btn('kind','gate')
     await p.locator('#position').focus()
@@ -55,7 +61,7 @@ try{
     await click('#prev')
     assert.match(await p.locator('#description').textContent(),new RegExp('第 '+(c.GATES.length-1)+' 门'))
     assert.equal(await p.locator('[data-kind=fork]').isDisabled(),!c.forks.length)
-    for(const mode of ['free','style','trial']){
+    for(const mode of ['free','style','trial','race','duel','knockout']){
       await p.selectOption('#mode',mode)
       assert.ok(await hit(mode))
     }
@@ -80,7 +86,7 @@ try{
     await screenshot('w'+width)
     report.widths.push(width)
   }
-  for(const [index,mode,button] of [[10,'style','style'],[7,'free','free'],[3,'trial','time']]){
+  for(const [index,mode,button] of [[10,'style','style'],[7,'free','free'],[3,'trial','time'],[0,'race','series-race'],[11,'duel','series-duel'],[15,'knockout','series-knockout']]){
     const r=routes[index]
     await p.goto(url+'#'+r.id)
     await p.waitForFunction(name=>document.querySelector('h1').innerText===name,r.name)

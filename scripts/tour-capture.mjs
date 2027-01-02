@@ -24,6 +24,7 @@ export async function captureRig({width=1920,height=1080,rate=60,frames=0}={}){
         const rule=policy==='mix'?'style':policy||ridge.event.rule
         const input=drive(r,rule!=='outer',rule)
         if(input.trick&&policy==='mix'&&r.trickLip%2)input.trick=1
+        if(policy==='race'&&r.pack&&r.s>=86&&r.grounded&&r.pack.energy>=50&&r.pack.stamina>30&&!r.pack.sprint)input.sprint=true
         ridge.step(dt,input,draw)
       }
     }`})

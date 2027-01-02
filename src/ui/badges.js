@@ -29,6 +29,6 @@ export function podium(event,grade){
   if(event.mode!=='career'||!grade||(event.order+1)%12)return ''
   const i=event.route.world
   return `<div class="podium">${i===3?worlds.map((w,j)=>trailBadge(j)).join(''):trailBadge(i)}
-    <strong>${i===3?'四山巡回冠军':worlds[i].name+'冠军'}</strong>
+    <strong>${i===3?'四山生涯达成':worlds[i].name+'通关'}</strong>
     <span>${i===3?'48 场生涯赛全部完成':'下一站　'+worlds[i+1].name}</span></div>`
 }

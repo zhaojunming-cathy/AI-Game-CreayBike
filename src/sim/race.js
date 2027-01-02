@@ -1,3 +1,4 @@
+import {Peloton} from './field.js'
 import {clamp,lerp,smooth,ease,sq,noise} from '../math.js'
 import {currentCourse} from '../world/course.js'
 import {PRECISION_RADIUS} from '../world/trail-model.js'
@@ -17,7 +18,8 @@ export class Race{
    this.emit=emit
    this.configure(options)
  }
- configure({course=currentCourse,bike=null,weather='clear',assist='standard',free=false,lives=Infinity}={}){
+ configure({course=currentCourse,bike=null,weather='clear',assist='standard',free=false,lives=Infinity,plan=null}={}){
+   this.plan=plan
    this.course=course
    this.bike=bike
    this.weather=weather
@@ -27,6 +29,8 @@ export class Race{
    this.reset()
  }
  reset(){
+   this.pack=this.plan?new Peloton(this.plan,this.course):null
+   this.sprintDown=false
    const {START,ground,forks}=this.course
    Object.assign(this,{mode:'ready',s:START,u:0,time:0,elapsed:0,du:0,penalty:0,crashes:0,hits:0,cleared:0,gate:0,
     splits:[],hit:0,peak:0,airSeconds:0,jumps:0,bestJump:0,airSince:0,air:0,vy:0,grounded:true,
@@ -60,6 +64,7 @@ export class Race{
    interrupt(this)
    this.stunt=this.spin=0
    this.mode='fall';this.fallTime=0;this.side=Math.sign(this.u)||1
+   this.pack?.damage(15)
    this.crashes++;if(!this.free)this.penalty+=3;this.hit=.83
    this.emit('fall',1)
  }
@@ -78,6 +83,8 @@ export class Race{
  }
  advance(delta,keys=emptyControls){
    if(!this.active)return 0
+   if(keys.sprint&&!this.sprintDown&&this.pack&&this.mode==='ride')this.pack.fire(this)
+   this.sprintDown=!!keys.sprint
    if(keys.jump&&this.mode==='ride')this.jumpWindow=.145
    if(keys.trick && this.bike && this.mode==='ride' && !this.stunt){
      this.trickRequest=clamp(Math.round(keys.trick),1,4)
@@ -97,6 +104,8 @@ export class Race{
    const k=STEP
    this.elapsed+=k
    if(this.mode==='fall'){
+     this.pack?.update(this,k,this.s,this.u)
+     if(this.finished)return
      this.time+=k*.58;this.fallTime+=k
      this.speed=Math.max(0,this.speed-17*k)
      this.s=Math.min(FINISH-.01,this.s+this.speed*.35*k)
@@ -146,14 +155,17 @@ export class Race{
    const pitchG=-9.81*rise/along
    const rolling=bike?this.resistance+.53*meadow+.009*Math.abs(this.du)*speed+this.skid*1.38
      :.29+.92*meadow+.011*Math.abs(this.du)*speed
-   const aero=.00745*speed*speed*(bike?(30.4/bike.top)**2:1)
-   const pedalForce=(.43+this.pedal*3.68*(bike?.drive??1))*(1-.76*smooth(16,30,speed))
+   const draft=this.pack?.draft&&speed>6
+   const effort=this.pack?.effort||0
+   const freshness=this.pack?.stamina!=null?.55+.45*smooth(0,26,this.pack.stamina):1
+   const aero=(draft?.81:1)*.00745*speed*speed*(bike?(30.4/bike.top)**2:1)
+   const pedalForce=(.43+this.pedal*freshness*3.68*(bike?.drive??1))*(1-.76*smooth(16,30,speed))
    const coast=Math.max(0,10.1-speed)*1.32*(1-this.brake)
    const braking=bike?clamp(this.brake*bike.brakes.power+this.rear*.48,0,1.24)*Math.max(.69,Math.sqrt(this.grip)):this.brake
    let thrust=this.grounded?pitchG+pedalForce+coast-rolling-aero-14.8*braking:-aero*.25
-   if(this.grounded)thrust-=this.scrub*8.6
+   if(this.grounded)thrust+=effort*3.46*(1-braking)-this.scrub*8.6
    if(this.stun>0)thrust=Math.min(0,thrust)
-   this.speed=clamp(speed+thrust*dt,0,bike?.top??30.6)
+   this.speed=clamp(speed+thrust*dt,0,(bike?.top??30.6)+effort*2.7)
    this.peak=Math.max(this.peak,this.speed)
    // A light steering assist points along the local trail. The remaining
    // centrifugal slip grows with speed, especially on the loose shoulders.
@@ -242,12 +254,21 @@ export class Race{
       this.du=side*Math.min(4.1,1+.168*speed);this.speed*=.49;this.hit=1
       this.height=Math.max(this.height,ground(this.s,this.u))
       this.rockCooldown=.57;this.lastObstacle=o.id;this.stun=.19
+      this.pack?.damage(8)
       this.hits++
       if(!this.free)this.penalty+=1
       interrupt(this)
       this.spring=11;this.emit('hit',clamp(speed/17,.4,1.2));break
    }
-   if(bike&&landed)bankTrick(this)
+   if(bike&&landed){
+     const prior=this.tricks
+     bankTrick(this)
+     if(this.pack&&this.takeoff>=(this.pack.lastJump??-100)+12&&this.time-this.airSince>.26){
+       this.pack.lastJump=this.takeoff
+       if(this.tricks>prior)this.pack.skill(15,this,'空中特技')
+       else if(this.landing>.6&&!this.interrupted)this.pack.skill(10,this,'平稳落地')
+     }
+   }
    if(bike)checkForks(this,s)
    if(this.gate<gateData.length&&this.s>=gateData[this.gate].s){
      const g=gateData[this.gate]
@@ -255,7 +276,8 @@ export class Race{
      const error=Math.abs(crossedAt-g.u)
      const pass=error<=g.radius
      const precise=pass && error<=PRECISION_RADIUS
-     if(precise)this.precise++
+     if(precise){this.precise++;this.pack?.skill(6,this,'精准过门')}
+     if(this.pack&&!pass)this.pack.combo=0
      this.gate++;this.checkpoint=g.s
      this.gateStreak=pass?this.gateStreak+1:0
      this.bestStreak=Math.max(this.bestStreak,this.gateStreak)
@@ -264,6 +286,8 @@ export class Race{
      this.splits.push({pass,precise,time:this.total})
      this.emit(pass?'gate':'miss',1)
    }
+   this.pack?.update(this,k,s,prevU)
+   if(this.finished)return
    if(this.s>=FINISH){
      this.mode='finish';this.finished=true;this.emit('finish')
    }

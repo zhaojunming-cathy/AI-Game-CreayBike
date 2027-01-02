@@ -1,3 +1,6 @@
+import {wallet,level,tier,refreshTasks,tasks,cupTable,owned} from '../game/league.js'
+import {riders,champion,tactics} from '../sim/field.js'
+import {cupEvent} from '../game/events.js'
 import {worlds,routes,weatherNames} from '../world/routes.js'
 import {bikes,parts,cosmetics,paints,kits,buildBike,handlingBars,stock} from '../game/garage.js'
 import {starCount,achievements,nextEvent,careerDone,challengeDone,styleDone,unlocked} from '../game/profile.js'
@@ -32,6 +35,7 @@ export function createHub(profile,options,actions,stage) {
   const camp=byId('campNav'),navbar=byId('hubNav')
   const notice=byId('toast')
   content.addEventListener('scroll',preview.draw,{passive:true})
+  let series='',shopping=null
   let page='', world=0,routeIndex=0,slot=0,free=false,daily=false,style=false,garageTab='performance'
   let weather='clear',pending=null,returnTo='',timer=0
   let recordId='',recordTop=0
@@ -51,12 +55,15 @@ export function createHub(profile,options,actions,stage) {
     world=event.route.world
     slot=event.slot
     weather=event.weather
+    series=['race','duel','cup','knockout'].includes(event.mode)?event.mode:''
     daily=event.mode==='daily'
     free=event.mode==='free'
     style=event.mode==='style'
   }
   function open(next,event=null) {
     const prior=page
+    notice.hidden=true
+    shopping=null
     if(next==='garage')garageTab='performance'
     if (next==='garage'&&!event?.fitting) returnTo=['career','trial','challenge'].includes(prior)?prior:''
     if(event&&!event.fitting) remember(event)
@@ -64,6 +71,7 @@ export function createHub(profile,options,actions,stage) {
     else if(next!==prior && next!=='garage') {
       slot=0
       daily=free=style=false
+      series=''
       weather=routes[routeIndex].weather
     }
     page=next
@@ -74,6 +82,7 @@ export function createHub(profile,options,actions,stage) {
   }
   function close(redraw=true) {
     preview.clear()
+    notice.hidden=true
     page=''
     hub.hidden=true
     document.body.classList.remove('in-hub')
@@ -81,7 +90,9 @@ export function createHub(profile,options,actions,stage) {
     if(redraw)actions.menu(false)
   }
   function back() {
+    if(page==='garage'&&shopping){shopping=null;draw();return}
     if(page==='garage' && returnTo) {
+      notice.hidden=true
       page=returnTo
       returnTo=''
       draw()
@@ -114,11 +125,41 @@ export function createHub(profile,options,actions,stage) {
     }).join('')
     let extra=''
     if(page==='challenge') extra=tab('daily',icon('watch')+'今日路线',daily)
-    if(page==='trial' && world===0)extra=action('classic',icon('flag')+'经典风岬线')
+    if(page==='trial'){
+      extra=action('series-'+(series?'solo':'race'),icon(series?'watch':'cup')+(series?'单人骑行':'竞速大厅'))
+      if(!series&&world===0)extra+=action('classic',icon('flag')+'经典风岬线')
+    }
     return `<aside class="lines"><div class="chapter-code">${worlds[world].title}</div><h2>${worlds[world].name}</h2><p>${worlds[world].advice}</p>
       <div class="select-list">${rows}</div><div class="more-modes">${extra}</div></aside>`
   }
+  function seriesList(){
+    const p=profile.data, l=p.league, cup=l.cup, boss=riders[champion(world)]
+    const modes=['race','knockout','duel','cup']
+    const hints={
+      race:'八人同场，跟车节省体力。冲线按含罚时用时排名，前三名登台。',
+      knockout:'每道淘汰线淘汰最后一人。决赛两人按含罚时用时分胜负。',
+      duel:'对手「'+boss.name+'」擅长'+boss.style+'。'+(l.bosses&(1<<world)?'已击败本地区车王。':'本地区首次获胜再得 150 金币。'),
+      cup:'每区四站，依次获 25、18、15、12、10、8、6、4 分。同分比累计用时。'+(l.titles&(1<<world)?'':'首冠另奖 300 金币。')
+    }
+    const id=routes[routeIndex].id
+    const collected=[0,1,2].filter(k=>l.crests[id]&(1<<k)).length
+    const live=cup&&cup.world===world
+    const rows=series==='cup'&&live&&cup.leg?cupTable(cup):[]
+    const results=rows.length?'<div class="series-table"><b>地区杯总榜　'+cup.leg+' / 4 站'+(cup.leg===4?'　冠军 · '+rows[0].name:'')+'</b>'+
+      rows.map((x,i)=>'<div class="'+(x.id===7?'player':'')+'"><i>'+(i+1)+'</i>'+x.name+'<strong>'+x.points+' 分</strong>'+
+        '<time>'+clockText(x.time)+'</time></div>').join('')+'</div>':''
+    const difficulty=series==='cup'&&cup&&cup.leg<4&&!live?'<p>继续'+worlds[cup.world].name+'杯赛，或重新开赛。</p>'+action('resumeCup','继续原杯赛','class="link"'):''
+    return '<h2>竞速大厅</h2><div class="race-modes">'+modes.map(k=>tab('series-'+k,modeNames[k],series===k)).join('')+
+      '</div><p>'+hints[series]+'</p>'+difficulty+results+'<small class="route-badges">山峰徽章　'+collected+' / 3　　'+(collected===3?'已集齐':series==='cup'&&l.titles&(1<<world)?'地区杯冠军':'集齐 +120 金币')+'</small>'
+  }
+  function tacticPicker(){
+    const selected=profile.data.league.tactic
+    return '<div class="tactics"><div class="part-heading"><b>竞赛骑法</b><span>'+tactics[selected].name+'</span></div>'+
+      '<div class="segmented" role="group" aria-label="竞赛骑法">'+tactics.map((t,i)=>tab('tactic-'+i,t.name,selected===i)).join('')+
+      '</div><small>'+tactics[selected].hint+'</small></div>'
+  }
   function eventList() {
+    if(page==='trial'&&series)return seriesList()
     if(daily)return `<h2>每日赛道</h2><p>按本地日期生成，同一天的起伏和旗门位置相同。</p>`
     if(page==='trial') {
       return `<h2>${routes[routeIndex].name}</h2><div class="segmented">${tab('time','计时赛',!free&&!style)}${tab('style','花式赛',style)}${tab('free','自由骑行',free)}</div>
@@ -133,23 +174,26 @@ export function createHub(profile,options,actions,stage) {
     }).join('')}</div>`
   }
   function raceCard() {
+    const cup=profile.data.league.cup
+    const inCup=series==='cup'&&cup?.world===world&&cup.leg<4
+    if(series==='cup')routeIndex=world*4+(inCup?cup.leg:0)
     const chosen=page==='career'?career[routeIndex*3+slot]:page==='challenge'?
-      (daily?dailyEvent():challenges[routeIndex*2+slot]):style?styleEvents[routeIndex]:singleEvent(routeIndex,free?'free':'trial',weather)
+      (daily?dailyEvent():challenges[routeIndex*2+slot]):inCup?cupEvent(cup):series?singleEvent(routeIndex,series):style?styleEvents[routeIndex]:singleEvent(routeIndex,free?'free':'trial',weather)
     pending=chosen
     const course=trailFor(chosen),target=goal(chosen,course), ready=unlocked(profile.data,chosen)
     const board=profile.data.boards[recordKey(chosen,options.assist)]
     const next=nextEvent(profile.data)
     const bike=activeBike()
-    const challenge=chosen.mode==='free'?'':chosen.mode==='style'?
+    const challenge=series?'<small>跟车或精准过门充能，50 点可爆发。<br>水壶补体力，闪电补爆发。</small>':chosen.mode==='free'?'':chosen.mode==='style'?
       `<small>二星　${chosen.silver} 分　　三星　${chosen.gold} 分</small>`:`<small>二星　${chosen.limit} 秒内不摔车<br>三星　${chosen.gold} 秒内全门零罚时</small>`
     const camera=chosen.mode==='classic'?'':`<div class="camera-choice" role="group" aria-label="骑行视角">
       <span>${icon('camera')}<span>视角</span></span>${tab('camera-first','第一人称',!options.chase)}${tab('camera-chase','跟车',options.chase)}</div>`
     return {course,html:`<aside class="race-card"><div class="race-details">${eventList()}
-      <div class="mission"><strong>${target.description}</strong>${challenge}
+      ${series?tacticPicker():''}<div class="mission"><strong>${target.description}</strong>${challenge}
       ${course.precision?'<small>对准两面橙旗中央的绿色菱形。</small>':''}
       ${board?`<small>个人最佳　${board[0].points?board[0].points+' 分':clockText(board[0].time)}</small>`:''}</div></div>
       <div class="race-foot">${camera}${action('garage',icon('bike')+bike.name+' · '+bike.tires.name+icon('chevron'),'class="to-garage"')}
-      ${ready?action('ride',icon('play')+'出发','class="primary"'):
+      ${ready?action('ride',icon('play')+(series==='cup'?inCup?'继续第 '+(cup.leg+1)+' 站':'开始地区杯':'出发'),'class="primary"'):
         action('recommended',icon('lock')+'先完成「'+next.title+'」','class="locked"')}</div></aside>`}
   }
   function mapPage() {
@@ -170,7 +214,8 @@ export function createHub(profile,options,actions,stage) {
     preview.show(content.querySelector('.model-zone'),'map',course)
   }
   function garagePage() {
-    const p=profile.data, bike=activeBike(),setup=p.setups[bike.id],count=starCount(p)
+    const p=profile.data,setup=p.setups[p.bike],count=starCount(p)
+    const bike=shopping?buildBike(p.bike,{...setup,[shopping.kind]:shopping.index}):activeBike()
     const frames=bikes.map(b=>tab('frame-'+b.id,`<b style="--frame:${paints[p.setups[b.id].paint].color||b.color}">${b.name}</b><span>${b.model}</span>`,b.id===bike.id)).join('')
     const baseline=buildBike(bike.id,stock)
     const bars=handlingBars(bike).map(([name,n],i)=>{
@@ -190,13 +235,13 @@ export function createHub(profile,options,actions,stage) {
         }).join('')}</div><small>${part.options[index].summary}</small></div>`
     }
     function swatches(key,title,list) {
-      const current=list[setup[key]]
-      return `<div class="part part-${key}"><div class="part-heading"><b>${title}</b><span>${current.name}</span></div><div class="swatches">${list.map((o,i)=>{
-        const label=o.name+(o.stars>count?'　需要 '+o.stars+' 星':'')
+      const current=list[bike.fitted[key]]
+      return `<div class="part part-${key}"><div class="part-heading"><b>${title}</b><span>${shopping?.kind===key?'预览 · ':''}${current.name}</span></div><div class="swatches">${list.map((o,i)=>{
+        const label=o.name+(!owned(p,o)?'　'+o.price+' 金币':o.stars>count?'　需要 '+o.stars+' 星':'')
         const color=o.color||baseline.color
         const locked=o.stars>count
-        return action(key+'-'+i,locked?icon('lock'):setup[key]===i?icon('check'):'',
-          `style="--paint:${color}" aria-label="${label}" aria-pressed="${setup[key]===i}" title="${label}"`)
+        return action(key+'-'+i,locked?icon('lock'):!owned(p,o)?icon('coin'):setup[key]===i?icon('check'):'',
+          `style="--paint:${color}" aria-label="${label}" aria-pressed="${bike.fitted[key]===i}" title="${label}"`)
       }).join('')}</div></div>`
     }
     const route=returnTo&&pending?pending.route:routes[routeIndex]
@@ -204,22 +249,25 @@ export function createHub(profile,options,actions,stage) {
     const outfits=kits.map((k,i)=>{
       const locked=k.stars>count
       return action('kit-'+i,`<span class="suit" style="--jersey:${k.jersey};--cap:${k.helmet}"></span><span>${k.name}</span>
-        ${locked?`<span class="unlock">${icon('lock')}${k.stars} 星</span>`:setup.kit===i?icon('check'):''}`,
-        `aria-pressed="${setup.kit===i}"`)
+        ${!owned(p,k)?`<span class="unlock">${icon('coin')}${k.price}</span>`:locked?`<span class="unlock">${icon('lock')}${k.stars} 星</span>`:setup.kit===i?icon('check'):''}`,
+        `aria-pressed="${bike.fitted.kit===i}"`)
     }).join('')
+    const buy=shopping?'<div class="shop-offer"><b>'+shopping.item.name+'　'+shopping.item.price+' 金币</b>'+
+      action('buy',wallet(p)>=shopping.item.price?'购买并装备':'还差 '+(shopping.item.price-wallet(p))+' 金币',wallet(p)>=shopping.item.price?'':'disabled')+
+      action('cancelBuy','取消')+'</div>':''
     const resetLabel={performance:'原厂配件',appearance:'原厂外观',rider:'初始套装'}[garageTab]
     const controls=garageTab==='performance'
       ? Object.entries(parts).map(([key,part])=>choiceStrip(key,part)).join('')
       : garageTab==='appearance'
         ? swatches('paint','车漆',paints)+choiceStrip('decal',cosmetics.decal)+choiceStrip('grips',cosmetics.grips)
-        : `<div class="outfits"><div class="part-heading"><b>骑行套装</b><span>${kits[setup.kit].name}</span></div>${outfits}</div>`
+        : tacticPicker()+`<div class="outfits"><div class="part-heading"><b>骑行套装</b><span>${shopping?.kind==='kit'?'预览 · ':''}${bike.kit.name}</span></div>${outfits}</div>`
     show(`<div class="garage-page" data-category="${garageTab}">
       <aside class="lines"><div class="chapter-code">Workshop</div><h2>我的车库</h2><p>每辆车单独保存配置</p><div class="select-list">${frames}</div></aside>
       <div class="bike-show"><h1>${bike.model}</h1><p>${bike.summary}</p>${model()}${garageTab==='performance'?'<div class="handling-bars">'+bars+'</div>':''}
         <div class="garage-tools">${action('stock',icon('reset')+resetLabel,'aria-label="'+resetLabel+'"')}${action('test',icon('play')+'试骑 · '+route.name)}</div>
       </div>
       <aside class="bike-parts"><div class="garage-tabs" role="group" aria-label="改装类别">${tabs}</div>
-      <div class="gear-list">${controls}</div>
+      <div class="gear-list"><div class="balance">${icon('coin')} ${wallet(p)} 金币</div>${buy}${controls}</div>
       ${action('fitted',returnTo?'返回赛前准备':'完成改装','class="primary"')}</aside>
       </div>`)
     content.style.setProperty('--region','var(--acid)')
@@ -250,11 +298,19 @@ export function createHub(profile,options,actions,stage) {
   }
   function profilePage() {
     const p=profile.data,medals=achievements(p)
+    refreshTasks(p.league)
+    const l=p.league
+    const taskRows=tasks.map(t=>{
+      const n=(t.weekly?l.week:l.day)[t.key]
+      return '<div><span>'+t.title+'</span><b>'+n+' / '+t.target+'</b><small>'+(n===t.target?'已领':'+'+t.coins+' 金币')+'</small></div>'
+    }).join('')
+    const totals='<div class="season-strip"><section><h2>'+tier(p)+'骑手　Lv.'+level(p)+'</h2><p>'+l.xp+' 经验　·　'+l.points+' 积分　·　'+wallet(p)+' 金币</p><p>夺冠 '+l.wins+' 次　·　登台 '+l.podiums+' 次　·　超越 '+l.passes+' 人</p>'+
+      '<p>山峰徽章 '+Object.values(l.crests).reduce((a,n)=>a+[1,2,4].filter(x=>x&n).length,0)+' / 48　·　地区杯 '+worlds.filter((_,i)=>l.titles&(1<<i)).length+' / 4　·　车王 '+worlds.filter((_,i)=>l.bosses&(1<<i)).length+' / 4</p></section><section><h2>今日任务</h2>'+taskRows+'</section></div>'
     const emblems=['wind','star','route','up','watch','mountain','bike','cup','flag','whip']
     const accomplishments=medals.map(([name,hint,done],i)=>
       `<li class="${done?'earned':''}"><span class="emblem" role="img" aria-label="${done?'已达成':'未达成'}">${icon(emblems[i])}</span><div><b>${name}</b><small>${hint}</small></div></li>`).join('')
     const optionsList=[]
-    const available=[...career,...challenges,...styleEvents,...routes.map((r,i)=>singleEvent(i)),singleEvent(0,'classic')]
+    const available=[...routes.flatMap((_,i)=>['race','knockout','duel','cup'].map(mode=>singleEvent(i,mode))),...career,...challenges,...styleEvents,...routes.map((r,i)=>singleEvent(i)),singleEvent(0,'classic')]
     const dailyKeys=new Set()
     for(const id of Object.keys(p.boards)){
       const e=recordedDaily(id)
@@ -271,7 +327,7 @@ export function createHub(profile,options,actions,stage) {
         const rows=p.boards[id]
         if(rows?.length) {
           const title=event.mode==='daily'?'每日 '+event.route.seed+' · '+event.route.name:
-            modeNames[event.mode]+' · '+event.route.name+(event.mode!=='style'&&event.title!==event.route.name?' / '+event.title:'')
+            modeNames[event.mode]+' · '+event.route.name+(['career','challenge'].includes(event.mode)&&event.title!==event.route.name?' / '+event.title:'')
           boardsById.set(id,assist==='classic'?event:{...event,rideAssist:assist})
           optionsList.push({id,title:title+'　'+({easy:'轻松',standard:'标准',pro:'进阶',classic:'原版'})[assist],date:rows[0].date})
         }
@@ -285,7 +341,7 @@ export function createHub(profile,options,actions,stage) {
     const legacy=record()
     show(`<div class="profile-page"><header><h1>骑手档案</h1><div>${action('export','导出存档')}${action('import','合并存档')}</div></header>
       <div class="stats">${stat(careerDone(p)+' / 48','生涯')+stat(challengeDone(p)+' / 32','挑战')+stat((p.stats.metres/1000).toFixed(1)+' km','骑行里程')+stat(p.stats.speed+' km/h','最高时速')+stat(p.stats.rides,'骑行次数')}</div>
-      ${trophyCase(p)}
+      ${totals}${trophyCase(p)}
       <div class="trophy-layout"><section><h2>成就　${medals.filter(m=>m[2]).length} / ${medals.length}</h2>
       <ul>${accomplishments}</ul></section><section><h2>本机排行榜</h2>${boards}
       <p>花式赛　${styleDone(p)} / 16　·　同分时用时少者优先</p>
@@ -305,9 +361,9 @@ export function createHub(profile,options,actions,stage) {
     const rows=profile.data.boards[recordId]
     const hasTape=!!profile.recording(recordId)
     content.querySelector('[data-do="archive"]').hidden=!hasTape
-    content.querySelector('[data-do="rematch"]').hidden=!unlocked(profile.data,boardsById.get(recordId))
+    content.querySelector('[data-do="rematch"]').hidden=boardsById.get(recordId).mode==='cup'||!unlocked(profile.data,boardsById.get(recordId))
     byId('ranking').innerHTML=rows.map((row,i)=>`<li><b>${pad(i+1)}</b> <strong>${row.points?row.points+' 分':clockText(row.time)}</strong>
-      <span>${bikes.find(b=>b.id===row.bike).name}　${row.points?clockText(row.time):'+'+row.penalty+' s'}</span><small>${formatDate(row.date)}</small></li>`).join('')
+      <span>${row.place?'第 '+row.place+' 名　'+row.average.toFixed(1)+' km/h':bikes.find(b=>b.id===row.bike).name+'　'+(row.points?clockText(row.time):'+'+row.penalty+' s')}</span><small>${formatDate(row.date)}</small></li>`).join('')
   }
   function draw() {
     if(!page)return
@@ -322,9 +378,11 @@ export function createHub(profile,options,actions,stage) {
   function choose(name,btn) {
     const [command,value]=name.split('-')
     const n=Number(value),p=profile.data
+    if(command!=='buy')shopping=null
     if(menu.some(([id])=>id===name))return open(name)
     switch(command) {
       case 'garage':garageTab=value;break
+      case 'tactic':profile.tactic(n);break
       case 'camera':
         options.chase=value==='chase'
         prefs.write('chase',options.chase?'1':'0')
@@ -334,14 +392,29 @@ export function createHub(profile,options,actions,stage) {
         break
       case 'world':
         world=n;routeIndex=n*4;slot=0;daily=false;weather=routes[routeIndex].weather;break
+      case 'series':
+        series=value==='solo'?'':value;free=style=false;weather=routes[routeIndex].weather;break
+      case 'resumeCup':return open('trial',cupEvent(p.league.cup))
+      case 'replaceCup':return launch(cupEvent(profile.beginCup(world)))
       case 'route':
+        if(series==='cup')series='race'
         routeIndex=n;slot=0;daily=false;weather=routes[n].weather;break
       case 'slot':slot=n;break
       case 'style':style=true;free=false;weather=routes[routeIndex].weather;break
       case 'free':free=true;style=false;break
       case 'time':style=free=false;weather=routes[routeIndex].weather;break
       case 'daily':remember(dailyEvent());break
-      case 'ride':return launch(pending)
+      case 'ride':{
+        if(pending.mode==='cup'&&pending.cupId==null){
+          if(p.league.cup&&p.league.cup.leg<4){
+            btn.textContent='确认替换进行中的地区杯'
+            btn.dataset.do='replaceCup'
+            return
+          }
+          return launch(cupEvent(profile.beginCup(world)))
+        }
+        return launch(pending)
+      }
       case 'recommended':return open('career')
       case 'classic':return launch(singleEvent(0,'classic'))
       case 'frame':profile.equip(value);break
@@ -359,7 +432,20 @@ export function createHub(profile,options,actions,stage) {
       case 'paint':case 'kit': {
         const item=(command==='paint'?paints:kits)[n]
         if(item.stars>starCount(p))return toast('生涯累计 '+item.stars+' 星解锁「'+item.name+'」')
+        if(!owned(p,item)){
+          shopping={item,kind:command,index:n}
+          redrawSelection(true)
+          content.querySelector('.shop-offer')?.scrollIntoView({block:'nearest'})
+          return
+        }
         profile.equip(p.bike,{[command]:n});break
+      }
+      case 'cancelBuy':break
+      case 'buy':{
+        if(!shopping)return
+        if(profile.purchase(shopping.kind,shopping.index))toast('已装备「'+shopping.item.name+'」　剩余 '+wallet(p)+' 金币')
+        shopping=null
+        break
       }
       case 'fitted':return back()
       case 'embark':profile.embark(Math.floor(Math.random()*4294967295));break
@@ -412,6 +498,11 @@ export function createHub(profile,options,actions,stage) {
       if (control) control.focus({preventScroll:true})
       else byId('leaveHub').focus()
     }
+  }
+  byId('raceNow').onclick=()=>{
+    const p=profile.data
+    const cup=p.league.cup
+    open('trial',cupEvent(cup)||singleEvent(nextEvent(p).index,'race'))
   }
   camp.innerHTML=nav()
   navbar.innerHTML=nav()

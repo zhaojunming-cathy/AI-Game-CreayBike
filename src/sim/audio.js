@@ -234,7 +234,26 @@ function makeLibrary(ctx) {
       out[i] = env * (Math.sin(phase) + .24 * Math.sin(2 * phase) + .31 * hiss + .11 * Math.sin(3.13 * phase))
     }
   })
-  return { breeze, cascade, tyre, slow: freehub(7, 5), fast: freehub(20, 15), pads, grab, metal, chips, blades, impact, skid, flyby, bird }
+  // Short synthetic transients, with distinct attacks for a brass token,
+  // an electronic timing gate and the diffuse clap of the finish crowd.
+  const pickup=make(.33,out=>{
+    tap(out,0,1810,.048,.74,.008)
+    tap(out,.01,2840,.063,.31,.012)
+    spray(out,0,.026,.13,950,7800,.011)
+  })
+  const start=make(.26,out=>{
+    tap(out,0,780,.06,.62,.002)
+    tap(out,.004,1560,.042,.17,.003)
+  })
+  const crowd=make(1.9,out=>{
+    spray(out,0,1.82,.29,260,2560,.55)
+    for(let i=0;i<154;i++){
+      const at=random()*1.74
+      spray(out,at,.057,.25+random()*.24,375,4300,.014)
+      tap(out,at,375+random()*600,.007,.124,.22)
+    }
+  },{stereo:true})
+  return { pickup, start, crowd, breeze, cascade, tyre, slow: freehub(7, 5), fast: freehub(20, 15), pads, grab, metal, chips, blades, impact, skid, flyby, bird }
 }
 
 function buildMix(ctx, bank = makeLibrary(ctx)) {
@@ -310,6 +329,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
   const tyres = loop(bank.tyre, 61, 5200)
   const hubSlow = loop(bank.slow, 560, 6200)
   const hubFast = loop(bank.fast, 560, 6400)
+  const neighbour=loop(bank.fast,340,3750,1.49)
   const brakes = loop(bank.pads, 370, 6700)
   const scrub = loop(bank.skid, 140, 5200)
   const weather = loop(bank.cascade, 680, 7400, .64)
@@ -367,6 +387,23 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     cooldown.set(name, t + (name === 'land' || name === 'hit' ? .105 : .18))
     const a = clamp(intensity, 0, 1.5)
     switch (name) {
+      case 'count':case 'go':
+        play(bank.start,.31,0,name==='go'?1.78:1)
+        break
+      case 'supply':case 'coin':
+        play(bank.pickup,name==='coin'?.15:.27,.04,name==='coin'?1:.72)
+        break
+      case 'pass':case 'cut':
+        play(bank.flyby,.35,-.63,1.35)
+        break
+      case 'splitRace':
+        play(bank.start,.18,.32,1.4)
+        break
+      case 'burst':
+        play(bank.metal,.37,.14,1.23)
+        play(bank.flyby,.56,-.27,.82,.04,true)
+        play(bank.flyby,.42,.49,1,.33,true)
+        break
       case 'pump':
         play(bank.impact,.17*a,.03,.85)
         play(bank.flyby,.19*a,-.15,1.22,.08)
@@ -406,6 +443,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
         play(bank.flyby, .42 * a, random() < .5 ? -.61 : .61, vary() * 1.65, 0, true)
         break
       case 'finish':
+        play(bank.crowd,.51,0,1.15)
         play(bank.flyby, .55 * a, -.47, 1.27, 0, true)
         play(bank.flyby, .45 * a, .53, .86, .153, true)
         play(bank.impact, .33 * a, 0, .69, .34, true)
@@ -423,8 +461,11 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     const grounded = 1 - smooth((air - .018) / .16), contact = grounded * rolling
     const turn = clamp(steer, -1, 1), flow = clamp(p.wind ?? .5), vertical = clamp(Math.abs(vy) / 11)
     const nearness = clamp(Math.abs(water))
+    const gap=p.neighbour
+    const adjacent=gap?clamp(1-Math.abs(gap.gap)/12):0
+    neighbour(t,.21*adjacent*rolling,clamp(.52+v*.62,.61,1.36),clamp((gap?.lateral||0)*.6,-1,1),1500+adjacent*2500)
     const gust = 1 + .21 * Math.sin(time * 2.4 + s * .01) + .12 * Math.sin(time * 6.2)
-    const rush = (.021 + .021 * flow + .37 * v ** 1.35 + .033 * vertical) * gust
+    const rush = (.021 + (p.sprint||0)*.15 + .021 * flow + .37 * v ** 1.35 + .033 * vertical) * gust
     wind(t, rush * (.8 + .2 * grounded), .68 + .59 * v, -.16 * turn, 1100 + 1840 * v * gust)
     const pressure = (.66 + .39 * flow) * (.51 + .49 * grounded)
     buffeting(t, rush * pressure, .55 + .56 * v, -.24 * turn, 115 + 94 * v)
