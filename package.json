@@ -6,6 +6,11 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build && node scripts/offline.mjs && node scripts/build-pwa.mjs",
+    "build:douyin": "node scripts/build-douyin.mjs",
+    "package:douyin": "node scripts/build-douyin.mjs --zip",
+    "test:douyin": "npm run build:douyin && node scripts/test-douyin.mjs",
+    "test:douyin:layout": "node scripts/build-douyin.mjs --test && node scripts/test-douyin-layout.mjs",
+    "test:douyin:webgl": "node scripts/build-douyin.mjs --test && node scripts/test-douyin-webgl.mjs",
     "phone": "node scripts/phone.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
     "test": "node --test tests/*.test.mjs",
@@ -35,10 +40,12 @@
   "dependencies": {
     "@fontsource/barlow": "^6.0.1",
     "@fontsource/barlow-condensed": "^6.0.1",
+    "linkedom": "^0.18.15",
     "three": "0.180.0"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "fontkit": "^3.1.1",
     "playwright": "^1.58.0",
     "qrcode-generator": "2.0.4",
     "sharp": "^0.34.5",

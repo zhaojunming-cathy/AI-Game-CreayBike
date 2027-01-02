@@ -97,6 +97,7 @@ export function gamepad(actions,options,hop,trick) {
   }
   function rumble(intensity,duration=90) {
     const motor=device?.vibrationActuator
+    if(options.rumble&&!blocked&&!motor?.playEffect)actions.platform?.vibrate?.(intensity,duration)
     if(!options.rumble||!motor?.playEffect||blocked)return
     try {
       motor.playEffect('dual-rumble',{duration,strongMagnitude:clamp(intensity*.84),weakMagnitude:clamp(intensity)})?.catch(()=>{})

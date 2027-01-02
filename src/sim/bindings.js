@@ -37,7 +37,7 @@ export function bindingEditor(container,options,changed){
      <p>方向键也能转向、踩踏和制动。按住压车蓄力，再按起跳。空中压低或抬高车头，尽量顺坡落地。</p>
      <p>腾空后按特技键做甩尾。按住压车做 360° 转体，按住压低车头做桌面动作，按住后刹做车把旋转。按视角键可从后方观看。</p>
      <p>鼠标左键拖动转向，轻点起跳，中键踩踏，右键刹车。</p>
-     <p>P 暂停　R 重试　V 视角　M 静音　H 隐藏界面　F 全屏　C 方形画幅</p>
+     <p>P 暂停　R 重试　V 视角　M 静音　H 隐藏界面${document.getElementById('expand')?'　F 全屏':''}　C 方形画幅</p>
     </details>`
     note=container.querySelector('small')
     container.firstElementChild.ontoggle=e=>{if(!e.target.open)cancel()}

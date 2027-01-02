@@ -1,0 +1,516 @@
+import test,{before,after} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtemp,mkdir,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {atob,btoa} from '../src/douyin/compat.js'
+import {sounds} from '../src/douyin/audio.js'
+import {storageFor,viewport} from '../src/douyin/platform.js'
+import {career} from '../src/game/events.js'
+import {bundleGame} from '../scripts/douyin-bundle.mjs'
+import {runGame} from '../scripts/douyin-harness.mjs'
+
+let dir,js
+before(async()=>{
+  dir=await mkdtemp(join(tmpdir(),'cloudbreak-tests-'))
+  await mkdir(join(dir,'assets/ui'),{recursive:true})
+  js=Buffer.from(await bundleGame(dir,true)).toString()
+})
+after(async()=>{if(dir)await rm(dir,{recursive:true,force:true})})
+const launch=options=>runGame(js,options)
+const safeArea={left:0,right:393,top:59,bottom:818}
+const menu={top:69,bottom:101,left:766,right:844}
+
+test('native binary encoding and storage preserve the web save contract',()=>{
+  const storage=storageFor({setStorageSync(){throw {errMsg:'setStorage:fail exceed limit'}}})
+  assert.throws(()=>storage.setItem('k','v'),{name:'QuotaExceededError'})
+  for(const length of [1,2,3,256,4097]){
+    const bytes=Buffer.from(Array.from({length},(_,i)=>i%256))
+    const encoded=btoa(bytes.toString('latin1'))
+    assert.equal(encoded,bytes.toString('base64'))
+    assert.equal(atob(encoded),bytes.toString('latin1'))
+  }
+  const layout=viewport({windowWidth:852,windowHeight:393,pixelRatio:3,safeArea},menu)
+  assert.equal(layout.left,59)
+  assert.equal(layout.cap.left,766)
+})
+
+function checkButtons(t){
+  const {width,height,cap}=t.ui.layout
+  for(const {node,x,y,w,h,kind} of t.ui.areas){
+    assert.ok(x>=0&&y>=0&&x+w<=width+.01&&y+h<=height+.01)
+    if(cap&&kind!=='scroll'&&kind!=='model')assert.ok(
+      x+w<=cap.left||x>=cap.right||y+h<=cap.top||y>=cap.bottom,
+      'capsule covers '+(node.id||node.dataset.do||node.textContent))
+  }
+}
+
+test('cold launch reads saved stars and preferences after the host restores storage',async()=>{
+  function onLaunch(storage){
+    storage.set('cloudbreak.tour.v1',JSON.stringify({version:1,stars:{[career[0].key]:2}}))
+    storage.set('cloudbreak.assist','pro')
+    storage.set('cloudbreak.quality','high')
+    storage.set('cloudbreak.mute','1')
+  }
+  for(const skipShow of [false,true]){
+    let first=true
+    const storage=new Map()
+    storage.get=function(key){
+      if(key==='cloudbreak.tour.v1'&&first){first=false;return ''}
+      return Map.prototype.get.call(this,key)
+    }
+    const t=await launch({onLaunch,skipShow,storage})
+    assert.equal(t.state.page,'ready')
+    assert.equal(t.state.event,career[1].title)
+    assert.equal(t.state.stars,2)
+    assert.equal(t.state.assist,'pro')
+    assert.equal(t.state.quality,'high')
+    assert.equal(t.state.muted,true)
+    const original=t.ui.game
+    t.events.Show({})
+    await t.tick(25)
+    assert.equal(t.ui.game,original)
+  }
+})
+
+test('Douyin excludes browser installation, offline prompts and fullscreen from all menus',async()=>{
+  for(const appName of ['Douyin','douyin_web']){
+    const t=await launch({appName,safeArea,menu})
+    const {document}=t.ui
+    assert.equal(document.querySelector('#installGame,#installSettings,#installPanel,#offlineState,#installAction,#expand'),null)
+    const toolbar=()=>t.ui.areas.filter(a=>a.node.closest('#actions')).map(a=>a.node.id).sort()
+    assert.deepEqual([...toolbar()],['settings','sound'])
+    // The old install button must not leave an invisible touch target.
+    await t.tap(657,34)
+    assert.equal(t.state.page,'ready')
+    assert.equal(t.state.muted,false)
+    await t.click('#settings')
+    assert.equal(t.state.page,'help')
+    assert.doesNotMatch(document.getElementById('helpPanel').textContent,/安装|离线|添加到桌面|全屏|PWA/)
+    const help=t.area('#helpPanel')
+    const assist=t.area('#assistLabel [value=standard]')
+    assert.ok(assist.y-help.y<60,'no empty row above the first option')
+    t.area('#qualityLabel [value=low]')
+    await t.click('#closeHelp')
+    await t.click('#go')
+    await t.tick(7)
+    assert.deepEqual([...toolbar()],['pause','sound','switchView'])
+    await t.click('#pause')
+    await t.click('#help')
+    assert.equal(t.state.page,'help')
+    assert.equal(document.querySelector('#installSettings'),null)
+    await t.click('#closeHelp')
+    assert.equal(t.state.page,'paused')
+  }
+})
+
+test('compact phone keeps settings and scrolled workshop controls clear of the capsule',async()=>{
+  for(const top of [8,69]){
+    const t=await launch({width:568,height:320,menu:{left:482,right:560,top,bottom:top+32},
+      safeArea:top===69?{left:0,right:320,top:59,bottom:534}:undefined})
+    await t.click('#settings')
+    checkButtons(t)
+    await t.click('#closeHelp')
+    await t.click('#campNav [data-do=garage]')
+    for(const page of ['garage-appearance','garage-rider','garage-performance']){
+      await t.click('[data-do='+page+']')
+      checkButtons(t)
+      await t.scroll('.gear-list',31)
+      checkButtons(t)
+    }
+  }
+})
+
+test('native buttons expose the web hub without overlapping the Douyin capsule',async()=>{
+  const initial={...menu,top:10,bottom:42}
+  const t=await launch({safeArea,menu:initial})
+  assert.equal(t.state.page,'ready')
+  assert.equal(t.ui.document.getElementById('goText').textContent,'开始生涯')
+  const check=()=>checkButtons(t)
+  check()
+  Object.assign(initial,menu)
+  await t.click('#settings')
+  assert.equal(t.ui.layout.cap.top,69)
+  check()
+  await t.scroll('#helpPanel',258)
+  assert.ok(t.state.scroll>0)
+  t.area('#qualityLabel [value=low]')
+  check()
+  await t.scroll('#helpPanel',200)
+  check()
+  await t.click('#closeHelp')
+  await t.click('#campNav [data-do=career]')
+  check()
+  await t.click('[data-do=slot-1]')
+  t.area('[data-do=recommended]')
+  assert.equal(t.ui.areas.some(a=>a.node.dataset.do==='ride'),false)
+  await t.click('[data-do=recommended]')
+  for(const page of ['trial','challenge','expedition','profile','garage']){
+    await t.click('#hubNav [data-do='+page+']')
+    assert.equal(t.state.page,page)
+    check()
+  }
+  await t.click('[data-do=garage-rider]')
+  await t.scroll('.gear-list',170)
+  await t.click('[data-do=kit-1]')
+  assert.match(t.state.active,/kit-1/)
+  await t.click('.inspect-bike')
+  assert.equal(t.state.zoom,'查看全车')
+  await t.click('[data-do=garage-appearance]')
+  await t.scroll('.gear-list',95)
+  await t.click('[data-part=decal][data-index="2"]')
+  await t.click('[data-do=garage-performance]')
+  await t.click('[data-part=tires][data-index="1"]')
+  await t.scroll('.gear-list',300)
+  t.area('[data-part=brakes]')
+  await t.click('[data-do=test]')
+  await t.tick(8)
+  assert.ok(t.ui.game.event.fitting)
+  await t.click('#pause')
+  await t.click('#home')
+  await t.tick(8)
+  assert.equal(t.state.page,'garage')
+  const setup=t.ui.game.profile.data.setups.trail
+  assert.equal(setup.kit,1)
+  assert.equal(setup.tires,1)
+  assert.equal(setup.decal,2)
+})
+
+test('trial, freestyle, weather, challenge and expedition use the original selectors',async()=>{
+  const t=await launch()
+  await t.click('#campNav [data-do=trial]')
+  await t.click('[data-do=world-3]')
+  await t.click('[data-do=route-14]')
+  await t.click('[data-do=style]')
+  assert.match(t.state.active,/style/)
+  await t.click('[data-do=free]')
+  await t.click('.condition [value=rain]')
+  await t.click('[data-do=camera-chase]')
+  assert.match(t.state.active,/free\/rain\/camera-chase/)
+  await t.click('[data-do=ride]')
+  await t.tick(8)
+  assert.equal(t.state.weather,'rain')
+  assert.equal(t.ui.game.event.mode,'free')
+  assert.equal(t.ui.game.event.index,14)
+  await t.click('#pause')
+  await t.click('#home')
+  await t.tick(8)
+  await t.click('#campNav [data-do=challenge]')
+  await t.click('[data-do=daily]')
+  assert.match(t.state.active,/daily/)
+  await t.click('#hubNav [data-do=expedition]')
+  await t.click('[data-do=embark]')
+  assert.equal(t.state.run,0)
+  t.area('[data-do=path-0]')
+  t.area('[data-do=path-1]')
+  await t.click('[data-do=retire]')
+  assert.ok(t.ui.game.profile.data.expedition)
+  await t.click('[data-do=confirmRetire]')
+  assert.ok(!t.ui.game.profile.data.expedition)
+})
+
+test('touch gestures stay simultaneous and disappear on background interruption',async()=>{
+  const t=await launch()
+  await t.click('#go')
+  const {keys}=t.ui.game
+  const [x,y]=t.point('#stick')
+  t.input('Start',x,y)
+  t.input('Move',x+39,y)
+  t.input('Start',...t.point('[data-action=pump]'),1)
+  const pressed=keys.read()
+  assert.equal(pressed.pump,true)
+  assert.ok(pressed.steer>.6)
+  const [jx,jy]=t.point('[data-action=jump]')
+  t.input('Move',jx,jy,1)
+  t.input('Move',jx-37,jy+18,1)
+  const jump=keys.read()
+  assert.ok(jump.jump)
+  assert.equal(jump.trick,1)
+  assert.ok(jump.trim>0)
+  assert.ok(!keys.read().jump)
+  t.events.Hide()
+  const elapsed=t.state.elapsed
+  assert.equal(t.state.page,'paused')
+  assert.equal(keys.read().steer,0)
+  assert.equal(keys.read().trim,0)
+  t.events.Show()
+  await t.tick(8)
+  assert.equal(t.state.elapsed,elapsed)
+  await t.click('#continue')
+  const [bx,by]=t.point('[data-action=brake]')
+  t.input('Start',bx,by,2)
+  t.input('Move',bx,by-42,2)
+  assert.equal(keys.read().rear,1)
+  t.input('Start',...t.point('[data-action=pedal]'),4)
+  t.events.TouchEnd({changedTouches:[],touches:[{identifier:4}]})
+  assert.equal(keys.read().rear,0)
+  assert.equal(keys.read().pedal,1)
+  t.events.TouchCancel({})
+  assert.equal(keys.read().pedal,0)
+  t.input('Start',...t.point('[data-action=pump]'),3)
+  t.input('End',...t.point('[data-action=jump]'),3)
+  assert.equal(keys.read().jump,true)
+  t.events.AudioInterruptionBegin()
+  await t.tick()
+  assert.equal(t.state.page,'paused')
+})
+
+test('a swipe across sensitivity only edits the slider for a horizontal drag',async()=>{
+  const t=await launch({width:568,height:320})
+  await t.click('#settings')
+  const [x,y]=t.point('#sensitivity',.2)
+  const [right]=t.point('#sensitivity',.8)
+  t.input('Start',x,y)
+  t.input('Cancel',x,y)
+  await t.tick()
+  assert.equal(t.state.sensitivity,100)
+  t.input('Start',x,y)
+  t.input('Move',right,y+2)
+  await t.tick()
+  assert.equal(t.state.sensitivity,116)
+  t.input('End',right,y+2)
+  assert.equal(t.state.scroll,0)
+  t.input('Start',x,y)
+  t.input('Move',x+2,y-38)
+  t.input('End',x+4,y-75)
+  await t.tick()
+  assert.ok(t.state.scroll>70)
+  assert.equal(t.state.sensitivity,116)
+  assert.equal(t.storage.get('cloudbreak.sensitivity'),'116')
+})
+
+test('a small phone can scroll through controls, read gestures and save the original options',async()=>{
+  const t=await launch({width:568,height:320})
+  await t.click('#settings')
+  await t.click('#assistLabel [value=pro]')
+  await t.click('#autoPedal')
+  await t.click('#sensitivity',.8)
+  assert.equal(t.state.sensitivity,116)
+  assert.equal(t.state.assist,'pro')
+  assert.equal(t.state.auto,true)
+  await t.scroll('#helpPanel',270)
+  assert.ok(t.state.scroll>0)
+  assert.equal(t.state.sensitivity,116)
+  await t.click('#steady')
+  await t.click('#square')
+  assert.equal(t.ui.game.options.steady,true)
+  assert.equal(t.state.square,true)
+  await t.scroll('#helpPanel',350)
+  const help=t.ui.document.getElementById('touchHelp')
+  const open=help.open
+  await t.click('#touchHelp summary')
+  assert.equal(help.open,!open)
+  await t.click('#closeHelp')
+  await t.click('#go')
+  await t.click('#pause')
+  await t.click('#help')
+  assert.equal(t.state.page,'help')
+  assert.ok(!t.ui.areas.some(a=>a.node.matches('#assistLabel button,#qualityLabel button')))
+  await t.click('#closeHelp')
+  await t.click('#home')
+  await t.tick(8)
+  await t.click('#settings')
+  await t.scroll('#helpPanel',435)
+  await t.click('#qualityLabel [value=medium]')
+  assert.equal(t.restarts,1)
+  const resumed=await launch({storage:t.storage,width:1024,height:768})
+  assert.equal(resumed.state.quality,'medium')
+  assert.equal(resumed.state.assist,'pro')
+  assert.equal(resumed.state.sensitivity,116)
+  assert.equal(resumed.state.square,true)
+  await resumed.click('#settings')
+  assert.equal(resumed.state.page,'help')
+  await resumed.click('#closeHelp')
+  assert.equal(resumed.state.page,'ready')
+})
+
+test('archive import only reads on confirmation and invalid data preserves the local setup',async()=>{
+  const t=await launch()
+  await t.click('#campNav [data-do=profile]')
+  await t.click('[data-do=export]')
+  const saved=JSON.parse(t.clipboard)
+  assert.equal(saved.bike,'trail')
+  saved.setups.trail.tires=1
+  t.clipboard=JSON.stringify(saved)
+  await t.click('[data-do=import]')
+  t.confirmation.success({confirm:false})
+  assert.equal(t.ui.game.profile.data.setups.trail.tires,0)
+  await t.click('[data-do=import]')
+  t.confirmation.success({confirm:true})
+  await t.tick(3)
+  assert.equal(t.ui.game.profile.data.setups.trail.tires,1)
+  t.clipboard='bad save'
+  await t.click('[data-do=import]')
+  t.confirmation.success({confirm:true})
+  await t.tick(3)
+  assert.match(t.ui.document.getElementById('toast').textContent,/无法读取/)
+  assert.equal(t.ui.game.profile.data.setups.trail.tires,1)
+})
+
+test('finish, replay, gate practice, best ghost and rematch share the stored race',async()=>{
+  const t=await launch({width:1024,height:768})
+  const race=t.ui.game.event.key
+  await t.click('#go')
+  await t.tick(930)
+  assert.equal(t.state.page,'finish')
+  assert.ok(t.state.stars>0)
+  const stars=t.state.stars
+  await t.click('#watch')
+  await t.tick(9)
+  assert.equal(t.state.page,'replay')
+  assert.ok(t.state.replay>0)
+  await t.click('#playReplay')
+  await t.click('#cameraReplay')
+  await t.click('#rateReplay')
+  assert.equal(t.state.camera,'第一视角')
+  assert.equal(t.state.rate,'0.5×')
+  assert.equal(t.state.playing,false)
+  await t.click('#scrub',.8)
+  const at=t.state.replay
+  assert.ok(at>15)
+  await t.tick(5)
+  assert.equal(t.state.replay,at)
+  await t.click('#playReplay')
+  await t.tick(5)
+  assert.ok(t.state.replay>at)
+  await t.click('#exitReplay')
+  await t.click('#openSplits')
+  await t.click('#splitRows [data-gate]')
+  await t.tick(6)
+  assert.equal(t.ui.game.event.mode,'practice')
+  await t.tick(480)
+  assert.equal(t.state.page,'finish')
+  assert.equal(t.state.stars,stars)
+  await t.click('#advance')
+  await t.tick(6)
+  assert.equal(t.ui.game.event.key,race)
+  await t.click('#pause')
+  await t.click('#home')
+  await t.tick(6)
+  await t.click('#campNav [data-do=profile]')
+  await t.scroll('#hubContent',900)
+  await t.click('.choices-open')
+  await t.click('#recordList button')
+  await t.click('[data-do=archive]')
+  await t.tick(6)
+  assert.equal(t.state.page,'replay')
+  assert.match(t.ui.document.getElementById('replayName').textContent,/个人最佳/)
+  await t.click('#exitReplay')
+  await t.tick(6)
+  assert.equal(t.state.page,'profile')
+  await t.click('[data-do=rematch]')
+  await t.tick(6)
+  assert.equal(t.state.page,'ride')
+  assert.equal(t.ui.game.event.key,race)
+})
+
+test('native PC input supports keyboard bindings, mouse button chords and losing focus',async()=>{
+  const t=await launch({appName:'douyin_web',width:1280,height:720})
+  const {KeyDown,KeyUp,MouseDown,MouseMove,MouseUp}=t.events
+  const {keys}=t.ui.game
+  KeyDown({key:'Enter'})
+  KeyUp({key:'Enter'})
+  await t.tick()
+  assert.equal(t.state.page,'ride')
+  KeyDown({key:'w'})
+  KeyDown({key:'ArrowLeft'})
+  const left=keys.read()
+  assert.equal(left.steer,-1)
+  assert.equal(left.pedal,1)
+  KeyUp({key:'w'})
+  KeyUp({key:'ArrowLeft'})
+  MouseDown({x:450,y:330,button:0})
+  MouseMove({x:556,y:330})
+  MouseDown({x:556,y:330,button:2})
+  assert.ok(keys.read().steer>.5)
+  assert.equal(keys.read().brake,1)
+  MouseUp({x:556,y:330,button:2})
+  MouseUp({x:556,y:330,button:0})
+  assert.equal(keys.read().brake,0)
+  assert.equal(keys.read().steer,0)
+  KeyDown({key:'v'})
+  await t.tick(2)
+  assert.ok(t.state.chase)
+  t.events.Hide()
+  t.events.Show()
+  await t.tick(2)
+  KeyDown({key:'v'})
+  KeyUp({key:'v'})
+  await t.tick()
+  assert.equal(t.state.chase,false)
+})
+
+test('the native buffer mixer stops every loop and cancels queued impacts on pause',()=>{
+  const voices=new Set(),formats=[]
+  const ctx={
+    createBuffer(numberOfChannels,n,sampleRate){
+      formats.push([numberOfChannels,sampleRate])
+      const channels=Array.from({length:numberOfChannels},()=>new Float32Array(n))
+      return {numberOfChannels,getChannelData:i=>channels[i]}
+    },
+    createBufferSource(){
+      return {playbackRate:{value:1},connect(){},start(){voices.add(this)},stop(){voices.delete(this)}}
+    },
+    createGain:()=>({gain:{},connect(){}})
+  }
+  const audio=sounds({getAudioContext:()=>ctx})
+  audio.prepare()
+  assert.equal(audio.mode,'buffers')
+  assert.ok(formats.some(([channels,rate])=>channels===2&&rate===24000))
+  assert.equal(voices.size,0)
+  audio.pause(false)
+  audio.update({speed:17,weather:'rain',brake:.46,skid:.4,region:1,surface:'gravel'})
+  assert.ok([...voices].filter(s=>s.loop).length>=6)
+  assert.ok([...voices].some(s=>s.playbackRate.value!==1))
+  audio.event('fall')
+  audio.pause(true)
+  assert.equal(voices.size,0)
+  audio.dispose()
+})
+
+test('the packaged PCM fallback reuses sounds and obeys mute',()=>{
+  const live=new Set(),names=new Set()
+  const audio=sounds({createInnerAudioContext:()=>({
+    play(){live.add(this);names.add(this.src)},stop(){live.delete(this)}
+  })})
+  audio.unlock()
+  audio.pause(false)
+  assert.equal(audio.mode,'clips')
+  audio.update({speed:15,weather:'clear',surface:'wood'})
+  assert.ok(names.has('audio/tyre.wav')&&names.has('audio/impact.wav'))
+  audio.setMuted(true)
+  audio.event('gate')
+  assert.equal(live.size,0)
+  audio.setMuted(false)
+  audio.event('jump')
+  assert.ok(names.has('audio/metal.wav'))
+  audio.dispose()
+  assert.equal(live.size,0)
+})
+
+test('competition hall selects events and tactics, then runs a sprint through classification',async()=>{
+  const t=await launch({safeArea,menu})
+  await t.click('#raceNow')
+  assert.equal(t.state.page,'trial')
+  for(const mode of ['knockout','cup','duel','race']){
+    await t.click('[data-do=series-'+mode+']')
+    assert.ok(t.state.active.includes('series-'+mode))
+  }
+  await t.click('[data-do=tactic-1]')
+  assert.ok(t.state.active.includes('tactic-1'))
+  await t.click('[data-do=ride]')
+  await t.tick(8)
+  assert.equal(t.state.riders,8)
+  assert.ok(t.state.grid)
+  await t.tick(52)
+  const sprint=t.area('#sprint'),brake=t.area('[data-action=brake]'),trick=t.area('[data-action=trick]')
+  assert.equal(t.ui.areas.filter(a=>a.node.id==='sprint').length,1)
+  assert.equal(sprint.x+sprint.w/2,brake.x+brake.w/2)
+  assert.equal(sprint.y+sprint.h/2,trick.y+trick.h/2)
+  t.ui.game.race.pack.energy=80
+  await t.click('#sprint')
+  assert.equal(t.ui.game.race.pack.bursts,1)
+  await t.tick(3200)
+  assert.equal(t.state.page,'finish')
+  assert.equal(t.ui.document.getElementById('classRows').children.length,8)
+})

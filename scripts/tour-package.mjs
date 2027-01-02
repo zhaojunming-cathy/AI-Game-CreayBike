@@ -14,11 +14,11 @@ await mkdir(tour,{recursive:true})
 const tmp=await mkdtemp(join(root,'.tour-'))
 const media=process.argv.includes('--media')
 const approved=new Map([
-  ['src',/^(?:[\w/-]+\.(?:js|css|bin)|pwa\/helmet(?:-mask)?\.webp)$/],
+  ['src',/^(?:[\w/-]+\.(?:js|css|bin)|pwa\/helmet(?:-mask)?\.webp|douyin\/(?:game|project\.config)\.json)$/],
   ['public',/^(?:[\w/-]+\.(?:hdr|webp|svg)|manifest\.webmanifest|install\/(?:coast|coast-touch|mirage|mirage-wide)\.jpg)$/],
   ['scripts',/^[\w/-]+\.(?:js|mjs|md|css|html|py|cpp|sh)$/],
   ['tests',/^[\w./-]+\.mjs$/],
-  ['docs',/^(?:(?:CLASSIC|COMPETITION|ARCHITECTURE|CREDITS|GAME-DESIGN|INTERFACE-VALIDATION|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
+  ['docs',/^(?:(?:CLASSIC|COMPETITION|ARCHITECTURE|CREDITS|DOUYIN|GAME-DESIGN|INTERFACE-VALIDATION|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
   ['qa/interface',/^report\.json$/],
   ['qa/art',/^[\w-]+\.(?:mjs|js|html|md)$/],
   ['qa/tour',/^(?:report|cadence|journey|controls|seeds|clearance|engines|guide|handling|keyboard|screens|media|inputs|context)\.json$/]

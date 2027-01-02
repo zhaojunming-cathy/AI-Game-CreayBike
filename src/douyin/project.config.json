@@ -1,0 +1,10 @@
+{
+  "appid": "testappid",
+  "projectname": "云脊速降 · 四山竞速",
+  "compileType": "game",
+  "setting": {
+    "es6": false,
+    "minified": false,
+    "urlCheck": true
+  }
+}

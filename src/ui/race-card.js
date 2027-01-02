@@ -4,7 +4,7 @@ import {clockText} from '../sim/race.js'
 
 // Compose directly from the player's replay frame. The result stays on
 // the device, including when the portable edition has no network access.
-export function resultCard(canvas,event,r,classification){
+export function resultCard(canvas,event,r,classification,save){
   const out=document.createElement('canvas')
   const w=out.width=1080,h=out.height=1350,photo=865
   const ctx=out.getContext('2d')
@@ -34,7 +34,13 @@ export function resultCard(canvas,event,r,classification){
   ctx.translate(66,60)
   ctx.scale(1.6,1.6)
   ctx.fillStyle=cream
-  ctx.fill(new Path2D('M0 33 20 3H29L9 33ZM14 33L34 3L54 33H33L37 27H42L34 15L22 33Z'))
+  for(const points of [[[0,33],[20,3],[29,3],[9,33]],[[14,33],[34,3],[54,33],[33,33],[37,27],[42,27],[34,15],[22,33]]]){
+    ctx.beginPath()
+    ctx.moveTo(...points[0])
+    for(const point of points.slice(1))ctx.lineTo(...point)
+    ctx.closePath()
+    ctx.fill()
+  }
   ctx.restore()
   text('CLOUDBREAK',178,108,58,white,'italic 800')
   text('云 脊 速 降',1014,102,33,white,'bold','right')
@@ -60,6 +66,7 @@ export function resultCard(canvas,event,r,classification){
   text(Math.round(r.distance)+' m',1014,1257,44,white,'italic 800','right')
   ctx.fillStyle=cream
   ctx.fillRect(0,h-12,w,12)
+  if(save)return save(out)
   const link=document.createElement('a')
   link.download='Cloudbreak-'+event.route.id+'-'+event.mode+'-'+place+'.png'
   link.href=out.toDataURL('image/png')

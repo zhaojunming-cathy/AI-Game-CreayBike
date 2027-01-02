@@ -106,8 +106,13 @@ export function createHud(r,actions,options,profile) {
     again:actions.restart,home:actions.home,toStart:actions.home,advance:actions.advance,watch:actions.watch,
     souvenir:actions.souvenir,practice:()=>actions.practice(),openSplits:()=>splits(true),closeSplits:()=>splits(false),
     settings:()=>help(true),help:()=>help(true),ok:()=>help(false),
-    closeHelp:()=>help(false),expand:actions.full,sound:actions.mute,switchView:actions.switchView,retry:()=>location.reload(),
-    reduced:()=>{const url=new URL(location.href);url.searchParams.set('q','low');location.replace(url.href)}}
+    closeHelp:()=>help(false),sound:actions.mute,switchView:actions.switchView,
+    retry:()=>actions.platform?.reload?actions.platform.reload():location.reload(),
+    reduced:()=>{
+      if(actions.platform?.reload)return actions.platform.reload('low')
+      const url=new URL(location.href);url.searchParams.set('q','low');location.replace(url.href)
+    }}
+  if($('expand'))handlers.expand=actions.full
   for(const [id,callback] of Object.entries(handlers))$(id).onclick=e=>{e.currentTarget.blur();callback()}
   $('splitRows').onclick=e=>{
     const button=e.target.closest('button[data-gate]')
@@ -120,13 +125,15 @@ export function createHud(r,actions,options,profile) {
     updateMode()
     $(open?'closeSplits':'openSplits').focus({preventScroll:true})
   }
-  if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('expand').hidden=true
   function syncFull(){
     const full=document.fullscreenElement||document.webkitFullscreenElement
     icon('expand',full?'exit':'full',full?'退出全屏':'全屏')
   }
-  document.addEventListener('fullscreenchange',syncFull)
-  document.addEventListener('webkitfullscreenchange',syncFull)
+  if($('expand')){
+    if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('expand').hidden=true
+    document.addEventListener('fullscreenchange',syncFull)
+    document.addEventListener('webkitfullscreenchange',syncFull)
+  }
   function sound(){icon('sound',options.mute?'silent':'volume',options.mute?'开启声音':'关闭声音')}
   sound()
   function cameraMode(){
@@ -179,7 +186,7 @@ export function createHud(r,actions,options,profile) {
   function help(show) {
     editor.cancel()
     if(show)$('helpPanel').scrollTop=0
-    if(!show)$('helpPanel').querySelector(':focus')?.blur()
+    if(!show&&$('helpPanel').contains(document.activeElement))document.activeElement?.blur()
     helpOpen=show
     $('qualityLabel').hidden=r.mode!=='ready'
     $('quality').value=options.setting
@@ -197,6 +204,7 @@ export function createHud(r,actions,options,profile) {
   $('quality').onchange=e=>{
     if(r.mode!=='ready')return
     prefs.write('quality',e.target.value)
+    if(actions.platform?.reload)return actions.platform.reload(e.target.value)
     const url=new URL(location.href)
     url.searchParams.delete('q')
     location.replace(url.toString())

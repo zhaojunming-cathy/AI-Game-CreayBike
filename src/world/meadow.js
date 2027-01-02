@@ -166,9 +166,11 @@ export function meadow(scene,maps,quality){
     const {x:px,y:py,z:pz}=camera.position
     cell.stamp=stamp
     const end=cell.total*8,bound=type<2?.51:type===6?.54:.735
+    // Shorten the existing fade only for a constrained minigame frame.
+    const range=import.meta.env.MODE==='douyin'?camera.userData.grassRange??1:1
     let offset=0,shadowEnd=0
     outer:for(let i=0;i<end;i+=8){
-      const x=src[i],y=src[i+1],z=src[i+2],size=src[i+3],dist=src[i+7]+1.36
+      const x=src[i],y=src[i+1],z=src[i+2],size=src[i+3],dist=(range===1?src[i+7]:src[i+7]*range)+1.36
       const dx=x-px,dy=y-py,dz=z-pz
       const d2=dx*dx+dy*dy+dz*dz
       if(d2>=dist*dist)continue
@@ -226,6 +228,7 @@ export function meadow(scene,maps,quality){
         const b=tile.cells[j]
         b.mesh.visible=!!camera&&!tile.job&&b.total>0&&z<ranges[j]&&z>=-step-1.9&&(b.stamp===stamp?b.buf.instanceCount>0:cull(b,camera,j))
         b.mesh.castShadow=!!shadow&&b.mesh.visible&&z<13&&b.shadowEnd>0
+        if(import.meta.env.MODE==='douyin'&&camera?.userData.grassRange<.8)b.mesh.castShadow=false
       }
     }
  }

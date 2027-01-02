@@ -346,7 +346,7 @@ export function createHub(profile,options,actions,stage) {
       <ul>${accomplishments}</ul></section><section><h2>本机排行榜</h2>${boards}
       <p>花式赛　${styleDone(p)} / 16　·　同分时用时少者优先</p>
       ${legacy?`<p>经典风岬个人最佳　${clockText(legacy.time)}</p>`:''}
-      <p>${profile.saved?'进度保存在此浏览器。合并存档会保留更高星数和更快成绩，采用导入的车辆配置。':'浏览器存储不可用，请导出档案以保留本次进度。'} 幽灵仅保留在原设备。</p>
+      <p>${profile.saved?(actions.platform?.storageNote||'进度保存在此浏览器。')+'合并存档会保留更高星数和更快成绩，采用导入的车辆配置。':actions.platform?.storageWarning||'浏览器存储不可用，请导出档案以保留本次进度。'} 幽灵仅保留在原设备。</p>
       </section></div></div>`)
     if(optionsList.length){
       gameChoices(byId('recordSelect'))
@@ -462,6 +462,7 @@ export function createHub(profile,options,actions,stage) {
         return actions.archive(race,tape)
       }
       case 'export':{
+        if(actions.platform?.exportProfile)return actions.platform.exportProfile(JSON.stringify(p),toast)
         const blob=new Blob([JSON.stringify(p)],{type:'application/json'})
         const a=document.createElement('a')
         a.download='Cloudbreak-'+new Date().toISOString().slice(0,10)+'.json'
@@ -470,7 +471,17 @@ export function createHub(profile,options,actions,stage) {
         setTimeout(()=>URL.revokeObjectURL(a.href),1000)
         return
       }
-      case 'import':return byId('loadProfile').click()
+      case 'import':{
+        if(!actions.platform?.importProfile)return byId('loadProfile').click()
+        return actions.platform.importProfile(text=>{
+          try{
+            if(text.length>3000000)throw Error('size')
+            profile.importData(text)
+            draw()
+            toast('存档已合并')
+          }catch{toast('无法读取存档，请先复制导出的 Cloudbreak 存档。')}
+        },toast)
+      }
       default:return
     }
     redrawSelection(command==='garage')

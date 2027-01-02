@@ -16,7 +16,7 @@ function randomStream(seed) {
   }
 }
 
-function makeLibrary(ctx) {
+export function makeLibrary(ctx) {
   const random = randomStream(0x72dc0a17)
   const signed = () => 2 * random() - 1
 
@@ -257,9 +257,7 @@ function makeLibrary(ctx) {
 }
 
 function buildMix(ctx, bank = makeLibrary(ctx)) {
-  const random = randomStream(0xbce5d8a1)
-  const loops = [], voices = new Map(), cooldown = new Map()
-  let nextMix = 0, nextRock = 0, nextChain = 0, nextBird = 0, nextBrush = 0, braking = false
+  const loops = [], voices = new Map()
 
   function filter(type, hz, q = .65) {
     const node = ctx.createBiquadFilter()
@@ -322,25 +320,6 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     }
   }
 
-  const wind = loop(bank.breeze, 105, 4900)
-  const buffeting = loop(bank.breeze, 39, 170, 2.34)
-  const surf = loop(bank.cascade, 94, 1200, 1.27)
-  const falls = loop(bank.cascade, 82, 6500)
-  const tyres = loop(bank.tyre, 61, 5200)
-  const hubSlow = loop(bank.slow, 560, 6200)
-  const hubFast = loop(bank.fast, 560, 6400)
-  const neighbour=loop(bank.fast,340,3750,1.49)
-  const brakes = loop(bank.pads, 370, 6700)
-  const scrub = loop(bank.skid, 140, 5200)
-  const weather = loop(bank.cascade, 680, 7400, .64)
-  // Rolling rate, tyre level, low-pass frequency and loose chip response.
-  const tread = {
-    dirt:[1,1,1850,.85],grass:[.86,.98,1480,.24],gravel:[1.09,1.21,2740,1.66],
-    mud:[.69,1.16,920,.36],wood:[.64,1.22,1240,.05],stone:[1.36,.79,2440,.34],
-    snow:[.83,.89,1550,.16],ice:[1.29,.7,3800,.09],sand:[.71,.91,1600,.19]
-  }
-  let nextTie=0
-
   function play(buffer, gain, pan = 0, rate = 1, delay = 0, echo = false) {
     if (gain < .0001 || voices.size >= 32) return
     const src = ctx.createBufferSource(), amp = ctx.createGain(), pos = ctx.createStereoPanner()
@@ -360,9 +339,6 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
     }
     src.start(at)
   }
-  const pick = () => bank.chips[Math.floor(random() * bank.chips.length)]
-  const vary = () => .92 + random() * .16
-
   function releaseVoices() {
     const t = ctx.currentTime
     for (const [src, amp] of voices) {
@@ -370,6 +346,59 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
       src.stop(t + .012)
     }
   }
+
+  return {
+    ...rideMix(ctx,bank,loop,play,releaseVoices),
+    gate(open) {
+      const t = ctx.currentTime
+      master.gain.setTargetAtTime(open ? .9 : 0, t, open ? .035 : .011)
+      if (!open) releaseVoices()
+    },
+    stop() {
+      for (const [src, amp] of voices) {
+        src.onended = null
+        src.stop()
+        src.disconnect()
+        amp.disconnect()
+      }
+      voices.clear()
+      for (const src of loops) {
+        src.stop()
+        src.disconnect()
+      }
+      loops.length = 0
+      master.disconnect()
+    },
+  }
+}
+
+// Share the original riding cues, surface response and scheduling with
+// platforms that provide audio buffers but not a full Web Audio graph.
+export function rideMix(ctx,bank,loop,play,releaseVoices) {
+  const random = randomStream(0xbce5d8a1)
+  const cooldown = new Map()
+  let nextMix = 0, nextRock = 0, nextChain = 0, nextBird = 0, nextBrush = 0, braking = false
+  const wind = loop(bank.breeze, 105, 4900)
+  const buffeting = loop(bank.breeze, 39, 170, 2.34)
+  const surf = loop(bank.cascade, 94, 1200, 1.27)
+  const falls = loop(bank.cascade, 82, 6500)
+  const tyres = loop(bank.tyre, 61, 5200)
+  const hubSlow = loop(bank.slow, 560, 6200)
+  const hubFast = loop(bank.fast, 560, 6400)
+  const neighbour=loop(bank.fast,340,3750,1.49)
+  const brakes = loop(bank.pads, 370, 6700)
+  const scrub = loop(bank.skid, 140, 5200)
+  const weather = loop(bank.cascade, 680, 7400, .64)
+  // Rolling rate, tyre level, low-pass frequency and loose chip response.
+  const tread = {
+    dirt:[1,1,1850,.85],grass:[.86,.98,1480,.24],gravel:[1.09,1.21,2740,1.66],
+    mud:[.69,1.16,920,.36],wood:[.64,1.22,1240,.05],stone:[1.36,.79,2440,.34],
+    snow:[.83,.89,1550,.16],ice:[1.29,.7,3800,.09],sand:[.71,.91,1600,.19]
+  }
+  let nextTie=0
+
+  const pick = () => bank.chips[Math.floor(random() * bank.chips.length)]
+  const vary = () => .92 + random() * .16
 
   function reset() {
     releaseVoices()
@@ -525,29 +554,7 @@ function buildMix(ctx, bank = makeLibrary(ctx)) {
   }
 
   reset()
-  return {
-    update, event,
-    gate(open) {
-      const t = ctx.currentTime
-      master.gain.setTargetAtTime(open ? .9 : 0, t, open ? .035 : .011)
-      if (!open) releaseVoices()
-    },
-    stop() {
-      for (const [src, amp] of voices) {
-        src.onended = null
-        src.stop()
-        src.disconnect()
-        amp.disconnect()
-      }
-      voices.clear()
-      for (const src of loops) {
-        src.stop()
-        src.disconnect()
-      }
-      loops.length = 0
-      master.disconnect()
-    },
-  }
+  return {update,event}
 }
 
 export function createAudio() {

@@ -245,10 +245,10 @@ export function createShowroom(stage) {
   const scene=new T.Scene()
   const box=lightBox()
   scene.add(box)
-  renderer.domElement.addEventListener('webglcontextlost',()=>releaseGpu(scene))
+  renderer?.domElement.addEventListener('webglcontextlost',()=>releaseGpu(scene))
   scene.background=new T.Color(0x102129)
-  scene.environment=stage.scene.environment
-  scene.environmentIntensity=stage.film.hdr?.48:1.8
+  scene.environment=stage.scene?.environment??null
+  scene.environmentIntensity=stage.film?.hdr?.48:1.8
   const camera=new T.PerspectiveCamera(34,1,.015,65)
   const main=new T.DirectionalLight(0xffebc9,2.72)
   main.position.set(3,5,3)
@@ -274,13 +274,6 @@ export function createShowroom(stage) {
     if(!model||!node?.isConnected)return
     const rect=node.getBoundingClientRect()
     if(!rect.width||!rect.height)return
-    const ratio=renderer.domElement.width/innerWidth
-    const x=rect.left*ratio,y=(innerHeight-rect.bottom)*ratio
-    renderer.setRenderTarget(null)
-    renderer.setViewport(0,0,renderer.domElement.width,renderer.domElement.height)
-    renderer.setClearColor(0x102129,1)
-    renderer.clear()
-    renderer.setViewport(x,y,rect.width*ratio,rect.height*ratio)
     camera.aspect=rect.width/rect.height
     box.material.uniforms.aspect.value=camera.aspect
     const direction=new T.Vector3(Math.sin(yaw)*Math.cos(tilt),Math.sin(tilt),Math.cos(yaw)*Math.cos(tilt))
@@ -301,6 +294,14 @@ export function createShowroom(stage) {
     camera.lookAt(0,0,0)
     main.castShadow=vehicle
     camera.updateProjectionMatrix()
+    if(stage.drawModel)return stage.drawModel(model,camera,rect)
+    const ratio=renderer.domElement.width/innerWidth
+    const x=rect.left*ratio,y=(innerHeight-rect.bottom)*ratio
+    renderer.setRenderTarget(null)
+    renderer.setViewport(0,0,renderer.domElement.width,renderer.domElement.height)
+    renderer.setClearColor(0x102129,1)
+    renderer.clear()
+    renderer.setViewport(x,y,rect.width*ratio,rect.height*ratio)
     renderer.render(scene,camera)
     renderer.setViewport(0,0,renderer.domElement.width,renderer.domElement.height)
     renderer.setClearColor(0x000000,1)

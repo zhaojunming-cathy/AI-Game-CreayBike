@@ -120,12 +120,13 @@ const skyFragment = /* glsl */ `
   }
 `;
 
-export async function createAtmosphere(scene,quality='high',hdr=true){
-  const dir=new URL(import.meta.env.BASE_URL+'assets/sky/',document.baseURI).href;
+export async function createAtmosphere(scene,quality='high',hdr=true,loadReflection){
+  const base=import.meta.env.BASE_URL+'assets/sky/';
+  const dir=import.meta.env.BASE_URL?new URL(base,document.baseURI).href:base;
   const [sky,bank,reflection]=await Promise.all([
     new THREE.TextureLoader().loadAsync(dir+(quality==='high'?'stratus.webp':'stratus-mobile.webp')),
     new THREE.TextureLoader().loadAsync(dir+(quality==='high'?'bank.webp':'bank-mobile.webp')),
-    hdr?new HDRLoader().loadAsync(dir+'valley.hdr'):new THREE.TextureLoader().loadAsync(dir+'valley-ldr.webp')
+    hdr?(loadReflection?loadReflection():new HDRLoader().loadAsync(dir+'valley.hdr')):new THREE.TextureLoader().loadAsync(dir+'valley-ldr.webp')
   ]);
   sky.wrapS=bank.wrapS=THREE.RepeatWrapping;
   if(hdr){

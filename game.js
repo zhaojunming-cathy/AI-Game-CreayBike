@@ -37,12 +37,15 @@ if(window.__LOCAL_TEXTURES__){
     return window.__LOCAL_TEXTURES__[key]??url
   })
 }
-const params=new URLSearchParams(location.search),qa=params.has('qa'),manual=params.has('manual')&&qa
+// The minigame supplies a private window and a native display. Race logic,
+// controls, route selection and all UI state stay in this entry point.
+const platform=window.cloudbreakPlatform||{}
+const params=platform.params??new URLSearchParams(location.search),qa=params.has('qa'),manual=params.has('manual')&&qa
 const classic=params.has('classic')||qa&&!params.has('tour')
 const desired=params.get('q')||prefs.read('quality','auto')
 const setting=['low','medium','high'].includes(desired)?desired:'auto'
 const coarse=matchMedia('(pointer:coarse)').matches
-const autoQuality=coarse?(navigator.hardwareConcurrency<6?'low':'medium'):navigator.hardwareConcurrency<5?'medium':'high'
+const autoQuality=import.meta.env.MODE==='douyin'?platform.autoQuality:coarse?(navigator.hardwareConcurrency<6?'low':'medium'):navigator.hardwareConcurrency<5?'medium':'high'
 const quality=setting==='auto'?autoQuality:setting
 const getFlag=(key,fallback=false)=>prefs.read(key,fallback?'1':'0')==='1'
 const assist=prefs.read('assist','standard')
@@ -55,8 +58,8 @@ const options={setting,square:params.has('square')||getFlag('square'),mute:getFl
   assist:Object.hasOwn(assistance,assist)?assist:'standard',bindings:readKeys()}
 const canvas=document.getElementById('game')
 const installPanel=document.getElementById('installPanel')
-const audio=createAudio(),view=followCamera(),race=new Race(onEvent)
-const resolution=resolutionController(),display=displayPose()
+const audio=platform.audio??createAudio(),view=followCamera(),race=new Race(onEvent)
+const resolution=import.meta.env.MODE==='douyin'?platform.resolution:resolutionController(),display=displayPose()
 function temporaryStorage(){
   const values=new Map()
   return {setItem:(k,v)=>values.set(k,v),getItem:k=>values.get(k)??null,removeItem:k=>values.delete(k)}
@@ -66,11 +69,14 @@ const featured=()=>classic?singleEvent(0,'classic'):nextEvent(profile.data)
 let event=featured(),practiceOf=null,attempt,ghost,tape,previous,lastRun
 let grid=0
 let hud,keys,stage,hub,replay,ready=false,lost=false,busy=false,raf=0,prev=0,finishAudio=0,lastFrame
-const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+const paint=()=>new Promise(resolve=>{
+  platform.present?.()
+  requestAnimationFrame(resolve)
+})
 
 function screen(){
   if(!ready||lost||busy)return 'load'
-  if(installPanel.open)return 'install'
+  if(installPanel?.open)return 'install'
   if(hud.isHelp)return 'help'
   if(hud.isSplits)return 'splits'
   if(hub.page)return 'menu'
@@ -166,7 +172,7 @@ async function transition(e,ride=true,after=null){
     busy=false
     ready=false
     hud.error('无法生成这条路线，请重新加载或换用省电画质。',quality!=='low')
-  }
+  }finally{platform.present?.()}
 }
 function launch(e){
   if(e.mode!=='practice')practiceOf=null
@@ -240,10 +246,13 @@ function souvenir(){
   const photo=chaseView(followCamera().frame(state,0,aspect,true),state,race.course,aspect)
   competition(photo,state.elapsed,tape)
   try{
-    stage.draw(photo)
-    resultCard(canvas,event,race,hud.result.classification)
+    if(stage.snapshot)resultCard(stage.snapshot(photo,race),event,race,hud.result.classification,platform.saveCard)
+    else{
+      stage.draw(photo)
+      resultCard(canvas,event,race,hud.result.classification)
+    }
   }catch{
-    hub.toast('此浏览器无法保存图片，可以截屏保留成绩。')
+    hub.toast(platform.saveCard?'无法保存图片，可以截屏保留成绩。':'此浏览器无法保存图片，可以截屏保留成绩。')
   }finally{
     redraw()
   }
@@ -256,6 +265,7 @@ function archive(e,recording){
   })
 }
 async function full(){
+  if(!document.getElementById('expand'))return
   try{
     if(document.fullscreenElement||document.webkitFullscreenElement){
       await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)
@@ -328,7 +338,7 @@ function onEvent(name,amount=1){
     stage.podium(data.classification.rows.filter(row=>!row.out),document.getElementById('podiumArt'))
   }
 }
-const actions={screen,square,restart,confirm:confirmRun,begin:restart,pause,full,mute,home,redraw,changeAssist,switchView,
+const actions={platform,screen,square,restart,confirm:confirmRun,begin:restart,pause,full,mute,home,redraw,changeAssist,switchView,
   launch,watch,souvenir,archive,advance,practice,hide:()=>hud.hide(),ready:()=>screen()==='ready',
   inRun:()=>screen()==='ride',pad:()=>keys?.connected,binding:e=>hud.binding(e),
   menu(value){
@@ -430,6 +440,7 @@ function gridTick(dt){
 function animate(now){
   raf=0
   if(document.hidden||lost||busy)return
+  if(platform.now)now=platform.now()
   const dt=clamp((now-prev)*.001,0,.24)
   prev=now
   if(replay.playing)replay.draw(dt)
@@ -439,6 +450,7 @@ function animate(now){
     step(dt,keys.read())
     if(setting==='auto'&&race.mode==='ride'&&resolution.sample(dt))resize()
   }
+  platform.present?.()
   requestFrame()
 }
 function pauseOnLoss(){
@@ -486,7 +498,7 @@ async function boot(){
       hud.progress(fraction,'正在加载山地环境')
     }
     try{
-      stage=await createStage(canvas,quality,(progress,title)=>{
+      stage=await (platform.createStage??createStage)(canvas,quality,(progress,title)=>{
         if(progress>=.45)resourcesLoaded=true
         hud.progress(progress,title)
       },paint)
@@ -511,7 +523,7 @@ async function boot(){
       const selected=publicSelection(params)
       if(selected)hub.open('trial',selected)
     }
-    if(!profile.saved)hub.toast('浏览器存储不可用，骑行后可在档案页导出存档。')
+    if(!profile.saved)hub.toast(platform.storageWarning||'浏览器存储不可用，骑行后可在档案页导出存档。')
     if(qa)window.ridge={
       race,stage,step,actions,keys,options,redraw,profile,hub,replay,
       get frame(){return lastFrame},get scale(){return resolution.scale},get quality(){return quality},
@@ -524,7 +536,9 @@ async function boot(){
     const gpu=/WebGL context|WebGL 2/i.test(error?.message)
     const problem=gpu?'无法启动 3D 画面，请开启硬件加速或使用支持 WebGL 2 的浏览器。':
       resourcesLoaded?'赛道画面生成失败，请重新加载。':'赛道资源未能载入，请检查网络后重试。'
-    hud.error(problem,!gpu&&quality!=='low')
-  }
+    hud.error(platform.bootError||problem,!gpu&&quality!=='low')
+  }finally{platform.present?.()}
 }
+platform.connect?.({screen,race,options,profile,replay,keys,quality,actions,
+  get hub(){return hub},get event(){return event},get stage(){return stage}})
 boot()

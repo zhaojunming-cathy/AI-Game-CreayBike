@@ -26,8 +26,8 @@ import {clamp} from '../math.js'
 import {releaseGpu} from './resources.js'
 import {PRECISION_RADIUS} from '../world/trail-model.js'
 
-export async function createStage(canvas,quality='high',progress=()=>{},paint=()=>{}){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false})
+export async function createStage(canvas,quality='high',progress=()=>{},paint=()=>{},options={}){
+  const renderer=options.renderer??new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false})
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFSoftShadowMap
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(66,1,.115,4500)
@@ -40,7 +40,10 @@ export async function createStage(canvas,quality='high',progress=()=>{},paint=()
   group.name='Windward';water.name='Pacific'
   scene.add(group,water)
   progress(.12)
-  const [maps,ocean,sky,grove]=await Promise.all([loadSurfaces(quality),createOcean(water,quality),createAtmosphere(scene,quality,film.hdr),createCanopy(group,quality)])
+  const [maps,ocean,sky,grove]=await Promise.all([
+    loadSurfaces(quality),createOcean(water,quality),
+    createAtmosphere(scene,quality,film.hdr,options.reflection),createCanopy(group,quality)
+  ])
   fg.environment=scene.environment;fg.environmentIntensity=scene.environmentIntensity
   progress(.45,'正在生成山脊和海岸')
   await paint()
