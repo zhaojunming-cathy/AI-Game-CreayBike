@@ -79,7 +79,7 @@ function podium(p,ceremony,mid,at,inner,height){
   p.line(mid-inner/2,at+height-(stack?15:0),inner)
 }
 
-function finish(p){
+function finish(p,game){
   const panel=$('finishPanel'),medal=$('medal')
   const large=p.h>540
   const w=Math.min(large?492:554,p.span),inner=w-(large?60:32)
@@ -96,16 +96,24 @@ function finish(p){
   const small=available<317+award+extra
   const size=(large?477:small?293:317)+starSpace+extra+award
   const ranked=!$('placement').hidden
-  const pageSize=size+(ranked?76+report(null,0,0,inner):0)
+  const prize=game.collection.last
+  const pageSize=size+(!ranked&&prize?45:0)+(ranked?76+report(null,0,0,inner):0)
   const h=Math.min(available,pageSize)
   const tint=panel.classList.contains('unplaced')?'#ffb58a':acid
   const {x,y}=sheet(p,w,h,true,tint)
   const mid=p.w/2,left=mid-inner/2
   p.scroll(panel,x+1,y+3,w-2,h-4,pageSize-4,at=>{
     at-=3
+    if(prize){
+      const text=prize.item.name+(prize.unlocked?' · 已解锁':' +1  ›')
+      const width=inner*.295,ox=mid-width/2-15,oy=at+(ranked?5:size)
+      p.box(ox,oy,width,26,'#153841',5,prize.item.accent)
+      p.text(text,ox+width/2,oy+13,12,prize.item.accent,'center',width-8)
+      p.hit(game.deck.entry,ox,oy,width,26)
+    }
     if(ranked){
-      p.text($('placement').querySelector('b').textContent,left,at+19,16,gold,'left',inner*.45)
-      p.text($('placement').querySelector('span').textContent,left+inner,at+19,13,white,'right',inner*.53)
+      p.text($('placement').querySelector('b').textContent,left,at+19,16,gold,'left',inner*(prize?.31:.45))
+      p.text($('placement').querySelector('span').textContent,left+inner,at+19,13,white,'right',inner*(prize?.37:.53))
       at+=29
     }
     if(ceremony){
@@ -187,10 +195,10 @@ function splits(p){
   p.text(label('rideDetails'),p.w/2,y+h-19,12,mist,'center',width)
 }
 
-export function panels(p,page){
+export function panels(p,page,game){
   p.box(0,0,p.w,p.h,'rgba(1,15,24,.48)')
   if(page==='help')return settings(p)
   if(page==='paused')return pause(p)
-  if(page==='finish')return finish(p)
+  if(page==='finish')return finish(p,game)
   if(page==='splits')return splits(p)
 }

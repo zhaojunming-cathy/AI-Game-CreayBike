@@ -10,6 +10,7 @@ import {career,challenges} from '../src/game/events.js'
 import {routes} from '../src/world/routes.js'
 import {bikes} from '../src/game/garage.js'
 
+const wechat=!!process.env.CHECK_WECHAT
 const dir=process.env.TRACE_DIR||'work/douyin-screens'
 const quality=process.env.GRADE||'low'
 const [width,height]=(process.env.SIZE||'852x393').split('x').map(Number)
@@ -34,13 +35,14 @@ async function boot(){
     if(url===origin)return route.fulfill({contentType:'text/html',body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;overflow:hidden"><script src="/game.js"></script></body>'})
     const path=url.slice(origin.length)
     if(!url.startsWith(origin)||! /^(game\.js|assets\/[a-z]+\/[a-z-]+\.(png|jpg))$/.test(path))return route.abort()
-    return route.fulfill({path:resolve('work/douyin-test',path)})
+    return route.fulfill({path:resolve(wechat?'work/wechat-test':'work/douyin-test',path)})
   })
   await p.addInitScript({content:'{const clamp='+clamp+',smooth='+smooth+';window.rideLine='+rideLine+'}'})
-  await p.addInitScript(quality=>{
+  await p.addInitScript(({quality,wechat})=>{
     let main=true
     const handlers={},storage=new Map([['cloudbreak.quality',quality]])
-    const tt=window.tt={
+    const tt=window[wechat?'wx':'tt']={
+      loadSubpackage({success}){success()},
       manual:true,
       createCanvas(){
         const el=document.createElement('canvas')
@@ -92,7 +94,7 @@ async function boot(){
       await next()
       await next()
     }
-  },quality)
+  },{quality,wechat})
   await p.goto(origin)
   await ready('ready')
   assert.equal(await p.evaluate(()=>window.frame.state.renderer),'webgl2')
@@ -176,6 +178,48 @@ async function run(method='line'){
   assert.ok(row.finished,row.key)
   await ready('finish')
   return row
+}
+
+async function rewards(){
+  await tap('#collection-open','collection')
+  for(const id of ['arc','ember','aurora']){
+    await tap('#collection-'+id)
+    await snapshot('collection-'+id)
+  }
+  await tap('#collection-trial','reward')
+  await snapshot('simulate')
+  await tap('#collection-complete','collection')
+  await tap('#collection-back','ready')
+  await tap('#go','ride')
+  const drive=chase=>p.evaluate(chase=>{
+    const {ridge}=window.frame
+    const {options,stage,step,race,actions}=ridge
+    options.chase=chase
+    for(let i=0;i<45;i++){
+      step(1/30,window.rideLine(race,true,ridge.event.rule),i>=30)
+      if(i>=30)actions.platform.present()
+    }
+    const line=stage.scene.getObjectByName('Edition trail')
+    return {edition:race.bike.edition?.id,visible:line.visible,count:line.geometry.drawRange.count,
+      speed:race.speed,steady:options.steady,position:Array.from(line.geometry.attributes.position.array.slice(0,3))}
+  },chase)
+  const view=await drive(false)
+  await snapshot('speed')
+  assert.equal(view.edition,'aurora')
+  assert.equal(view.visible,false)
+  const trail=await drive(true)
+  await snapshot('trail')
+  console.log({view,trail})
+  assert.equal(trail.visible,true)
+  assert.ok(trail.count>=12&&trail.position.every(Number.isFinite))
+  assert.equal((await run()).bike,'enduro')
+  await snapshot('free-shard')
+  await tap('#collection-open','collection')
+  await tap('#collection-back','finish')
+  await tap('#restart','ride')
+  assert.equal(await p.evaluate(()=>window.frame.state.edition),undefined)
+  assert.deepEqual(p.errors,[])
+  console.log('Douyin collection WebGL passed')
 }
 
 async function tour(){
@@ -294,7 +338,20 @@ async function tour(){
 
 try{
   await boot()
-  if(process.env.CHECK_GRAPHICS)await graphics()
+  if(wechat){
+    await tap('#collection-open','collection')
+    await tap('#collection-ember')
+    await tap('#collection-action')
+    await snapshot('wechat-collection')
+    await tap('#collection-back','ready')
+    await tap('#go','ride')
+    assert.ok((await run()).finished)
+    assert.equal(await p.evaluate(()=>window.frame.state.shards.ember),1)
+    assert.equal(await p.evaluate(()=>window.frame.state.adEnabled),false)
+    assert.deepEqual(p.errors,[])
+    console.log('WeChat host WebGL test passed')
+  }else if(process.env.CHECK_REWARDS)await rewards()
+  else if(process.env.CHECK_GRAPHICS)await graphics()
   else await tour()
 }catch(error){
   await snapshot('failure').catch(()=>{})

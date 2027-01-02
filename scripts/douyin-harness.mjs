@@ -28,6 +28,7 @@ export async function runGame(bundle,options={}){
     setClipboardData({data,success}){clipboard=data;success({})},
     getClipboardData({success}){success({data:clipboard})},
     showModal(request){message=request},
+    loadSubpackage({name,success}){options.onPackage?.(name);success()},
     restartMiniProgramSync(){restarts++},
     inspect(frame){latest=frame}
   }
@@ -36,7 +37,7 @@ export async function runGame(bundle,options={}){
     tt['on'+name]=callback=>{events[name]=callback}
   }
   vm.runInNewContext(bundle,{
-    tt,Date:class extends Date{static now(){return now}},
+    [options.platform==='wechat'?'wx':'tt']:tt,Date:class extends Date{static now(){return now}},
     requestAnimationFrame:fn=>{frames.set(++id,fn);return id},cancelAnimationFrame:k=>frames.delete(k),
     setTimeout:(fn,ms)=>{timers.set(++id,[now+ms,fn]);return id},clearTimeout:k=>timers.delete(k),
     console:{

@@ -43,6 +43,19 @@ async function exercise([width,height],[left,top,bottom]){
   assert.equal(game.state.muted,true)
   await click('#sound')
   assert.equal(game.state.muted,false)
+  await click('#collection-open')
+  await click('#collection-ember')
+  await click('#collection-action')
+  await click('#collection-effects')
+  if(game.state.preview){
+    await click('#collection-shards')
+    await click('#collection-cancel')
+    await click('#collection-trial')
+    await click('#collection-complete')
+    assert.equal(game.state.trial,'ember')
+    await click('#collection-normal')
+  }
+  await click('#collection-back')
   await click('#settings')
   for(let i=0;i<5;i++){
     await scroll('#helpPanel',62)

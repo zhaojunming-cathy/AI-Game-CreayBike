@@ -1,3 +1,4 @@
+import {limitedBikes} from '../rewards/enabled.js'
 import { V, TAU } from './riderGeometry.js';
 
 export const WHEEL_RADIUS = .366;
@@ -66,6 +67,7 @@ export function buildBike(g, joints, equipment = null) {
         sideMark([.0205, .301], .007, a + .72, .21, fit.decal ? decal : brand);
         sideMark([.0205, .301], .007, a + .97, .04, fit.decal ? decalAccent : flash);
       }
+      if(limitedBikes)equipment?.rimStripes?.(rim,s,decal,decalAccent)
       const hubX = (front ? .032 : .027) * s;
       rod([hubX - .003, 0, 0], [hubX + .003, 0, 0], .033, clamp, 12);
       for (let i = 0; i < 14; i++) {

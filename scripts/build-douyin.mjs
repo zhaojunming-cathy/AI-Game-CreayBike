@@ -5,13 +5,20 @@ import {dirname,join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
 import {makeLibrary} from '../src/sim/audio.js'
-import {bundleGame} from './douyin-bundle.mjs'
+import {bundleGame,wechatPacks} from './douyin-bundle.mjs'
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const test=process.argv.includes('--test')
-const target=test?'work/douyin-test':'dist-douyin'
+const preview=process.argv.includes('--preview-ads')
+const wechat=process.argv.includes('--wechat')
+const platform=wechat?'wechat':'douyin'
+const unitId=wechat?process.env.WECHAT_REWARDED_AD_ID:process.env.DOUYIN_REWARDED_AD_ID
+if(wechat&&(preview||process.argv.includes('--zip')))throw Error('Use build:wechat for the dedicated WeChat project')
+const target=wechat?(test?'work/wechat-test':'dist-wechat'):test?'work/douyin-test':preview?'dist-douyin-preview':'dist-douyin'
+if(preview&&process.argv.includes('--zip'))throw Error('Preview rewards cannot be packaged for release')
 const config=JSON.parse(await readFile('src/douyin/project.config.json','utf8'))
-if(process.env.DOUYIN_APP_ID)config.appid=process.env.DOUYIN_APP_ID
+if(wechat)config.appid=process.env.WECHAT_APP_ID||'touristappid'
+else if(process.env.DOUYIN_APP_ID)config.appid=process.env.DOUYIN_APP_ID
 // LinkeDOM distributes its worker entry with the parser and CSS selector
 // libraries already bundled. Include their license texts with the game.
 async function notices(){
@@ -28,7 +35,9 @@ async function notices(){
 
 async function assemble(output){
   await writeFile(join(output,'project.config.json'),JSON.stringify(config,null,2)+'\n')
-  await copyFile('src/douyin/game.json',join(output,'game.json'))
+  const manifest=JSON.parse(await readFile('src/douyin/game.json','utf8'))
+  if(wechat)manifest.subpackages=wechatPacks
+  await writeFile(join(output,'game.json'),JSON.stringify(manifest,null,2)+'\n')
   await writeFile(join(output,'THIRD_PARTY_LICENSES.txt'),await notices())
 
   // Keep alpha in the two packed data maps and include the original LDR
@@ -85,7 +94,16 @@ async function assemble(output){
     await writeFile(join(output,'audio',key+'.wav'),wav)
   }
 
-  await writeFile(join(output,'game.js'),await bundleGame(output,test))
+  if(wechat){
+    for(const {root} of wechatPacks){
+      await mkdir(join(output,root),{recursive:true})
+      await writeFile(join(output,root,'game.js'),'// Local game assets\n')
+    }
+    for(const key of ['turf','herb']){
+      await rename(join(output,'assets/ground',key+'.jpg'),join(output,'assets/meadow',key+'.jpg'))
+    }
+  }
+  await writeFile(join(output,'game.js'),await bundleGame(output,test,{platform,preview,unitId:preview?'':unitId||''}))
 }
 
 // Prepare everything outside the watched IDE project. Copy changed files
@@ -93,13 +111,24 @@ async function assemble(output){
 async function publishLocal(output){
   const files=[]
   let bytes=0
+  const sizes={}
   for(const file of await readdir(output,{recursive:true})){
     const entry=await stat(join(output,file))
     if(!entry.isFile())continue
     bytes+=entry.size
+    if(wechat){
+      const name=wechatPacks.find(pack=>file.startsWith(pack.root))?.name||'main'
+      sizes[name]=(sizes[name]||0)+entry.size
+    }
     if(file!=='game.js')files.push(file)
   }
-  if(bytes>20*1024*1024)throw Error('Douyin package exceeds 20 MiB')
+  if(wechat){
+    for(const [name,size] of Object.entries(sizes)){
+      if(!test&&size>4*1024*1024)throw Error('WeChat bundle exceeds build budget: '+name)
+    }
+    console.log('WeChat sizes (bytes)',sizes)
+  }
+  if(!wechat&&bytes>20*1024*1024)throw Error('Douyin package exceeds 20 MiB')
   for(const file of [...files,'game.js']){
     const dest=join(target,file),src=join(output,file)
     try{
@@ -108,7 +137,7 @@ async function publishLocal(output){
     await mkdir(dirname(dest),{recursive:true})
     await copyFile(src,dest)
   }
-  console.log('Douyin · '+target+' · '+(bytes/1048576).toFixed(2)+' MiB · '+(config.appid==='testappid'?'testappid':'custom App ID'))
+  console.log((wechat?'WeChat · ':'Douyin · ')+target+' · '+(bytes/1048576).toFixed(2)+' MiB · '+(['testappid','touristappid'].includes(config.appid)?'test App ID':'custom App ID'))
 }
 
 // Archive only this build. A project opened by the IDE may contain private

@@ -16,3 +16,6 @@ qa/shots/*
 deliverables/
 
 /dist-douyin/
+/dist-douyin-preview/
+/dist-crazygames/
+/dist-wechat/

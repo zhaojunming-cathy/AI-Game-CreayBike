@@ -23,6 +23,10 @@ DOUYIN_APP_ID='替换为实际小游戏AppID' npm run build:douyin
 
 构建仅写入本地文件，不会提交审核、上传或发布。客户端无需 App Secret。切换 App ID 时请检查当前导入的项目和存档。构建会在生成文件超过 20 MiB 时中止，正式包大小以开发者工具的统计为准。[小游戏代码包说明](https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/basic-function/subpackages/introduction)
 
+## 限定收藏与扫码预览
+
+运行 `DOUYIN_APP_ID='替换为实际小游戏AppID' npm run preview:douyin`，用抖音开发者工具打开 `dist-douyin-preview/` 并预览。营地的「限定收藏」可试骑一次、选择收集目标、装备限定车和关闭动态特效。模拟奖励独立存档。用于提交的包由 `npm run package:douyin` 生成，广告位留空时隐藏广告入口。详见[收藏规则、各平台广告配置与验证方法](REWARDS.md)。
+
 ## 游戏内容和平台操作
 
 - 营地的「竞速大厅」提供八人竞速、淘汰赛、车王对决和地区杯。点击闪电键爆发，结算页向上滑动查看名次与奖励。「成绩卡」需要相册权限。
@@ -64,7 +68,7 @@ npm run test:douyin:webgl
 
 1. 单元测试涵盖原游戏及小游戏适配，包括多指输入、暂停、存档、剪贴板确认、声音、键鼠和小屏滚动。
 2. `test:douyin` 重新构建 `dist-douyin/`，在没有浏览器 DOM 和 WebGL 的环境中使用模拟的 `tt` 接口运行压缩产物，检查从营地到完赛、分段、回放和重启恢复的流程。
-3. `test:douyin:layout` 用 10 种横屏尺寸和 3 组安全区与胶囊位置检查 960 个界面状态。模拟点按与滚动，检查触控区是否越界、被胶囊遮挡或彼此重叠超过 3 个逻辑像素。文字与景物需另看截图。
+3. `test:douyin:layout` 用 10 种横屏尺寸和 3 组安全区与胶囊位置检查 1,110 个界面状态。模拟点按与滚动，检查触控区是否越界、被胶囊遮挡或彼此重叠超过 3 个逻辑像素。文字与景物需另看截图。
 4. `test:douyin:webgl` 使用本地 Chrome 或 Playwright Chromium、真实 WebGL 2 和模拟的 `tt` 接口，在 `work/douyin-test/` 生成带测试时钟的独立版本。用原项目的自动骑手跑 125 场，并在途中抽帧渲染。可用 `SIZE=568x320 GRADE=low` 或 `SIZE=1024x768 GRADE=high` 指定视口与画质，`TRACE_DIR` 指定截图和结果目录。测试版不用于交付。
 5. 使用 `CHECK_GRAPHICS=1 GRADE=auto npm run test:douyin:webgl` 在真实 WebGL 2 画布上模拟持续低帧率、高帧率恢复和内存告警，并核对触控区域。替换为 `GRADE=high`、`GRADE=medium` 或 `GRADE=low` 可检查手动档。
 

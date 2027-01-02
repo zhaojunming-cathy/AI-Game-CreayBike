@@ -113,6 +113,7 @@ export function createScreen(){
   const layer=renderer&&compositor(renderer,surface)
   let info,layout,stage,pose,view,lastPage,dirty=false,frozen=false,software=!renderer,frames=0
   T.DefaultLoadingManager.setURLModifier(path=>{
+    if(__MINIGAME_PLATFORM__==='wechat')path=path.replace(/ground\/(turf|herb)\.webp$/,'meadow/$1.webp')
     if(renderer?.capabilities.maxTextureSize<6144)path=path.replace(/(bank|stratus)\.webp$/,'$1-mobile.webp')
     return path.replace(/\.webp$/,path.includes('/canopy/')||path.includes('/ocean/')?'.png':'.jpg')
   })

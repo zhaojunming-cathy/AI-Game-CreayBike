@@ -1,3 +1,4 @@
+import {limitedBikes} from './src/rewards/enabled.js'
 import {countdown} from './src/ui/racing.js'
 import {resultCard} from './src/ui/race-card.js'
 import './style.css'
@@ -76,6 +77,7 @@ const paint=()=>new Promise(resolve=>{
 
 function screen(){
   if(!ready||lost||busy)return 'load'
+  if(limitedBikes&&platform.collectionOpen?.())return 'collection'
   if(installPanel?.open)return 'install'
   if(hud.isHelp)return 'help'
   if(hud.isSplits)return 'splits'
@@ -109,6 +111,7 @@ function stop(){
   if(raf){cancelAnimationFrame(raf);raf=0}
 }
 function restart(){
+  if(limitedBikes&&platform.collectionOpen?.())return
   if(['load','help','menu','replay','splits'].includes(screen()))return
   if(event.mode==='cup'&&race.finished)return advance()
   if(event.mode==='expedition'&&race.mode!=='ready'){
@@ -122,6 +125,7 @@ function restart(){
   if(race.plan&&race.mode!=='ready'&&!['cup','daily'].includes(event.mode)){
     race.plan=planRace(event,race.course,race.plan.seed+1,profile.data.league.tactic)
   }
+  if(limitedBikes)platform.collection?.startRide(profile.data,event,race,stage)
   attempt=recorder()
   tape=lastRun=null
   const key=recordKey(event,race.assist)
@@ -315,6 +319,7 @@ function onEvent(name,amount=1){
     tape=attempt.finish()
     if(race.plan)tape.variant=race.plan.seed
     data=profile.finish(event,race,tape)
+    if(limitedBikes)platform.collection?.finish(event,race)
     if(event.mode==='classic'){
       data.previous=previous
       data.best=!previous||race.total<previous.time

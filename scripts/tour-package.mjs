@@ -18,7 +18,7 @@ const approved=new Map([
   ['public',/^(?:[\w/-]+\.(?:hdr|webp|svg)|manifest\.webmanifest|install\/(?:coast|coast-touch|mirage|mirage-wide)\.jpg)$/],
   ['scripts',/^[\w/-]+\.(?:js|mjs|md|css|html|py|cpp|sh)$/],
   ['tests',/^[\w./-]+\.mjs$/],
-  ['docs',/^(?:(?:CLASSIC|COMPETITION|ARCHITECTURE|CREDITS|DOUYIN|GAME-DESIGN|INTERFACE-VALIDATION|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
+  ['docs',/^(?:(?:CLASSIC|COMPETITION|ARCHITECTURE|CREDITS|DOUYIN|REWARDS|GAME-DESIGN|INTERFACE-VALIDATION|MOBILE|REFERENCE|REPRODUCE|RIDING|STREAMING|VALIDATION|canopy|ocean-credits|sky-credits|TOUR-ENGINEERING|TOUR-VALIDATION)\.md|windward\.svg)$/],
   ['qa/interface',/^report\.json$/],
   ['qa/art',/^[\w-]+\.(?:mjs|js|html|md)$/],
   ['qa/tour',/^(?:report|cadence|journey|controls|seeds|clearance|engines|guide|handling|keyboard|screens|media|inputs|context)\.json$/]

@@ -3,6 +3,7 @@ import {document,desktop} from './browser.js'
 import {hubView} from './hub.js'
 import {rideView,replayView} from './ride.js'
 import {panels} from './panels.js'
+import {speedFx} from '../rewards/effects.js'
 import {clamp} from '../math.js'
 
 function loading(p){
@@ -72,7 +73,7 @@ function shortcuts(p,x,y){
   }
 }
 
-function camp(p){
+function camp(p,game){
   const {w,h,short,narrow,l,r,top,c,span}=p
   p.box(0,0,w,h,p.grad(0,0,w*.48,0,'rgba(3,18,25,.62)','rgba(3,18,25,0)'))
   p.box(0,0,w,h,p.grad(0,h,0,0,'rgba(6,16,20,.90)',[.22,'rgba(11,22,26,.25)'],[.48,'rgba(2,17,23,0)'],'rgba(2,17,23,.27)'))
@@ -124,6 +125,12 @@ function camp(p){
   p.line(l,footer,span,'rgba(207,235,248,.3)')
   p.primary('go',l,buttonY,buttonW,buttonH,short?14:18)
   p.flat($('raceNow'),l+buttonW+10,buttonY,short?112:144,buttonH,short?14:17,white,true)
+  const sx=l+buttonW+(short?132:164),sw=Math.min(short?114:144,r-sx)
+  const chosen=game.collection.selected()
+  const text=chosen?(game.collection.data.trial?'试骑 · ':'')+chosen.name:'限定收藏'
+  p.box(sx,buttonY,sw,buttonH,'rgba(5,24,34,.84)',6,chosen?.accent||'#ffc862')
+  p.pair('bike',text,sx+sw/2,buttonY+buttonH/2,short?13:16,chosen?.accent||'#ffdb89','center',sw-10,18)
+  p.hit(game.deck.entry,sx,buttonY,sw,buttonH)
   if(desktop&&!short){
     p.box(l+141,buttonY+15,42,22,'#eaff98',3,'#536829')
     p.text(label('enter'),l+162,buttonY+26,12,ink,'center')
@@ -136,15 +143,20 @@ export function interfaceFor(screen,game,art){
     p.start()
     const page=game.screen()
     if(page==='load'||document.body.dataset.screen==='load')loading(p)
+    else if(game.deck.opened)game.deck.draw(p)
     else if(game.hub?.page)hubView(p,game.hub.page)
     else if(game.replay.active)replayView(p)
     else{
       const modal=['help','paused','finish','splits'].includes(page)
       if(!modal){
-        if(page==='ready')camp(p)
-        else if(!document.body.classList.contains('clean'))rideView(p,game)
+        if(page==='ready')camp(p,game)
+        else if(!document.body.classList.contains('clean')){
+          if(game.collection.data.effects&&!game.options.steady&&page==='ride'&&!game.options.square&&
+              (!game.options.chase||screen.software))speedFx(p.c,p.w,p.h,game.race,game.race.bike?.edition)
+          rideView(p,game)
+        }
         if(!document.body.classList.contains('clean'))actions(p,page==='ready')
-      }else panels(p,page)
+      }else panels(p,page,game)
     }
     if(!$('toast').hidden){
       const w=Math.min(p.span,p.measure(label('toast'),13)+42)

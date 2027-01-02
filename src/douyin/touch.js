@@ -111,6 +111,10 @@ export function connectInput(surface,game,areas,request){
   }
   if(desktop){
     function key(event,down){
+      if(game.deck?.opened){
+        if(down&&event.key==='Escape'&&!game.collection.busy){game.deck.close();request()}
+        return
+      }
       const {key}=event
       const code=event.code||(/^[a-z]$/i.test(key)?'Key'+key.toUpperCase():/^\d$/.test(key)?'Digit'+key:
         ({' ':'Space',Shift:'ShiftLeft'})[key]||key)

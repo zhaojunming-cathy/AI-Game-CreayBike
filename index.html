@@ -98,6 +98,7 @@ html,body{margin:0;background:#081d27;color:#fff}
          theme.addEventListener('load',resolve,{once:true})
          theme.addEventListener('error',reject,{once:true})
        })
+       if(import.meta.env.MODE==='crazygames')await import('./src/rewards/crazygames.js')
        await import('./game.js')
      }catch(error){console.error(error);window.retryBoot()}
    }

@@ -1,3 +1,7 @@
+import {rewardedAds} from '../rewards/ads.js'
+import {createCollection} from '../rewards/collection.js'
+import {installTrail} from '../rewards/effects.js'
+import {collectionView} from './collection.js'
 import {document,window,performance,localStorage,fire} from './browser.js'
 import {sounds} from './audio.js'
 import {createScreen,loadArt} from './screen.js'
@@ -7,6 +11,10 @@ import {starCount} from '../game/profile.js'
 
 const screen=createScreen(),art={}
 const {resolution}=screen
+const simulation={}
+const ads=rewardedAds({platform:__MINIGAME_PLATFORM__,host:tt,unitId:__REWARD_UNIT__,
+  simulate:__REWARD_PREVIEW__?kind=>new Promise(resolve=>Object.assign(simulation,{resolve,kind})):null})
+const collection=createCollection({storage:localStorage,ads})
 const info=tt.getSystemInfoSync()
 const debug=info.platform==='devtools'
 const $=id=>document.getElementById(id)
@@ -30,7 +38,7 @@ function sample(before,afterScene,after){
 function trace(){
   if(!debug)return
   const {race,profile,event,options,replay}=game
-  const page=game.hub?.page||game.screen()
+  const page=game.deck?.opened?collection.busy?'reward':'collection':game.hub?.page||game.screen()
   const mark=[page,race.mode,options.chase,race.jumps,Math.floor(race.elapsed/5),event.key,
     replay.playing,Math.floor(replay.at/5),hidden,serial,resolution.scale].join('/')
   if(!__CLOUDBREAK_TEST__&&signature===mark)return
@@ -40,6 +48,8 @@ function trace(){
     elapsed:+race.elapsed.toFixed(2),jumps:race.jumps,gates:race.cleared,steer:+race.steer.toFixed(2),
     rank:race.pack?.place,riders:race.pack?.size,bursts:race.pack?.bursts,grid:$('gridStart').hidden?null:$('gridStart').dataset.step,
     frames:screen.frames,chase:options.chase,renderer:screen.software?'canvas':'webgl2',
+    edition:race.bike?.edition?.id,selected:collection.selected()?.id,trial:collection.data.trial,
+    effects:collection.data.effects,shards:collection.data.shards,preview:ads.preview,adEnabled:ads.available(),
     saved:profile.saved,stars:starCount(profile.data),bike:profile.data.bike,active,
     quality:game.quality,setting:options.setting,scale:resolution.scale,shadow:game.stage?.light?.sun.shadow.mapSize.x,
     samples:game.stage?.film?.screen.samples,pixels:game.stage?.film?.screen.width,audio:window.cloudbreakPlatform.audio.mode,muted:options.mute,auto:options.autoPedal,assist:options.assist,
@@ -85,6 +95,8 @@ function notify(message){
 
 function connect(state){
   game=state
+  game.collection=collection
+  game.deck=collectionView(game,collection,changed,simulation)
   ui=interfaceFor(screen,game,art)
   ready=loadArt(art,request).catch(error=>console.warn('[Cloudbreak] UI',error.message))
   const reset=connectInput(screen,game,()=>areas,changed)
@@ -142,7 +154,7 @@ if(__CLOUDBREAK_TEST__&&tt.manual){
 }
 
 window.cloudbreakPlatform={
-  params,resolution,autoQuality:resolution.quality,
+  params,collection,resolution,autoQuality:resolution.quality,
   now:performance.now,connect,present,
   audio:sounds(tt),
   async createStage(...args){
@@ -151,6 +163,8 @@ window.cloudbreakPlatform={
     // The IDE restores individual keys separately. On a cold launch the
     // preferences can be available before the profile, even after onShow.
     // Re-read it before the web game calls prepare(featured()) for the camp.
+    installTrail(stage,game,collection)
+    collection.refresh()
     game.profile.refresh()
     return stage
   },

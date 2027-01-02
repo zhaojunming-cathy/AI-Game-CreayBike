@@ -5,6 +5,7 @@
 ## 现在出发
 
 - 抖音小游戏版使用横屏双手触控。安装依赖后运行 `npm run build:douyin`，在抖音开发者工具的「小游戏」中导入 `dist-douyin/`。详见[小游戏构建与真机检查](docs/DOUYIN.md)。
+- 抖音、微信小游戏和 CrazyGames 使用独立构建入口，共用限定收藏和激励视频逻辑。普通网站、开发调试版和离线版均无广告。详见[各平台配置与测试](docs/REWARDS.md)。
 - 解压 **Cloudbreak-Play.zip**，双击 **Cloudbreak.html**。建议使用桌面版 Chrome 或 Edge，启用 WebGL 2 和硬件加速。常规构建会生成 `deliverables/Cloudbreak.html`。
 - 本机静态预览运行时可从[竞速大厅](http://127.0.0.1:4174/?trail=windward&mode=race)、[淘汰赛](http://127.0.0.1:4174/?trail=kiln&mode=knockout)或[雪山车王对决](http://127.0.0.1:4174/?trail=summit&mode=duel)出发。
 - 竞速版随本地包交付。[公开站点](https://zhaojunming-cathy.github.io/AI-Game-CreayBike/)单独发布，版本可能不同。在支持安装的站点点营地右上角的 **安装游戏**。第一次请联网打开，在设置里看到「离线可玩」后再断网。
